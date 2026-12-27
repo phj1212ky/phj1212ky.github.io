@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자소서·SNS 글자수·바이트 기준 총정리 (2026) | 모아툴</title>
+  <meta name="description" content="자기소개서 공백 포함·제외 기준, 한글 2바이트(EUC-KR)와 UTF-8 바이트 차이, 스마트스토어 50자, X(트위터) 가중치, 인스타그램 2,200자, 유튜브 100자, 문자 90바이트 등 플랫폼별 글자수 제한을 정리합니다.">
+  <link rel="canonical" href="https://phj1212ky.github.io/guides/resume-char-count/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="자소서·SNS 글자수·바이트 기준 총정리 | 모아툴">
+  <meta property="og:description" content="자기소개서 공백 포함·제외 기준, 한글 2바이트와 UTF-8 바이트 차이, 플랫폼별 글자수 제한을 정리했습니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/guides/resume-char-count/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-guide-resume.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="자소서·SNS 글자수·바이트 기준 총정리 | 모아툴">
+  <meta name="twitter:description" content="공백 포함·제외, 한글 2바이트·UTF-8, 플랫폼별 글자수 제한을 정리했습니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-guide-resume.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://phj1212ky.github.io/guides/resume-char-count/#article",
+        "headline": "자소서·SNS 글자수·바이트 기준 총정리",
+        "description": "자기소개서 공백 포함·제외 기준, 한글 2바이트·UTF-8 바이트 차이, 플랫폼별 글자수 제한을 정리합니다.",
+        "inLanguage": "ko-KR",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "author": { "@type": "Organization", "name": "모아툴", "url": "https://phj1212ky.github.io/" },
+        "publisher": { "@type": "Organization", "name": "모아툴", "url": "https://phj1212ky.github.io/" },
+        "mainEntityOfPage": "https://phj1212ky.github.io/guides/resume-char-count/",
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "자소서·SNS 글자수·바이트 기준 총정리", "item": "https://phj1212ky.github.io/guides/resume-char-count/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "자기소개서 글자수는 공백 포함인가요, 공백 제외인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "사람인·잡코리아 등 대부분의 채용 사이트와 기업 양식은 공백 포함 기준입니다. 다만 공고마다 다를 수 있으므로 공백 포함 1,000자인지 공백 제외 1,000자인지 확인하고, 계산기에서 두 값을 함께 확인하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "한글 한 글자는 몇 바이트인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "인코딩에 따라 다릅니다. EUC-KR·CP949 같은 한글 2바이트 기준에서는 한글·한자·기호가 2바이트, 영문·숫자·공백이 1바이트이고, UTF-8에서는 한글이 3바이트입니다. 채용 시스템·관공서 서식의 바이트 제한은 보통 한글 2바이트 기준입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "X(트위터) 글자수는 한글로 몇 자까지 쓸 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "X 일반 게시물 한도는 280 가중치입니다. 한글·한자·일본어·이모지는 1자에 2를 매기므로 한글만 쓰면 140자까지 쓸 수 있고, 영문·숫자·기본 기호는 1, 링크는 길이와 관계없이 23으로 계산합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "스마트스토어 상품명은 몇 자가 적당한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네이버 쇼핑 검색 SEO 가이드(2026년 9월)는 스마트스토어 상품명을 50자 이내로 입력하도록 권장합니다. 입력 칸의 최대 길이는 100자이며, 공백을 포함해 셉니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "원고지 매수와 예상 읽기 시간은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "200자 원고지 매수는 공백 포함 글자수를 200으로 나누어 올림한 값입니다. 예상 읽기 시간은 공백 제외 글자수를 분당 약 500자로 읽는다고 가정해 표시하는 참고용 값입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 글이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 글은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../../tools/customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트 계산기</a></li>
+          <li><a href="../../tools/char-counter/">글자수 계산기</a></li>
+          <li><a href="../../tools/image-converter/">이미지 변환기</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">가이드: 자소서·SNS 글자수·바이트</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>자소서·SNS 글자수·바이트 기준 총정리</h1>
+      <p class="tool-lead">자기소개서 1,000자가 공백 포함인지 공백 제외인지, 한글 2바이트와 UTF-8은 어떻게 다른지, X(트위터)·인스타그램·유튜브·스마트스토어는 몇 자까지 되는지 한 번에 정리했습니다.</p>
+      <div class="tool-meta">
+        <span>기준 확인: 2026년 12월</span>
+        <span>채용 사이트·플랫폼 공개 문서 기준</span>
+        <span>읽는 시간 약 6분</span>
+      </div>
+    </header>
+
+    <section class="section mt-0">
+      <div class="prose">
+        <div class="guide-cta">
+          <span>
+            <span class="guide-cta-title">글자수와 바이트를 바로 세어 보세요</span>
+            <span class="guide-cta-desc">공백 포함·제외 글자수, 한글 2바이트·UTF-8 바이트, 원고지 매수와 제한 초과 여부를 즉시 계산합니다.</span>
+          </span>
+          <a class="btn btn-primary" href="../../tools/char-counter/">글자수 계산기 열기</a>
+        </div>
+
+        <h2>글자수와 바이트는 무엇이 다른가요?</h2>
+        <p><strong>글자수</strong>는 문자(유니코드 문자)의 개수이고, <strong>바이트</strong>는 컴퓨터가 저장하는 용량 단위입니다. 같은 한글이라도 인코딩 방식에 따라 차지하는 바이트가 달라집니다.</p>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">문자 종류</th>
+                <th scope="col">한글 2바이트 (EUC-KR·CP949 추정)</th>
+                <th scope="col">UTF-8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>한글 · 한자 · 기호</td><td class="num">2바이트</td><td class="num">3바이트</td></tr>
+              <tr><td>영문 · 숫자 · 기본 기호 · 공백</td><td class="num">1바이트</td><td class="num">1바이트</td></tr>
+              <tr><td>이모지</td><td class="num">2바이트 (근사)</td><td class="num">4바이트 이상</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>채용 시스템이나 관공서 서식의 “1,000바이트” 제한은 보통 <strong>한글 2바이트 기준</strong>입니다. 한글만으로 채우면 약 500자, 영문과 섞으면 그보다 더 들어갑니다. UTF-8은 한글이 3바이트라 같은 글이라도 바이트 수가 2바이트 기준보다 1.5배가량 커집니다.</p>
+        <p><strong>예시</strong>: “저는 2024년에 IT 동아리를 만들었습니다.” → 공백 포함 25자, 공백 제외 21자, 한글 2바이트 39B, UTF-8 53B.</p>
+
+        <h2>공백 포함 vs 공백 제외</h2>
+        <ul>
+          <li><strong>공백 포함 글자수</strong> — 띄어쓰기와 줄바꿈까지 모든 문자를 1자씩 셉니다. 자기소개서·채용 사이트 대부분이 이 기준입니다.</li>
+          <li><strong>공백 제외 글자수</strong> — 띄어쓰기·탭·줄바꿈을 빼고 셉니다. 일부 기관·시스템에서 사용합니다.</li>
+          <li>줄바꿈(<code>\n</code>)은 공백 포함 글자수에서 1자로 셉니다. 웹 지원서에 붙여넣을 때 CR+LF 2자로 계산되는 사이트도 있어 1~2자 차이가 날 수 있습니다.</li>
+        </ul>
+        <p>지원하는 회사의 공고에 “1,000자(공백 포함)”인지 “1,000자(공백 제외)”인지 적혀 있으니 먼저 확인하고, <a href="../../tools/char-counter/">글자수 계산기</a>에서 두 값을 함께 보며 맞추세요.</p>
+
+        <h2>자기소개서 글자수·바이트 기준</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">기준</th>
+                <th scope="col">메모</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>자기소개서 문항</td><td class="num">500 · 800 · 1,000 · 1,500 · 2,000자</td><td>기업·공고마다 다름. 대부분 공백 포함 기준</td></tr>
+              <tr><td>채용 시스템 일부</td><td class="num">1,000 · 2,000바이트</td><td>한글 2바이트 기준(EUC-KR 추정). 한글만 약 500·1,000자</td></tr>
+              <tr><td>휴대폰 문자 SMS</td><td class="num">90바이트</td><td>한글 2바이트 기준. 넘으면 LMS(장문)로 전환</td></tr>
+              <tr><td>휴대폰 문자 LMS</td><td class="num">2,000바이트</td><td>한글 2바이트 기준</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>플랫폼별 글자수 제한 (2026년 12월 확인)</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">플랫폼 · 항목</th>
+                <th scope="col">제한</th>
+                <th scope="col">세는 방식 · 메모</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>스마트스토어 상품명</td><td class="num">권장 50자 (최대 100자)</td><td>네이버 쇼핑 검색 SEO 가이드(2026년 9월). 공백 포함</td></tr>
+              <tr><td>유튜브 제목</td><td class="num">100자</td><td>쇼츠 포함. &lt; &gt; 기호 사용 불가</td></tr>
+              <tr><td>유튜브 설명</td><td class="num">5,000바이트(UTF-8)</td><td>한글만 약 1,666자</td></tr>
+              <tr><td>인스타그램 캡션</td><td class="num">2,200자</td><td>해시태그·@태그 포함</td></tr>
+              <tr><td>X(트위터) 게시물</td><td class="num">280 가중치</td><td>한글 1자=2 → 한글만 140자, 링크 23</td></tr>
+              <tr><td>Threads 게시물</td><td class="num">500자</td><td>—</td></tr>
+              <tr><td>링크드인 게시물</td><td class="num">3,000자</td><td>—</td></tr>
+              <tr><td>핀터레스트 핀 설명</td><td class="num">800자</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>X(트위터) 가중치는 어떻게 세나요?</h3>
+        <p>X는 글자 수가 아니라 <strong>가중치</strong>로 셉니다. 한글·한자·일본어·이모지는 1자에 2, 영문·숫자·기본 기호는 1, 링크(URL)는 길이와 관계없이 23입니다. 그래서 한글만 쓰면 280 ÷ 2 = 140자까지, 영문만 쓰면 280자까지 쓸 수 있습니다. 계산기의 ‘X(트위터) 게시물 280 가중치’ 프리셋으로 초과 여부를 확인하세요.</p>
+
+        <h2>글자수 확인과 실수 줄이기</h2>
+        <ol class="steps">
+          <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a>에 글을 붙여넣습니다. 공백 포함·제외 글자수, 한글 2바이트·UTF-8 바이트, 단어·줄·문장 수, 200자 원고지 매수가 바로 표시됩니다.</li>
+          <li>‘글자 수 제한 프리셋’에서 지원하는 곳의 기준(자기소개서 1,000자, 1,000바이트, 스마트스토어 50자, X 280 가중치 등)을 고르면 남은 글자와 초과 여부를 보여 줍니다.</li>
+          <li>프리셋과 다른 기준이면 ‘제한 값’과 ‘세는 기준’을 직접 고칩니다.</li>
+          <li>제출·게시 직전에는 해당 사이트의 입력 칸에 표시되는 숫자를 마지막으로 확인하고, 제한에 바짝 맞추기보다 2~3자 여유를 두세요.</li>
+        </ol>
+        <ul>
+          <li>워드프로세서의 둥근 따옴표(“ ”)나 전각 문자(ＡＢＣ １２３)는 곧은 따옴표·반각 문자보다 바이트를 더 차지합니다.</li>
+          <li>이모지는 유니코드 문자 1개를 1자로 세지만, 결합 이모지는 2자 이상으로 셀 수 있습니다.</li>
+          <li>플랫폼 정책과 입력 칸 제한은 바뀔 수 있으므로 게시 직전 한 번 더 확인하세요.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>자기소개서 글자수는 공백 포함인가요, 공백 제외인가요?</summary>
+            <div class="faq-answer">
+              <p>사람인·잡코리아 등 대부분의 채용 사이트와 기업 양식은 공백 포함 기준입니다. 다만 공고마다 다를 수 있으므로 공백 포함 1,000자인지 공백 제외 1,000자인지 확인하고, 계산기에서 두 값을 함께 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>한글 한 글자는 몇 바이트인가요?</summary>
+            <div class="faq-answer">
+              <p>인코딩에 따라 다릅니다. EUC-KR·CP949 같은 한글 2바이트 기준에서는 한글·한자·기호가 2바이트, 영문·숫자·공백이 1바이트이고, UTF-8에서는 한글이 3바이트입니다. 채용 시스템·관공서 서식의 바이트 제한은 보통 한글 2바이트 기준입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>X(트위터) 글자수는 한글로 몇 자까지 쓸 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>X 일반 게시물 한도는 280 가중치입니다. 한글·한자·일본어·이모지는 1자에 2를 매기므로 한글만 쓰면 140자까지 쓸 수 있고, 영문·숫자·기본 기호는 1, 링크는 길이와 관계없이 23으로 계산합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>스마트스토어 상품명은 몇 자가 적당한가요?</summary>
+            <div class="faq-answer">
+              <p>네이버 쇼핑 검색 SEO 가이드(2026년 9월)는 스마트스토어 상품명을 50자 이내로 입력하도록 권장합니다. 입력 칸의 최대 길이는 100자이며, 공백을 포함해 셉니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>원고지 매수와 예상 읽기 시간은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>200자 원고지 매수는 공백 포함 글자수를 200으로 나누어 올림한 값입니다. 예상 읽기 시간은 공백 제외 글자수를 분당 약 500자로 읽는다고 가정해 표시하는 참고용 값입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 글이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 글은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="guide-cta">
+          <span>
+            <span class="guide-cta-title">제출 전 글자수를 한 번에 확인하세요</span>
+            <span class="guide-cta-desc">공백 포함·제외, 한글 2바이트·UTF-8, 남은 글자 수를 실시간으로 보여 줍니다.</span>
+          </span>
+          <a class="btn btn-primary" href="../../tools/char-counter/">글자수 계산기 열기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 가이드 하단 ===== -->
+    <aside class="ad-slot" data-ad-slot="bottom" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구와 가이드</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../../tools/char-counter/">
+          <strong>글자수 세기·바이트 계산기</strong>
+          <span>공백 포함·제외 글자수와 바이트, 제한 프리셋 21종</span>
+        </a>
+        <a class="related-card" href="../smartstore-product-name/">
+          <strong>가이드: 스마트스토어 상품명 50자 SEO 작성법</strong>
+          <span>상품명 키워드 배치와 주의할 표현</span>
+        </a>
+        <a class="related-card" href="../../tools/percent-calculator/">
+          <strong>퍼센트·할인율 계산기</strong>
+          <span>할인가·증감률·목표 마진 판매가 계산</span>
+        </a>
+        <a class="related-card" href="../resell-fee-comparison/">
+          <strong>가이드: 크림·번개장터·스마트스토어 수수료 비교</strong>
+          <span>2026년 판매 채널별 수수료율 비교</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 글자수 제한과 세는 방식은 각 플랫폼이 공개한 문서를 2026년 12월에 확인한 값이며, 정책에 따라 달라질 수 있습니다. 실제 지원·게시 전에는 해당 서비스 입력 화면에 표시되는 숫자를 최종 기준으로 확인하세요.
+    </aside>
+    <!-- ===== 제휴(파트너) 카드 자리 ===== -->
+    <aside class="partner-slot" data-partner-slot="guides" hidden aria-label="제휴 안내"></aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../../tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../../tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

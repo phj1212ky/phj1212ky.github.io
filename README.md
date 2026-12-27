@@ -3,19 +3,24 @@
 검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
 빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
 
-- 상태: MVP 완성 (2026-12-27), 자동 검증 **PASS 423 / FAIL 0**
+- 상태: MVP 완성 (2026-12-27), 자동 검증 **PASS 604 / FAIL 0**
 - 사이트 주소: `https://moatool.example` (예시 도메인 — **배포 전 `scripts/configure.py`로 바꿔야 합니다**)
 
 ---
 
-## 1. 들어 있는 도구 (4종)
+## 1. 들어 있는 도구 (5종)
 
 | 도구 | 주소 | 핵심 기능 | 기준 확인 |
 |---|---|---|---|
 | 해외직구 관부가세 계산기 | `/tools/customs-calculator/` | 면세 한도 판정(그 외 국가 $150 · 미국 발송 목록통관 $200), 관세·부가세, 총 결제 예상액, 품목별 관세율 프리셋 13종, 한미 FTA(관세 0%), 목록통관 불가 품목 $150 기준 | 관세청 안내 (2026-12) |
 | 마켓 판매 수수료·순수익 계산기 | `/tools/fee-calculator/` | 판매 수수료·정산금·순이익·마진율, 목표 마진 달성 판매가·손익분기 판매가 역산, 프리셋 16종(스마트스토어 4·번개장터 4·크림 2·쿠팡 2·당근·eBay 2·직접 입력) | 플랫폼 공개 요율 (2026-12) |
+| 퍼센트·할인율 계산기 | `/tools/percent-calculator/` | 할인가 계산(정가·할인율·추가 할인 → 할인액·최종가·실질 할인율), 전체의 X%, 증감률(이전→이후), 비율 역산(부분·비율→전체), 목표 마진 판매가(원가·마진율→판매가) 5가지 모드 | 표시된 계산식 (2026-12) |
 | 글자수 세기·바이트 계산기 | `/tools/char-counter/` | 공백 포함·제외 글자수, 한글 2바이트(EUC-KR 추정)·UTF-8 바이트, 단어·줄·문장 수, 200자 원고지 매수, 예상 읽기 시간, X(트위터) 가중치, 자주 쓴 단어, 제한 프리셋 21종(자소서 500~2,000자·1,000/2,000바이트·문자 SMS/LMS·스마트스토어 상품명 50자·유튜브·인스타·X·Threads·링크드인·핀터레스트·직접 입력) + 남은 글자·초과 판정 | 네이버 쇼핑 SEO 가이드·X·YouTube·Meta 공개 문서 (2026-12) |
 | 이미지 용량 줄이기·포맷 변환기 | `/tools/image-converter/` | JPG·PNG·WebP 변환, 최대 가로/세로 조정(비율 유지), 품질 조절, JPG 배경색 합성, 여러 장 일괄 변환, 개별 다운로드, ZIP 전체 다운로드 — **100% 브라우저 Canvas 처리, 서버 업로드 없음** | 브라우저 표준 기능 |
+
+정보성 가이드 4편도 함께 들어 있습니다: `/guides/customs-duty-150-vs-200/`(관부가세 $150 vs $200),
+`/guides/smartstore-product-name/`(스마트스토어 상품명 50자 SEO), `/guides/resell-fee-comparison/`(판매 채널 수수료 비교 2026),
+`/guides/resume-char-count/`(자소서·SNS 글자수·바이트 기준). 각 가이드는 관련 도구 CTA·표·FAQ·JSON-LD(`Article`+`FAQPage`+`BreadcrumbList`)를 포함합니다.
 
 그 밖에 홈(`/`), 소개(`/about/`), 개인정보처리방침(`/privacy/`), 이용약관(`/terms/`), 404(`/404.html`),
 `sitemap.xml`, `robots.txt`, `ads.txt.example`, OG 이미지(1200×630), favicon이 포함되어 있습니다.
@@ -23,7 +28,7 @@
 ## 2. SEO·수익화 요소
 
 - 페이지마다: `<title>`, meta description, canonical, Open Graph·Twitter 카드, `theme-color`, favicon, `lang="ko"`
-- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 4종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
+- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 5종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 4편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
 - 각 도구 페이지에 사용 방법, 계산식·원리, 표, FAQ(6~8문항), 관련 도구, 면책 안내를 넣어 AdSense 콘텐츠 요건을 충족하도록 작성
 - AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 승인 전에는 점선 안내 박스만 보이고 **광고 스크립트·외부 요청은 0건**
 - `assets/js/ads.js` + `assets/js/site-config.js`: `adsEnabled: true` 와 게시자 ID·슬롯 ID를 넣으면 해당 자리에 `<ins class="adsbygoogle">`가 자동 삽입
@@ -39,8 +44,14 @@ webtool-hub/
 ├─ tools/
 │  ├─ customs-calculator/index.html
 │  ├─ fee-calculator/index.html
+│  ├─ percent-calculator/index.html
 │  ├─ char-counter/index.html
 │  └─ image-converter/index.html
+├─ guides/                          # 정보성 가이드 4편 (각 index.html)
+│  ├─ customs-duty-150-vs-200/
+│  ├─ smartstore-product-name/
+│  ├─ resell-fee-comparison/
+│  └─ resume-char-count/
 ├─ assets/
 │  ├─ css/style.css                 # 공통 스타일 (외부 폰트·프레임워크 없음)
 │  ├─ js/
@@ -49,6 +60,7 @@ webtool-hub/
 │  │  ├─ common.js                  # 모바일 메뉴·연도
 │  │  ├─ customs.js                 # 관부가세 계산 로직 + 화면
 │  │  ├─ fee.js                     # 수수료 계산 로직 + 프리셋 + 화면
+│  │  ├─ percent.js                 # 퍼센트·할인율 5가지 모드 계산 로직 + 화면
 │  │  ├─ charcounter.js             # 글자수·바이트 로직 + 제한 프리셋 + 화면
 │  │  └─ image.js                   # 이미지 변환·ZIP 생성 + 화면
 │  └─ img/                          # apple-touch-icon.png, favicon-32.png, og/*.png
@@ -148,6 +160,8 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 | 마켓 수수료 프리셋 | `assets/js/fee.js` | `PRESETS` 배열(상품 수수료율·배송비 수수료율·고정 수수료·안내 문구) |
 | 수수료 페이지의 `<select>` 옵션 | `tools/fee-calculator/index.html` | `<select id="channel">` (id와 표시 이름을 `PRESETS`와 일치시킬 것) |
 | 수수료 페이지 표·FAQ·JSON-LD | `tools/fee-calculator/index.html` | “주요 채널 수수료 요약”, FAQ, JSON-LD |
+| 퍼센트 계산 모드·문구 | `assets/js/percent.js` · `tools/percent-calculator/index.html` | `percentOf`·`discount`·`change`·`reverse`·`margin` / 각 모드 FAQ·JSON-LD |
+| 가이드의 기준·표 | `guides/*/index.html` | 본문 표와 FAQ·JSON-LD (도구 페이지 기준과 함께 갱신) |
 | 글자수 제한 프리셋 | `assets/js/charcounter.js` | `PRESETS` 배열(제한 값·세는 기준·안내 문구), `LIMIT_MODES` |
 | 글자수 페이지의 `<select>` 옵션 | `tools/char-counter/index.html` | `<select id="limit-preset">` (id와 표시 이름을 `PRESETS`와 일치시킬 것) |
 | 글자수 페이지 표·FAQ·JSON-LD | `tools/char-counter/index.html` | “주요 글자수·바이트 제한”, FAQ, JSON-LD |
@@ -175,15 +189,16 @@ python -m playwright install chromium
 python3 tests/verify_site.py
 ```
 
-검증 항목(총 423개 체크):
+검증 항목(총 604개 체크):
 
-1. **정적 페이지 9개** — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
+1. **정적 페이지 14개**(홈·도구 5·가이드 4·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
 2. **관부가세 계산기** — 문서 예시(250+20, 1400원, 13% → 91,854원 / 469,854원), $150·$200 경계(면세/과세), 미국 $200.01, 목록통관 불가($150 기준), 건강기능식품 자동 기준, 한미 FTA(관세 0%·부가세 42,000원), 서적(부가세 면제), IT 0%, 직접 입력 20%(448,000원), 200만원 초과 경고, 오류 처리, 초기화, 순수 함수 288케이스 독립 구현 대조
 3. **판매 수수료 계산기** — 기본 프리셋(수수료 6,630·정산 93,370·순이익 30,370·마진 30.4%·목표가 85,900), 배송비 포함, 번개장터 일반 6%, 크림 Level 1 20만원 → 정산 184,050원, eBay 14.7%, 직접 수정→‘직접 입력’ 전환, 목표 마진 95% 계산 불가, 음수 마진, 오류, 초기화, 프리셋·옵션 일치, 순수 함수 360케이스 대조
-4. **글자수·바이트 계산기** — 문서 예시(25자/21자/39B/53B), 프리셋 전환(스마트스토어 50자 → 60자 초과 배지·진행 막대), 직접 입력 전환·세는 기준 변경, 1,000바이트·X 가중치 프리셋, 예시 넣기·초기화, 자주 쓴 단어, 줄바꿈·공백 처리, 제한 값 오류, 프리셋·옵션 일치, 순수 함수 24케이스 + 제한 평가 25케이스 독립 구현 대조
-5. **이미지 변환기** — PNG(투명) 1200×800·JPG 2000×1500 업로드 → WebP 70%·가로 1000px 변환(1000×667 / 1000×750, 용량 감소), 개별 다운로드 파일을 Pillow로 다시 열어 형식·크기 확인, ZIP 다운로드(무결성·파일명·내용), JPG 전환 시 투명 영역 배경색(#ff0000) 합성·원본 크기 복원, PNG 전환(품질 슬라이더 비활성), ZIP 중복 파일명 `(2)` 처리, 비이미지 파일 오류 표시, 개별 제거·목록 비우기, `buildZip`·`targetSize` 단위 확인
-6. **모바일(390px)** — 메뉴 버튼 표시/토글/Escape 닫기, 가로 스크롤 없음
-7. **HTML5 파싱** — html5lib 파싱 오류 0
+4. **퍼센트·할인율 계산기** — 기본 할인가(59,000원 30% → 41,300원), 추가 할인, X%·증감률·비율 역산·목표 마진 판매가 5모드 전환, 오류 처리, 예시 넣기·초기화, 모드 옵션 일치, 순수 함수 124케이스 독립 구현 대조
+5. **글자수·바이트 계산기** — 문서 예시(25자/21자/39B/53B), 프리셋 전환(스마트스토어 50자 → 60자 초과 배지·진행 막대), 직접 입력 전환·세는 기준 변경, 1,000바이트·X 가중치 프리셋, 예시 넣기·초기화, 자주 쓴 단어, 줄바꿈·공백 처리, 제한 값 오류, 프리셋·옵션 일치, 순수 함수 24케이스 + 제한 평가 25케이스 독립 구현 대조
+6. **이미지 변환기** — PNG(투명) 1200×800·JPG 2000×1500 업로드 → WebP 70%·가로 1000px 변환(1000×667 / 1000×750, 용량 감소), 개별 다운로드 파일을 Pillow로 다시 열어 형식·크기 확인, ZIP 다운로드(무결성·파일명·내용), JPG 전환 시 투명 영역 배경색(#ff0000) 합성·원본 크기 복원, PNG 전환(품질 슬라이더 비활성), ZIP 중복 파일명 `(2)` 처리, 비이미지 파일 오류 표시, 개별 제거·목록 비우기, `buildZip`·`targetSize` 단위 확인
+7. **모바일(390px)** — 메뉴 버튼 표시/토글/Escape 닫기, 가로 스크롤 없음
+8. **HTML5 파싱** — html5lib 파싱 오류 0 (가이드 4편 포함)
 
 > `adsEnabled: true`(AdSense 승인 후) 상태에서 검증 스크립트를 돌리면 외부 광고 스크립트 요청이 발생해 “외부 요청 0건” 검사는 결과가 달라집니다. 구조 검증은 승인 전 상태(기본값)에서 돌리는 것을 기준으로 했습니다.
 

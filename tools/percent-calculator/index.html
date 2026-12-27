@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퍼센트·할인율 계산기 (할인가·증감률·비율 역산·목표 마진) | 모아툴</title>
+  <meta name="description" content="정가에서 할인율을 적용한 최종가(예: 59,000원 30% 할인 → 41,300원), 전체의 X%, 증감률, 비율 역산, 목표 마진 판매가를 바로 계산합니다. 회원가입·설치 없이 브라우저에서 무료로.">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/percent-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="퍼센트·할인율 계산기 | 모아툴">
+  <meta property="og:description" content="59,000원 30% 할인 → 41,300원. 할인가·전체의 X%·증감률·비율 역산·목표 마진 판매가를 즉시 계산합니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/percent-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-percent.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="퍼센트·할인율 계산기 | 모아툴">
+  <meta name="twitter:description" content="할인가, 전체의 X%, 증감률, 비율 역산, 목표 마진 판매가를 한 번에 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-percent.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/percent-calculator/#app",
+        "name": "퍼센트·할인율 계산기",
+        "url": "https://phj1212ky.github.io/tools/percent-calculator/",
+        "description": "정가에서 할인율을 적용한 최종가, 전체의 X%, 증감률, 비율 역산, 목표 마진 판매가를 계산하는 무료 퍼센트 계산기입니다.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "할인율 적용 최종가와 할인액 계산 (추가 할인 금액 포함)",
+          "전체 값의 X% 계산",
+          "이전 값 대비 증감률 계산",
+          "부분 값과 비율로 전체 값 역산",
+          "원가와 목표 마진율로 판매가 역산"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "퍼센트·할인율 계산기", "item": "https://phj1212ky.github.io/tools/percent-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "59,000원에서 30% 할인하면 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "할인액은 59,000 × 30% = 17,700원이고, 최종가는 59,000 − 17,700 = 41,300원입니다. 추가 할인 금액이나 쿠폰이 있으면 '추가 할인 금액' 칸에 넣으면 최종가에 함께 반영됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "할인율은 어떻게 역으로 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "할인율 = (정가 − 판매가) ÷ 정가 × 100입니다. 예를 들어 정가 59,000원이 41,300원에 팔렸다면 41,300 ÷ 59,000 × 100 = 70%이므로 할인율은 30%입니다. 이 계산기의 '전체의 X%' 모드에 정가와 판매가 비율을 넣으면 판매가를 확인할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "증감률은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "증감률 = (이후 값 − 이전 값) ÷ 이전 값 × 100입니다. 100,000원에서 120,000원으로 늘었다면 (120,000 − 100,000) ÷ 100,000 × 100 = 20% 증가입니다. 이전 값이 0이면 비율을 정의할 수 없어 계산할 수 없습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "부분 값과 비율로 전체 금액을 구하려면?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "'비율 역산' 모드에 부분 값과 그 값이 전체에서 차지하는 비율을 넣으면 됩니다. 전체 = 부분 ÷ 비율 × 100입니다. 예를 들어 41,300원이 전체의 70%라면 41,300 ÷ 70 × 100 = 59,000원이 전체 금액입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "목표 마진을 남기려면 얼마에 팔아야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "판매가 = 원가 ÷ (1 − 목표 마진율 ÷ 100)입니다. 원가 30,000원에 마진율 30%를 남기려면 30,000 ÷ (1 − 0.3) = 42,857원 이상에 팔아야 합니다. 마켓 수수료까지 빼고 남길 금액을 정하려면 판매 수수료 계산기의 '목표 마진 판매가'를 함께 쓰세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "금액은 어떻게 반올림되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "금액(원)은 원 단위로 반올림해 표시하고, 퍼센트는 소수 둘째 자리까지 표시합니다. 계산 중간에는 반올림하지 않은 값을 사용하므로 화면에 보이는 숫자끼리 다시 계산하면 1원 정도 차이가 날 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/percent.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="./" aria-current="page">퍼센트 계산기</a></li>
+          <li><a href="../char-counter/">글자수 계산기</a></li>
+          <li><a href="../image-converter/">이미지 변환기</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">퍼센트·할인율 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>퍼센트·할인율 계산기</h1>
+      <p class="tool-lead">할인율을 적용한 최종가부터 전체의 X%, 증감률, 부분 값으로 전체를 되짚는 역산, 목표 마진을 남기는 판매가까지 한 화면에서 계산합니다. 계산 종류를 고르고 숫자를 넣으면 결과가 바로 갱신됩니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>할인가·X%·증감률·역산·목표 마진 5가지</span>
+        <span>브라우저에서만 계산 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="퍼센트·할인율 계산기">
+      <form class="calc-form" id="percent-form" novalidate>
+        <h2>계산할 내용</h2>
+
+        <div class="field">
+          <label for="percent-mode">계산 종류</label>
+          <select class="input" id="percent-mode" name="percent-mode">
+            <option value="discount" selected>할인가 계산 — 정가에서 X% 할인한 최종가</option>
+            <option value="percent-of">전체의 X% — 전체 값의 X%는 얼마</option>
+            <option value="change">증감률 — 이전 값 → 이후 값 변화율</option>
+            <option value="reverse">비율 역산 — 부분 값과 비율로 전체 구하기</option>
+            <option value="margin">목표 마진 판매가 — 원가와 마진율로 판매가 역산</option>
+          </select>
+          <span class="hint">고르는 즉시 아래 입력 칸과 계산 결과가 바뀝니다.</span>
+        </div>
+
+        <div class="mode-panel" data-mode-panel="discount">
+          <div class="grid-2">
+            <div class="field">
+              <label for="disc-price">정가 (원)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="disc-price" name="disc-price" inputmode="numeric" min="0" step="100" value="59000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">할인 전 원래 가격</span>
+            </div>
+            <div class="field">
+              <label for="disc-rate">할인율 (%)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="disc-rate" name="disc-rate" inputmode="decimal" min="0" max="100" step="0.1" value="30" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">예: 30% 할인 · 0~100 사이</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="disc-extra">추가 할인 금액 (선택, 원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="disc-extra" name="disc-extra" inputmode="numeric" min="0" step="100" value="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">쿠폰·포인트처럼 % 할인 뒤에 한 번 더 빼는 금액. 없으면 0</span>
+          </div>
+        </div>
+
+        <div class="mode-panel" data-mode-panel="percent-of" hidden>
+          <div class="grid-2">
+            <div class="field">
+              <label for="pof-total">전체 값</label>
+              <div class="input-group">
+                <input class="input" type="number" id="pof-total" name="pof-total" inputmode="decimal" step="any" value="100000" autocomplete="off">
+                <span class="unit">값</span>
+              </div>
+              <span class="hint">기준이 되는 전체 금액이나 수</span>
+            </div>
+            <div class="field">
+              <label for="pof-rate">퍼센트 (%)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="pof-rate" name="pof-rate" inputmode="decimal" min="0" step="0.1" value="15" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">전체에서 차지하는 비율</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-panel" data-mode-panel="change" hidden>
+          <div class="grid-2">
+            <div class="field">
+              <label for="chg-before">이전 값</label>
+              <div class="input-group">
+                <input class="input" type="number" id="chg-before" name="chg-before" inputmode="decimal" min="0" step="any" value="100000" autocomplete="off">
+                <span class="unit">값</span>
+              </div>
+              <span class="hint">변하기 전 값 (0이면 계산 불가)</span>
+            </div>
+            <div class="field">
+              <label for="chg-after">이후 값</label>
+              <div class="input-group">
+                <input class="input" type="number" id="chg-after" name="chg-after" inputmode="decimal" min="0" step="any" value="120000" autocomplete="off">
+                <span class="unit">값</span>
+              </div>
+              <span class="hint">변한 뒤 값</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-panel" data-mode-panel="reverse" hidden>
+          <div class="grid-2">
+            <div class="field">
+              <label for="rev-part">부분 값</label>
+              <div class="input-group">
+                <input class="input" type="number" id="rev-part" name="rev-part" inputmode="decimal" min="0" step="any" value="41300" autocomplete="off">
+                <span class="unit">값</span>
+              </div>
+              <span class="hint">전체의 일부인 금액이나 수</span>
+            </div>
+            <div class="field">
+              <label for="rev-rate">비율 (%)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="rev-rate" name="rev-rate" inputmode="decimal" min="0.0001" step="0.1" value="70" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">부분 값이 전체에서 차지하는 비율</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-panel" data-mode-panel="margin" hidden>
+          <div class="grid-2">
+            <div class="field">
+              <label for="mar-cost">원가 (원)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="mar-cost" name="mar-cost" inputmode="numeric" min="0" step="100" value="30000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">매입원가·제작원가</span>
+            </div>
+            <div class="field">
+              <label for="mar-margin">목표 마진율 (%)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="mar-margin" name="mar-margin" inputmode="decimal" min="0" max="99.9" step="0.5" value="30" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">판매가 대비 남기고 싶은 비율 (100 미만)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="percent-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="percent-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="percent-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="percent-result">
+          <p class="muted">계산 종류를 고르고 값을 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+        <!-- ===== 후원 배너: site-config.js의 support.enabled=true, support.url 설정 시 표시 ===== -->
+        <aside class="support-card" data-support-card hidden aria-label="후원 안내">
+          <p class="support-title"><span aria-hidden="true">☕</span> 도움이 됐다면, 커피 한 잔 후원하기</p>
+          <p class="support-desc">모아툴은 회원가입·설치 없이 무료로 운영돼요. 도메인·서버 비용을 후원으로 마련하고 있어요. 부담 없는 금액이면 충분합니다.</p>
+          <a class="btn btn-sm support-btn" data-support-link href="#" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기</a>
+          <p class="support-note" data-support-note>후원은 자발적인 응원이며, 도구 이용이나 광고와는 무관합니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>계산 종류</strong>에서 할인가 계산·전체의 X%·증감률·비율 역산·목표 마진 판매가 중 하나를 고릅니다.</li>
+          <li>아래에 나타나는 칸에 숫자를 입력하면 입력하는 즉시 결과가 갱신됩니다. 쉼표(,)가 들어간 금액도 그대로 붙여넣을 수 있습니다.</li>
+          <li>결과에서 주요 숫자와 함께 계산식, 중간 값(할인액·증감량·나머지·마진액)을 확인합니다.</li>
+          <li><strong>예시 넣기</strong>는 현재 계산 종류의 예시 값(할인가는 59,000원·30%)을 채우고, <strong>초기화</strong>는 모든 입력을 처음 상태로 되돌립니다.</li>
+          <li><strong>결과 복사</strong>를 누르면 계산 결과 요약을 클립보드에 복사합니다.</li>
+        </ol>
+
+        <h2>계산식</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">계산 종류</th>
+                <th scope="col">계산식</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>할인가 계산</td>
+                <td>할인액 = 정가 × 할인율 ÷ 100<br>최종가 = 정가 − 할인액 − 추가 할인</td>
+                <td>59,000원 30% 할인 → 할인액 17,700원, 최종가 41,300원</td>
+              </tr>
+              <tr>
+                <td>전체의 X%</td>
+                <td>결과 = 전체 × X ÷ 100</td>
+                <td>100,000의 15% → 15,000</td>
+              </tr>
+              <tr>
+                <td>증감률</td>
+                <td>증감률 = (이후 − 이전) ÷ 이전 × 100</td>
+                <td>100,000 → 120,000 → +20%</td>
+              </tr>
+              <tr>
+                <td>비율 역산</td>
+                <td>전체 = 부분 ÷ 비율 × 100</td>
+                <td>41,300이 전체의 70% → 전체 59,000</td>
+              </tr>
+              <tr>
+                <td>목표 마진 판매가</td>
+                <td>판매가 = 원가 ÷ (1 − 마진율 ÷ 100)</td>
+                <td>원가 30,000원·마진 30% → 42,857원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>금액·비율 표시 기준</h3>
+        <ul>
+          <li>금액(원)은 원 단위로 반올림해 표시하고, 퍼센트는 소수 둘째 자리까지 표시합니다.</li>
+          <li>계산 중간에는 반올림하지 않은 값을 사용합니다. 화면의 반올림된 숫자끼리 다시 곱하면 1원 정도 차이가 날 수 있습니다.</li>
+          <li>할인율은 0~100%, 목표 마진율은 100% 미만이어야 합니다. 이전 값이 0이면 증감률을 계산할 수 없습니다.</li>
+        </ul>
+
+        <h3>자주 쓰는 활용 예</h3>
+        <ul>
+          <li><strong>세일 상품 최종가</strong> — 59,000원 상품이 30% 할인이면 41,300원. 쿠폰 3,000원을 더 쓰면 ‘추가 할인 금액’에 3,000을 넣어 38,300원을 바로 확인합니다.</li>
+          <li><strong>원가 인상·환율 변동률</strong> — 사입 원가가 100,000원에서 120,000원으로 오르면 증감률 +20%. 판매가를 같은 비율로 올릴지 판단할 때 씁니다.</li>
+          <li><strong>할인율 역산</strong> — 정가와 판매가를 알 때: 판매가 ÷ 정가 × 100을 ‘전체의 X%’ 모드로 구하면 판매가가 정가의 몇 %인지(70%) 알 수 있고, 100에서 빼면 할인율(30%)이 됩니다.</li>
+          <li><strong>목표 마진 판매가</strong> — 원가 30,000원에 마진 30%를 남기려면 42,857원. 마켓 수수료까지 빼고 남길 가격은 <a href="../fee-calculator/">판매 수수료·순수익 계산기</a>의 ‘목표 마진 달성 판매가’에서 구하세요.</li>
+        </ul>
+
+        <h3>주의할 점</h3>
+        <ul>
+          <li>부가가치세가 별도인 거래라면 할인가에 부가세 10%가 더해질 수 있습니다. 최종 결제 금액은 결제 화면에서 확인하세요.</li>
+          <li>‘목표 마진 판매가’ 모드는 수수료·배송비를 반영하지 않은 단순 원가 기준입니다. 수수료가 있는 마켓 판매라면 수수료 계산기를 함께 쓰세요.</li>
+          <li>할인율이 큰 상품은 표시가와 실제 판매 이력 가격을 비교해 과장 할인 여부를 확인하는 것이 좋습니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>59,000원에서 30% 할인하면 얼마인가요?</summary>
+            <div class="faq-answer">
+              <p>할인액은 59,000 × 30% = 17,700원이고, 최종가는 59,000 − 17,700 = 41,300원입니다. 추가 할인 금액이나 쿠폰이 있으면 ‘추가 할인 금액’ 칸에 넣으면 최종가에 함께 반영됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>할인율은 어떻게 역으로 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>할인율 = (정가 − 판매가) ÷ 정가 × 100입니다. 예를 들어 정가 59,000원이 41,300원에 팔렸다면 41,300 ÷ 59,000 × 100 = 70%이므로 할인율은 30%입니다. 이 계산기의 ‘전체의 X%’ 모드에 정가와 판매가 비율을 넣으면 판매가를 확인할 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>증감률은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>증감률 = (이후 값 − 이전 값) ÷ 이전 값 × 100입니다. 100,000원에서 120,000원으로 늘었다면 (120,000 − 100,000) ÷ 100,000 × 100 = 20% 증가입니다. 이전 값이 0이면 비율을 정의할 수 없어 계산할 수 없습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>부분 값과 비율로 전체 금액을 구하려면?</summary>
+            <div class="faq-answer">
+              <p>‘비율 역산’ 모드에 부분 값과 그 값이 전체에서 차지하는 비율을 넣으면 됩니다. 전체 = 부분 ÷ 비율 × 100입니다. 예를 들어 41,300원이 전체의 70%라면 41,300 ÷ 70 × 100 = 59,000원이 전체 금액입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>목표 마진을 남기려면 얼마에 팔아야 하나요?</summary>
+            <div class="faq-answer">
+              <p>판매가 = 원가 ÷ (1 − 목표 마진율 ÷ 100)입니다. 원가 30,000원에 마진율 30%를 남기려면 30,000 ÷ (1 − 0.3) = 42,857원 이상에 팔아야 합니다. 마켓 수수료까지 빼고 남길 금액을 정하려면 판매 수수료 계산기의 ‘목표 마진 판매가’를 함께 쓰세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>금액은 어떻게 반올림되나요?</summary>
+            <div class="faq-answer">
+              <p>금액(원)은 원 단위로 반올림해 표시하고, 퍼센트는 소수 둘째 자리까지 표시합니다. 계산 중간에는 반올림하지 않은 값을 사용하므로 화면에 보이는 숫자끼리 다시 계산하면 1원 정도 차이가 날 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 값이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../fee-calculator/">
+          <strong>마켓 판매 수수료·순수익 계산기</strong>
+          <span>수수료를 뺀 순이익과 목표 마진 판매가를 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../customs-calculator/">
+          <strong>해외직구 관부가세 계산기</strong>
+          <span>면세 한도 초과 여부와 관세·부가세를 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../char-counter/">
+          <strong>글자수 세기·바이트 계산기</strong>
+          <span>상품명 50자·자기소개서 글자수 제한을 확인하세요.</span>
+        </a>
+        <a class="related-card" href="../../guides/resell-fee-comparison/">
+          <strong>가이드: 크림·번개장터·스마트스토어 수수료 비교</strong>
+          <span>2026년 기준 판매 채널별 수수료율을 한눈에 비교합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 계산기는 표시된 계산식을 적용한 참고용 도구입니다. 실제 결제·정산 금액은 부가세, 수수료, 반올림 정책에 따라 달라질 수 있습니다.
+    </aside>
+    <!-- ===== 제휴(파트너) 카드 자리: site-config.js의 partners 배열에 항목을 넣으면 표시 ===== -->
+    <aside class="partner-slot" data-partner-slot="percent-calculator" hidden aria-label="제휴 안내"></aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="./">퍼센트·할인율 계산기</a></li>
+          <li><a href="../char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

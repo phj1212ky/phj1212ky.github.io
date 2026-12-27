@@ -1797,3 +1797,39 @@ table.info td.num {
   font-size: 0.74rem;
   color: var(--muted);
 }
+
+/* ---------- 가이드 CTA ---------- */
+.guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin: 18px 0 6px;
+  padding: 16px 18px;
+  background: var(--primary-soft);
+  border: 1px solid #c8d6ff;
+  border-radius: var(--radius-sm);
+}
+
+.guide-cta > span {
+  flex: 1 1 260px;
+}
+
+.guide-cta-title {
+  display: block;
+  font-weight: 750;
+  color: var(--primary-dark);
+}
+
+.guide-cta-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.87rem;
+  color: var(--text-soft);
+}
+
+.guide-cta .btn {
+  flex: none;
+  white-space: nowrap;
+}
