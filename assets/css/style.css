@@ -460,6 +460,15 @@ textarea {
   color: var(--warn);
 }
 
+.tool-icon.neon {
+  background: #0b1030;
+  color: #29e3ff;
+}
+
+.tool-grid.game-grid {
+  grid-template-columns: minmax(0, 480px);
+}
+
 .tool-card h3 {
   margin: 4px 0 0;
   font-size: 1.22rem;
