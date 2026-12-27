@@ -12,7 +12,7 @@
  */
 window.SITE_CONFIG = {
   siteUrl: "https://phj1212ky.github.io",
-  adsenseClient: "",
+  adsenseClient: "ca-pub-4272237842586103",
   adsenseSlots: {
     top: "",
     mid: "",

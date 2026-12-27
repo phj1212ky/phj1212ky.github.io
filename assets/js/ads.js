@@ -10,7 +10,8 @@
   if (!cfg.adsEnabled || !cfg.adsenseClient) return;
 
   var scriptId = 'moatool-adsense-script';
-  if (!document.getElementById(scriptId)) {
+  var existing = document.querySelector('script[src*="adsbygoogle.js"]');
+  if (!existing && !document.getElementById(scriptId)) {
     var s = document.createElement('script');
     s.id = scriptId;
     s.async = true;
