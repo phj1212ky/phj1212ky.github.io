@@ -1,0 +1,186 @@
+# 모아툴 (MoaTool) — 무료 계산·변환 웹툴 허브
+
+검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
+빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
+
+- 상태: MVP 완성 (2026-12-27), 자동 검증 **PASS 321 / FAIL 0**
+- 사이트 주소: `https://moatool.example` (예시 도메인 — **배포 전 `scripts/configure.py`로 바꿔야 합니다**)
+
+---
+
+## 1. 들어 있는 도구 (3종)
+
+| 도구 | 주소 | 핵심 기능 | 기준 확인 |
+|---|---|---|---|
+| 해외직구 관부가세 계산기 | `/tools/customs-calculator/` | 면세 한도 판정(그 외 국가 $150 · 미국 발송 목록통관 $200), 관세·부가세, 총 결제 예상액, 품목별 관세율 프리셋 13종, 한미 FTA(관세 0%), 목록통관 불가 품목 $150 기준 | 관세청 안내 (2026-12) |
+| 마켓 판매 수수료·순수익 계산기 | `/tools/fee-calculator/` | 판매 수수료·정산금·순이익·마진율, 목표 마진 달성 판매가·손익분기 판매가 역산, 프리셋 16종(스마트스토어 4·번개장터 4·크림 2·쿠팡 2·당근·eBay 2·직접 입력) | 플랫폼 공개 요율 (2026-12) |
+| 이미지 용량 줄이기·포맷 변환기 | `/tools/image-converter/` | JPG·PNG·WebP 변환, 최대 가로/세로 조정(비율 유지), 품질 조절, JPG 배경색 합성, 여러 장 일괄 변환, 개별 다운로드, ZIP 전체 다운로드 — **100% 브라우저 Canvas 처리, 서버 업로드 없음** | 브라우저 표준 기능 |
+
+그 밖에 홈(`/`), 소개(`/about/`), 개인정보처리방침(`/privacy/`), 이용약관(`/terms/`), 404(`/404.html`),
+`sitemap.xml`, `robots.txt`, `ads.txt.example`, OG 이미지(1200×630), favicon이 포함되어 있습니다.
+
+## 2. SEO·수익화 요소
+
+- 페이지마다: `<title>`, meta description, canonical, Open Graph·Twitter 카드, `theme-color`, favicon, `lang="ko"`
+- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 3종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
+- 각 도구 페이지에 사용 방법, 계산식·원리, 표, FAQ(6문항), 관련 도구, 면책 안내를 넣어 AdSense 콘텐츠 요건을 충족하도록 작성
+- AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 승인 전에는 점선 안내 박스만 보이고 **광고 스크립트·외부 요청은 0건**
+- `assets/js/ads.js` + `assets/js/site-config.js`: `adsEnabled: true` 와 게시자 ID·슬롯 ID를 넣으면 해당 자리에 `<ins class="adsbygoogle">`가 자동 삽입
+- 반응형(모바일 메뉴 토글), 키보드 접근성(`skip-link`, label 연결, `aria-*`), 인쇄 시 광고·헤더 숨김
+
+## 3. 폴더 구조
+
+```
+webtool-hub/
+├─ index.html                       # 허브 홈
+├─ 404.html                         # 404 (자체 CSS, noindex)
+├─ about/ privacy/ terms/           # 소개 · 개인정보처리방침 · 이용약관 (index.html)
+├─ tools/
+│  ├─ customs-calculator/index.html
+│  ├─ fee-calculator/index.html
+│  └─ image-converter/index.html
+├─ assets/
+│  ├─ css/style.css                 # 공통 스타일 (외부 폰트·프레임워크 없음)
+│  ├─ js/
+│  │  ├─ site-config.js             # 사이트 주소·AdSense 설정 (여기만 고치면 됨)
+│  │  ├─ ads.js                     # 광고 자리 로더
+│  │  ├─ common.js                  # 모바일 메뉴·연도
+│  │  ├─ customs.js                 # 관부가세 계산 로직 + 화면
+│  │  ├─ fee.js                     # 수수료 계산 로직 + 프리셋 + 화면
+│  │  └─ image.js                   # 이미지 변환·ZIP 생성 + 화면
+│  └─ img/                          # apple-touch-icon.png, favicon-32.png, og/*.png
+├─ favicon.svg
+├─ robots.txt · sitemap.xml · ads.txt.example · .nojekyll
+├─ scripts/
+│  ├─ configure.py                  # 도메인·AdSense·연락처 일괄 반영 + ads.txt 생성
+│  └─ make_og_images.py             # OG 이미지·아이콘 재생성 (Pillow)
+├─ tests/verify_site.py             # 헤드리스 자동 검증 (Playwright + Chromium)
+└─ README.md
+```
+
+## 4. 로컬 미리보기
+
+```bash
+cd work/side-hustle/webtool-hub
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000/
+```
+
+(디렉터리 URL `/tools/customs-calculator/` 이 `index.html`을 찾도록 로컬 서버로 여는 것을 권장합니다. `file://`로 열면 디렉터리 링크가 목록으로 보입니다.)
+
+## 5. 배포 전 1회 설정 — 사이트 주소·문의 이메일
+
+모든 HTML·sitemap·robots의 예시 주소 `https://moatool.example`과 연락처 `contact@moatool.example`을 한 번에 바꿉니다.
+
+```bash
+python3 scripts/configure.py --site-url https://내도메인.com --contact-email hello@내도메인.com
+```
+
+- `--dry-run` 으로 바뀔 파일 수만 확인할 수 있습니다.
+- 다시 실행하면 이전 주소를 읽어 새 주소로 다시 치환하므로 도메인을 바꿔도 안전합니다.
+- 도메인이 아직 없다면:
+  - Cloudflare Pages 기본 주소: `https://<프로젝트이름>.pages.dev`
+  - GitHub Pages: `https://<아이디>.github.io/<저장소이름>` (프로젝트 하위 경로 배포 가능 — 상대경로로 작성되어 있음)
+  - 다만 AdSense는 소유한 루트 도메인(예: `moatool.kr`, 연 1~2만 원대)에 붙이는 편이 승인·관리에 유리합니다. `pages.dev`·`github.io` 주소로도 신청은 가능하지만 소유 도메인보다 제약이 있습니다.
+
+## 6. 배포하기 (둘 중 하나)
+
+### A. Cloudflare Pages (추천: 무료, 빠름, 커스텀 도메인 붙이기 쉬움)
+1. <https://dash.cloudflare.com> 로그인 → **Workers & Pages → Create → Pages → Upload assets** (또는 Git 저장소 연결)
+2. 프로젝트 이름 입력 → `webtool-hub` 폴더를 통째로 드래그(빌드 명령 없음, 출력 디렉터리 `/`)
+3. 배포 후 **Custom domains → Set up a custom domain** 으로 도메인 연결(Cloudflare에 도메인이 있으면 자동, 없으면 안내에 따라 네임서버 변경)
+4. `https://` 인증서 자동 발급 확인
+
+### B. GitHub Pages
+1. GitHub에 새 저장소 생성(Public) → `webtool-hub` **안의 내용물**을 루트에 업로드
+   ```bash
+   cd work/side-hustle/webtool-hub
+   git init && git add . && git commit -m "MoaTool MVP"
+   git branch -M main
+   git remote add origin https://github.com/<아이디>/<저장소>.git
+   git push -u origin main
+   ```
+2. 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)** → Save
+3. 1~2분 뒤 `https://<아이디>.github.io/<저장소>/` 접속 확인
+4. 커스텀 도메인은 같은 화면 **Custom domain** 에 입력 후 DNS(CNAME) 설정, **Enforce HTTPS** 체크
+
+### 배포 후 확인
+- `/sitemap.xml`, `/robots.txt`, `/404.html` 접속 확인
+- Google Search Console(<https://search.google.com/search-console>) + 네이버 서치어드바이저에 사이트 등록 → `sitemap.xml` 제출
+- (선택) `https://pages.dev` 대신 커스텀 도메인이라면 404 페이지 링크(루트 기준 `/tools/...`)가 정상인지 확인
+
+## 7. AdSense 연동 절차
+
+> 선행: 사이트가 공개 도메인에 배포되고, 홈·도구 3종·소개·방침·약관이 모두 열려 있어야 합니다.
+
+1. **신청**: <https://adsense.google.com> → 사이트 추가 → 사이트 URL 입력 → 소유권 확인
+   - 소유권 확인은 `ads.txt` 방식이 간단합니다. AdSense가 보여 주는 게시자 ID(`pub-…`)를 받으면 아래 명령으로 `ads.txt`와 사이트 설정을 함께 반영할 수 있습니다.
+   ```bash
+   python3 scripts/configure.py --site-url https://내도메인.com --adsense ca-pub-1234567890123456
+   ```
+   - 승인 전에는 광고 자리가 비어 있어도 됩니다(이 상태에서 `adsEnabled: true`가 되어도 `<head>`에 AdSense 스크립트만 로드되고, 슬롯 ID가 없으면 광고 자리는 그대로 안내 박스입니다).
+   - 검토 기간은 보통 며칠~수 주, 사이트 품질·트래픽에 따라 수개월(샌드박스) 걸릴 수 있습니다.
+2. **승인 후**: AdSense → 광고 → **광고 단위별**로 디스플레이 광고 단위 3개를 만듭니다(예: `top` 도구 상단, `mid` 홈 중간, `bottom` 도구 하단). 각 단위의 숫자 ID를 확인하세요.
+3. **슬롯 연결**:
+   ```bash
+   python3 scripts/configure.py --site-url https://내도메인.com \
+     --adsense ca-pub-1234567890123456 \
+     --slots top=1111111111,mid=2222222222,bottom=3333333333
+   ```
+   → `assets/js/site-config.js`의 `adsEnabled: true`, `adsenseClient`, `adsenseSlots`가 갱신되고 `ads.txt`가 생성됩니다.
+4. 배포 다시 올리기 → AdSense 관리 화면에서 `https://내도메인.com/ads.txt` 인식 확인 → 광고 게재 상태 점검.
+5. (선택) `ads.txt.example`은 안내용 예시 파일이므로 그대로 두어도 됩니다.
+
+### 광고 자리 위치
+- 홈: 도구 카드 아래 (`data-ad-slot="mid"`)
+- 도구 3종: 계산기/변환기 아래 (`data-ad-slot="top"`)
+- 소개·방침·약관·404: 광고 없음 (정책 페이지)
+
+## 8. 요율·기준이 바뀌면 고칠 곳
+
+| 내용 | 파일 | 위치 |
+|---|---|---|
+| 관세율 프리셋·면세 한도·부가세율 | `assets/js/customs.js` | `CATEGORIES`, `THRESHOLD_STANDARD`(150), `THRESHOLD_US`(200), `VAT_RATE`(10) |
+| 관부가세 페이지 표·FAQ·JSON-LD | `tools/customs-calculator/index.html` | “품목별 대표 관세율”, FAQ 영역, `application/ld+json` |
+| 마켓 수수료 프리셋 | `assets/js/fee.js` | `PRESETS` 배열(상품 수수료율·배송비 수수료율·고정 수수료·안내 문구) |
+| 수수료 페이지의 `<select>` 옵션 | `tools/fee-calculator/index.html` | `<select id="channel">` (id와 표시 이름을 `PRESETS`와 일치시킬 것) |
+| 수수료 페이지 표·FAQ·JSON-LD | `tools/fee-calculator/index.html` | “주요 채널 수수료 요약”, FAQ, JSON-LD |
+| 이미지 변환기 문구·표 | `tools/image-converter/index.html` | 본문 |
+| 사이트 주소·연락처·AdSense | `scripts/configure.py` 또는 `assets/js/site-config.js` | — |
+| OG 이미지·아이콘 | `scripts/make_og_images.py` | `python3 scripts/make_og_images.py` |
+
+**기준 확인일 표기(2026년 12월)를 바꾸는 것도 잊지 마세요.** 요율의 근거 자료:
+
+- 관세청 해외직구물품 예상세액 조회 — <https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do?mi=808> (목록통관 $150·미국 $200, 과세가격·관세·부가세 식)
+- KREAM FAQ — 판매자 등급 및 수수료 기준(2026.12.2 적용) <https://kream.co.kr/faq/>
+- 번개장터 판매자센터 수수료 안내 <https://seller.bunjang.co.kr/board/guide/proshop/fee> · 공지 1000(2025-09-17 개편)
+- 스마트스토어 고객센터 FAQ 15759(2025-06-02 수수료 개편) <https://help.sell.smartstore.naver.com/faq/content.help?faqId=15759>
+- 쿠팡 마켓플레이스 수수료 안내 <https://marketplace.coupang.com/guide-blog/guide-news6>
+- eBay 판매 수수료·국제수수료 <https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=5224>
+
+## 9. 자동 검증
+
+```bash
+pip install playwright pillow numpy html5lib
+python -m playwright install chromium
+python3 tests/verify_site.py
+```
+
+검증 항목(총 321개 체크):
+
+1. **정적 페이지 8개** — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
+2. **관부가세 계산기** — 문서 예시(250+20, 1400원, 13% → 91,854원 / 469,854원), $150·$200 경계(면세/과세), 미국 $200.01, 목록통관 불가($150 기준), 건강기능식품 자동 기준, 한미 FTA(관세 0%·부가세 42,000원), 서적(부가세 면제), IT 0%, 직접 입력 20%(448,000원), 200만원 초과 경고, 오류 처리, 초기화, 순수 함수 288케이스 독립 구현 대조
+3. **판매 수수료 계산기** — 기본 프리셋(수수료 6,630·정산 93,370·순이익 30,370·마진 30.4%·목표가 85,900), 배송비 포함, 번개장터 일반 6%, 크림 Level 1 20만원 → 정산 184,050원, eBay 14.7%, 직접 수정→‘직접 입력’ 전환, 목표 마진 95% 계산 불가, 음수 마진, 오류, 초기화, 프리셋·옵션 일치, 순수 함수 360케이스 대조
+4. **이미지 변환기** — PNG(투명) 1200×800·JPG 2000×1500 업로드 → WebP 70%·가로 1000px 변환(1000×667 / 1000×750, 용량 감소), 개별 다운로드 파일을 Pillow로 다시 열어 형식·크기 확인, ZIP 다운로드(무결성·파일명·내용), JPG 전환 시 투명 영역 배경색(#ff0000) 합성·원본 크기 복원, PNG 전환(품질 슬라이더 비활성), ZIP 중복 파일명 `(2)` 처리, 비이미지 파일 오류 표시, 개별 제거·목록 비우기, `buildZip`·`targetSize` 단위 확인
+5. **모바일(390px)** — 메뉴 버튼 표시/토글/Escape 닫기, 가로 스크롤 없음
+6. **HTML5 파싱** — html5lib 파싱 오류 0
+
+> `adsEnabled: true`(AdSense 승인 후) 상태에서 검증 스크립트를 돌리면 외부 광고 스크립트 요청이 발생해 “외부 요청 0건” 검사는 결과가 달라집니다. 구조 검증은 승인 전 상태(기본값)에서 돌리는 것을 기준으로 했습니다.
+
+## 10. 주의사항
+
+- 모든 계산 결과는 **참고용 추정치**이며 법적·세무·통관 자문이 아닙니다. 페이지마다 면책 안내가 들어 있습니다.
+- 세율·면세 한도·마켓 수수료율·프로모션은 수시로 바뀝니다. 배포 후에도 분기별로 최소 1회 근거 자료와 대조해 갱신하세요.
+- 이미지 변환기는 파일당 60MB까지, 브라우저 메모리 한도 안에서 동작합니다. HEIC 등 브라우저가 열지 못하는 형식은 오류로 표시됩니다.
+- `404.html`은 루트 기준 링크(`/tools/...`)를 씁니다. 프로젝트 하위 경로(`/저장소이름/`)에 배포하면서 404를 쓰려면 커스텀 도메인을 붙이거나 링크 앞에 저장소 이름을 넣으세요.
+- 문의 이메일 기본값 `contact@moatool.example` 은 예시입니다. 실제 운영 전 `--contact-email` 로 바꾸세요.

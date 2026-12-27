@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모아툴 — 무료 계산·변환 웹툴 허브 (관부가세·판매 수수료·이미지 변환)</title>
+  <meta name="description" content="해외직구 관부가세 계산기, 마켓 판매 수수료·마진 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로. 회원가입·설치 없이 브라우저에서 바로 동작합니다.">
+  <link rel="canonical" href="https://phj1212ky.github.io/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="모아툴 — 무료 계산·변환 웹툴 허브">
+  <meta property="og:description" content="관부가세 계산기, 판매 수수료·마진 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로.">
+  <meta property="og:url" content="https://phj1212ky.github.io/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="모아툴 — 무료 계산·변환 웹툴 허브">
+  <meta name="twitter:description" content="관부가세 계산기, 판매 수수료·마진 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-home.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://phj1212ky.github.io/#website",
+        "name": "모아툴",
+        "url": "https://phj1212ky.github.io/",
+        "inLanguage": "ko-KR",
+        "description": "해외직구 관부가세, 마켓 판매 수수료·마진, 이미지 용량 줄이기·포맷 변환을 한곳에서 무료로 제공하는 웹툴 허브"
+      },
+      {
+        "@type": "ItemList",
+        "name": "모아툴 무료 도구",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "해외직구 관부가세 계산기",
+            "url": "https://phj1212ky.github.io/tools/customs-calculator/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "마켓 판매 수수료·순수익 계산기",
+            "url": "https://phj1212ky.github.io/tools/fee-calculator/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "이미지 용량 줄이기·포맷 변환기",
+            "url": "https://phj1212ky.github.io/tools/image-converter/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "모아툴은 무료인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 모든 도구를 회원가입 없이 무료로 이용할 수 있습니다. 사이트 운영 비용은 화면에 표시되는 광고로 충당합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 금액이나 이미지 파일이 서버로 전송되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 계산은 입력한 값을 브라우저에서 바로 처리하고, 이미지 변환도 서버 업로드 없이 사용자의 기기 안에서만 처리됩니다. 입력값과 파일은 어디에도 저장되지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "계산 결과를 그대로 신고하거나 결제에 써도 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "모든 결과는 공개된 기준을 바탕으로 한 참고용 추정치입니다. 관세율·환율·마켓 수수료율은 시점과 조건에 따라 달라지므로, 실제 신고·결제 전에는 관세청 예상세액 조회나 각 플랫폼 판매자센터에서 최종 금액을 확인하세요."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/ads.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="tools/customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="tools/fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="tools/image-converter/">이미지 변환기</a></li>
+          <li><a href="about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">계산과 변환, 한곳에 모아툴</h1>
+      <p class="hero-lead">해외직구 관부가세부터 마켓 판매 수수료·순이익, 이미지 용량 줄이기까지. 회원가입도 설치도 없이 브라우저에서 바로 쓰는 무료 도구 모음입니다.</p>
+      <ul class="hero-badges">
+        <li>100% 무료</li>
+        <li>회원가입 없음</li>
+        <li>설치 없이 바로</li>
+        <li>입력값·파일 서버 전송 없음</li>
+      </ul>
+    </section>
+
+    <section class="section mt-0" aria-labelledby="tools-title">
+      <div class="section-head">
+        <h2 id="tools-title">무료 도구 3종</h2>
+        <p class="section-lead">필요한 도구를 골라 바로 사용해 보세요. 모든 계산은 입력하는 즉시 결과가 갱신됩니다.</p>
+      </div>
+
+      <div class="tool-grid">
+        <a class="tool-card" href="tools/customs-calculator/">
+          <span class="tool-icon" aria-hidden="true">🧾</span>
+          <h3>해외직구 관부가세 계산기</h3>
+          <p>물품가·국제배송비·환율·품목 관세율을 넣으면 면세 한도($150, 미국발 $200) 초과 여부와 관세·부가세, 총 결제 예상액을 계산합니다.</p>
+          <span class="tool-card-cta">계산하기</span>
+        </a>
+        <a class="tool-card" href="tools/fee-calculator/">
+          <span class="tool-icon teal" aria-hidden="true">📈</span>
+          <h3>판매 수수료·순수익 계산기</h3>
+          <p>스마트스토어·번개장터·크림·쿠팡·eBay 요율 프리셋으로 판매 수수료, 정산금, 순이익, 마진율과 목표 마진 판매가를 구합니다.</p>
+          <span class="tool-card-cta">계산하기</span>
+        </a>
+        <a class="tool-card" href="tools/image-converter/">
+          <span class="tool-icon amber" aria-hidden="true">🖼️</span>
+          <h3>이미지 용량 줄이기·변환기</h3>
+          <p>사진을 서버로 보내지 않고 브라우저에서 JPG·PNG·WebP로 변환하고, 최대 크기와 품질을 조절해 용량을 줄입니다. ZIP 일괄 다운로드 지원.</p>
+          <span class="tool-card-cta">변환하기</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 홈 중간 =====
+         AdSense 승인 후 assets/js/site-config.js에서 adsEnabled를 true로 바꾸고
+         adsenseSlots.mid 에 광고 단위 ID(data-ad-slot 숫자)를 넣으면 이 자리에 광고가 붙습니다. -->
+    <aside class="ad-slot" data-ad-slot="mid" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="prose">
+        <h2 id="why-title">왜 모아툴을 만들었나요?</h2>
+        <p>해외직구를 할 때마다 “이거 관세 맞나?”, 물건을 팔 때마다 “수수료 떼고 얼마 남지?”를 계산기 이곳저곳에서 찾아야 했습니다. 스마트폰 사진이 몇 장씩 쌓이면 용량을 줄일 때도 앱 설치나 회원가입을 요구하는 곳이 많고요. 모아툴은 그런 <strong>반복적인 계산과 변환</strong>을 회원가입 없이, 광고 몇 개와 함께 가볍게 처리하자는 목표로 시작했습니다.</p>
+        <p>모든 도구는 정적 웹페이지로 만들어져 브라우저에서만 동작합니다. 입력한 금액은 어느 서버에도 보내지 않고, 이미지 변환기는 선택한 사진을 서버에 올리지 않습니다. 결과를 확인하는 데 필요한 계산은 전부 사용자의 기기 안에서 끝납니다.</p>
+        <h3>도구 한눈에 보기</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">도구</th>
+                <th scope="col">무엇을 알려 주나요</th>
+                <th scope="col">이런 분께 유용해요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="tools/customs-calculator/">해외직구 관부가세 계산기</a></td>
+                <td>면세 한도 초과 여부, 관세·부가세, 총 결제 예상액</td>
+                <td>아마존·알리·이베이·배송대행지로 직구하는 분</td>
+              </tr>
+              <tr>
+                <td><a href="tools/fee-calculator/">판매 수수료·순수익 계산기</a></td>
+                <td>마켓 수수료, 정산금, 순이익, 마진율, 목표 마진 판매가</td>
+                <td>스마트스토어·번개장터·크림·쿠팡·eBay 셀러</td>
+              </tr>
+              <tr>
+                <td><a href="tools/image-converter/">이미지 용량 줄이기·변환기</a></td>
+                <td>JPG·PNG·WebP 변환, 크기 조정, 품질 조절, ZIP 다운로드</td>
+                <td>블로그·스마트스토어·SNS에 사진을 올리는 분</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>모아툴은 무료인가요?</summary>
+          <div class="faq-answer">
+            <p>네. 모든 도구를 회원가입 없이 무료로 이용할 수 있습니다. 사이트 운영 비용은 화면에 표시되는 광고로 충당합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>입력한 금액이나 이미지 파일이 서버로 전송되나요?</summary>
+          <div class="faq-answer">
+            <p>아니요. 계산은 입력한 값을 브라우저에서 바로 처리하고, 이미지 변환도 서버 업로드 없이 사용자의 기기 안에서만 처리됩니다. 입력값과 파일은 어디에도 저장되지 않습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산 결과를 그대로 신고하거나 결제에 써도 되나요?</summary>
+          <div class="faq-answer">
+            <p>모든 결과는 공개된 기준을 바탕으로 한 참고용 추정치입니다. 관세율·환율·마켓 수수료율은 시점과 조건에 따라 달라지므로, 실제 신고·결제 전에는 관세청 예상세액 조회나 각 플랫폼 판매자센터에서 최종 금액을 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+      <div class="note-box">
+        각 도구 페이지에 기준 확인 시점(2026년 12월)과 출처·계산식을 적어 두었습니다. 세율·수수료율은 바뀔 수 있으니 중요한 결정 전에는 공식 안내를 함께 확인하세요.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="about/">소개</a></li>
+          <li><a href="privacy/">개인정보처리방침</a></li>
+          <li><a href="terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

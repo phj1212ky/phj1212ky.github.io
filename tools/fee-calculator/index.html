@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마켓 판매 수수료·순수익 계산기 (스마트스토어·번개장터·크림·eBay) | 모아툴</title>
+  <meta name="description" content="판매가·원가·배송비와 마켓 수수료율을 넣으면 판매 수수료, 정산금, 순이익, 마진율, 목표 마진 달성 판매가와 손익분기 판매가를 계산합니다. 스마트스토어·번개장터·크림·쿠팡·eBay 요율 프리셋 포함.">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/fee-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="마켓 판매 수수료·순수익 계산기 | 모아툴">
+  <meta property="og:description" content="스마트스토어·번개장터·크림·쿠팡·eBay 수수료 프리셋으로 정산금, 순이익, 마진율, 목표 마진 판매가를 계산합니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/fee-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-fee.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="마켓 판매 수수료·순수익 계산기 | 모아툴">
+  <meta name="twitter:description" content="판매 수수료·정산금·순이익·마진율과 목표 마진 판매가를 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-fee.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/fee-calculator/#app",
+        "name": "마켓 판매 수수료·순수익 계산기",
+        "url": "https://phj1212ky.github.io/tools/fee-calculator/",
+        "description": "판매가·원가·배송비와 마켓 수수료율을 넣으면 판매 수수료, 정산금, 순이익, 마진율, 목표 마진 판매가와 손익분기 판매가를 계산합니다.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "스마트스토어·번개장터·크림·쿠팡·eBay 수수료 프리셋",
+          "판매 수수료·정산금·순이익·마진율 계산",
+          "목표 마진 달성 판매가와 손익분기 판매가 역산"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "마켓 판매 수수료·순수익 계산기", "item": "https://phj1212ky.github.io/tools/fee-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "스마트스토어 판매 수수료는 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2025년 6월 2일 개편 이후 주문관리(네이버페이) 수수료 1.98%~3.63%와 판매수수료(기본 3%, 판매자 마케팅 1%)가 함께 부과됩니다. 연매출 30억 원 이상·신규 사업자 일반 등급 기준으로는 기본 6.63%, 마케팅 유입 4.63%(VAT 포함)입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "번개장터 수수료는 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "일반상점은 상품 금액의 6%(2025년 9월 17일 이후 결제분)이고, 프로상점은 카테고리에 따라 6~10%입니다. 배송비를 따로 받으면 배송비의 3.5%가 부과됩니다. 번개머니로 정산받으면 상품가의 2.5%를 추가 적립하지만 인출 시 적립분은 소멸합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "크림(KREAM) 판매 수수료는 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "기본수수료 2,500원과 판매자 등급 수수료(Level 1 6.0% ~ Level 5 5.5%, VAT 별도)를 합친 금액에 부가세 10%를 더해 떼어 냅니다. 예를 들어 Level 1이 20만 원에 팔면 (2,500 + 200,000 × 6.0%) × 1.1 = 15,950원이 수수료로 정산금은 184,050원입니다. 검수센터 발송 배송비는 별도입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "마진율은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "이 계산기에서는 마진율 = 순이익 ÷ 판매가 × 100으로 계산합니다. 착한 마켓 수수료·배송비·원가를 모두 뺀 뒤 판매가로 나눈 값입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "목표 마진을 남기려면 얼마에 팔아야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "수수료가 판매가에 비례하므로, 원하는 마진율 m%가 있으면 판매가 = (고정 수수료 + 매입원가 + 실제 배송비 + 기타 비용 − 배송비×(1−배송비 수수료율)) ÷ (1 − 상품 수수료율 − m)로 역산합니다. 계산기에 목표 마진율을 넣으면 100원 단위로 올림한 판매가를 보여 줍니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "수수료율에 부가세가 포함되어 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 프리셋 요율은 각 플랫폼이 실제로 차감하는 부가세 포함 비율입니다. 판매자 본인의 부가가치세 신고·납부와 소득세는 이 계산에 포함되지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/fee.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="./" aria-current="page">판매 수수료 계산기</a></li>
+          <li><a href="../image-converter/">이미지 변환기</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">마켓 판매 수수료·순수익 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>마켓 판매 수수료·순수익 계산기</h1>
+      <p class="tool-lead">판매 채널을 고르고 판매가·매입원가·배송비를 넣으면 수수료와 정산금, 순이익, 마진율을 계산합니다. 목표 마진율을 남기는 판매가와 손익분기 판매가도 함께 알려 드립니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>스마트스토어·번개장터·크림·쿠팡·eBay 프리셋</span>
+        <span>요율 확인: 2026년 12월</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="판매 수수료 계산기">
+      <form class="calc-form" id="fee-form" novalidate>
+        <h2>판매 정보 입력</h2>
+
+        <div class="field">
+          <label for="channel">판매 채널 (수수료 프리셋)</label>
+          <select class="input" id="channel" name="channel">
+            <optgroup label="국내 마켓">
+              <option value="smartstore-general-basic" selected>스마트스토어 · 일반 등급 (기본 3%)</option>
+              <option value="smartstore-general-marketing">스마트스토어 · 일반 등급 (마케팅 1%)</option>
+              <option value="smartstore-small-basic">스마트스토어 · 영세 등급 (기본 3%)</option>
+              <option value="smartstore-small-marketing">스마트스토어 · 영세 등급 (마케팅 1%)</option>
+              <option value="bunjang-normal">번개장터 · 일반상점</option>
+              <option value="bunjang-pro-card">번개장터 · 프로상점 (트레이딩 카드·의류 10%)</option>
+              <option value="bunjang-pro-sale">번개장터 · 프로상점 (신발·가방 등 6% 프로모션)</option>
+              <option value="bunjang-pro-digital">번개장터 · 프로상점 (디지털·가전 6%)</option>
+              <option value="kream-level1">크림(KREAM) · Level 1 (등급 수수료 6.0%)</option>
+              <option value="kream-level5">크림(KREAM) · Level 5 (등급 수수료 5.5%)</option>
+              <option value="coupang-hobby">쿠팡 마켓플레이스 · 완구/취미·패션 등 (10.8%)</option>
+              <option value="coupang-digital">쿠팡 마켓플레이스 · 가전디지털 (7.8%)</option>
+              <option value="daangn">당근마켓 (판매자 수수료 0%)</option>
+            </optgroup>
+            <optgroup label="해외 마켓">
+              <option value="ebay-trading">eBay · 트레이딩 카드·수집품 (미국)</option>
+              <option value="ebay-general">eBay · 대부분 카테고리 (미국)</option>
+            </optgroup>
+            <optgroup label="직접 입력">
+              <option value="custom">직접 입력</option>
+            </optgroup>
+          </select>
+          <p class="preset-note" id="preset-note" aria-live="polite"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="price">판매가 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="price" name="price" inputmode="numeric" min="0" step="100" value="100000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">구매자가 결제하는 상품 가격</span>
+          </div>
+          <div class="field">
+            <label for="ship-fee">배송비 (구매자 결제, 원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="ship-fee" name="ship-fee" inputmode="numeric" min="0" step="100" value="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">무료배송이면 0</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="cost">매입원가 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="cost" name="cost" inputmode="numeric" min="0" step="100" value="60000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">상품을 사 온 가격(부가세 포함)</span>
+          </div>
+          <div class="field">
+            <label for="ship-cost">실제 배송비 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="ship-cost" name="ship-cost" inputmode="numeric" min="0" step="100" value="3000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">내가 내는 택배비·포장비 일부</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="other-cost">기타 비용 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="other-cost" name="other-cost" inputmode="numeric" min="0" step="100" value="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">광고비·수수료 외 비용</span>
+          </div>
+          <div class="field">
+            <label for="target-margin">목표 마진율 (%)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="target-margin" name="target-margin" inputmode="decimal" min="0" max="99" step="0.5" value="20" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <span class="hint">판매가 대비 남기고 싶은 순이익 비율</span>
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>수수료 상세 설정 (프리셋 값 자동 입력 · 직접 수정 가능)</summary>
+          <div class="advanced-body">
+            <div class="grid-3">
+              <div class="field">
+                <label for="product-rate">상품 수수료율 (%)</label>
+                <div class="input-group">
+                  <input class="input" type="number" id="product-rate" name="product-rate" inputmode="decimal" min="0" max="100" step="0.01" value="6.63" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ship-rate">배송비 수수료율 (%)</label>
+                <div class="input-group">
+                  <input class="input" type="number" id="ship-rate" name="ship-rate" inputmode="decimal" min="0" max="100" step="0.01" value="3.63" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fixed-fee">건당 고정 수수료 (원)</label>
+                <div class="input-group">
+                  <input class="input" type="number" id="fixed-fee" name="fixed-fee" inputmode="numeric" min="0" step="10" value="0" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+            </div>
+            <p class="small muted mb-0">값을 직접 고치면 채널이 ‘직접 입력’으로 바뀝니다. 모든 수수료율은 부가세 포함 실제 차감률 기준입니다.</p>
+          </div>
+        </details>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="fee-reset">초기화</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="fee-result">
+          <p class="muted">판매가를 입력하면 순이익과 마진율이 여기에 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>판매 채널</strong>에서 스마트스토어·번개장터·크림·쿠팡·eBay 등 판매처를 고르면 수수료율이 자동으로 채워집니다. 화면의 안내 문구에서 어떤 수수료가 합산된 값인지 확인하세요.</li>
+          <li><strong>판매가·매입원가·실제 배송비</strong>와 구매자가 내는 <strong>배송비</strong>를 입력합니다.</li>
+          <li>결과에서 <strong>총 수수료·정산금·순이익·마진율</strong>과 <strong>목표 마진 달성 판매가</strong>, <strong>손익분기 판매가</strong>를 확인합니다.</li>
+          <li>프리셋이 실제와 다르면 <strong>수수료 상세 설정</strong>을 펼쳐 수수료율이나 고정 수수료를 직접 고치세요.</li>
+        </ol>
+
+        <h2>계산식</h2>
+        <ul>
+          <li>상품 수수료 = 판매가 × 상품 수수료율</li>
+          <li>배송비 수수료 = 구매자 결제 배송비 × 배송비 수수료율</li>
+          <li>총 수수료 = 상품 수수료 + 배송비 수수료 + 건당 고정 수수료</li>
+          <li>정산금 = 판매가 + 구매자 결제 배송비 − 총 수수료</li>
+          <li>순이익 = 정산금 − 매입원가 − 실제 배송비 − 기타 비용</li>
+          <li>마진율 = 순이익 ÷ 판매가 × 100</li>
+          <li>손익분기 판매가 = (고정 수수료 + 매입원가 + 실제 배송비 + 기타 비용 − 배송비 × (1 − 배송비 수수료율)) ÷ (1 − 상품 수수료율)</li>
+          <li>목표 마진 판매가 = 같은 분자 ÷ (1 − 상품 수수료율 − 목표 마진율) — 100원 단위 올림</li>
+        </ul>
+
+        <h3>주요 채널 수수료 요약 (2026년 12월 확인)</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">채널</th>
+                <th scope="col">상품 수수료</th>
+                <th scope="col">배송비 수수료</th>
+                <th scope="col">메모</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>스마트스토어 · 일반 등급</td><td class="num">6.63% (기본)</td><td class="num">3.63%</td><td>주문관리 3.63% + 판매수수료 3% (마케팅 유입 시 4.63%)</td></tr>
+              <tr><td>스마트스토어 · 영세 등급</td><td class="num">4.98% (기본)</td><td class="num">1.98%</td><td>연매출 3억 원 이하 주문관리 1.98% + 판매수수료 3%</td></tr>
+              <tr><td>번개장터 · 일반상점</td><td class="num">6%</td><td class="num">3.5%</td><td>2025년 9월 17일 이후 결제분. 번개머니 2.5% 추가 적립</td></tr>
+              <tr><td>번개장터 · 프로상점</td><td class="num">6~10%</td><td class="num">3.5%</td><td>카테고리별(트레이딩 카드·의류 10%, 신발·가방 등 프로모션 6%)</td></tr>
+              <tr><td>크림(KREAM)</td><td class="num">2,750원 + 6.0~6.6%</td><td class="num">—</td><td>기본 2,500원 + 등급 수수료 5.5~6.0% (VAT 별도 ×1.1), 검수 배송비 별도</td></tr>
+              <tr><td>쿠팡 마켓플레이스</td><td class="num">8.58~11.88%</td><td class="num">3.3%</td><td>표시 요율 7.8~10.8%에 VAT 10% 반영. 월매출 100만 원↑ 월 이용료 55,000원</td></tr>
+              <tr><td>eBay(미국 등록 셀러)</td><td class="num">14.7~15.05%</td><td class="num">동일</td><td>수수료 13.25~13.6% + 국제수수료 1.45%, 주문당 $0.40 별도</td></tr>
+              <tr><td>당근마켓</td><td class="num">0%</td><td class="num">—</td><td>판매자 무료. 구매자 안심결제 이용료 3.3% 별도</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>주의할 점</h3>
+        <ul>
+          <li>표의 요율은 각 플랫폼 공개 안내를 바탕으로 한 대표값이며, <strong>카테고리·판매자 등급·프로모션</strong>에 따라 달라집니다.</li>
+          <li>부가가치세 신고·소득세, 반품·교환으로 생기는 비용, 유료 광고비는 이 계산에 포함되지 않았습니다.</li>
+          <li>쿠팡의 월 서비스 이용료처럼 매출과 무관하게 붙는 고정비는 ‘기타 비용’에 나눠 넣어 보세요.</li>
+          <li>판매가를 바꾸면 수수료도 함께 바뀌므로, 가격 인하 전에 마진율을 다시 확인하는 것이 좋습니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>스마트스토어 판매 수수료는 얼마인가요?</summary>
+            <div class="faq-answer">
+              <p>2025년 6월 2일 개편 이후 주문관리(네이버페이) 수수료 1.98%~3.63%와 판매수수료(기본 3%, 판매자 마케팅 1%)가 함께 부과됩니다. 연매출 30억 원 이상·신규 사업자 일반 등급 기준으로는 기본 6.63%, 마케팅 유입 4.63%(VAT 포함)입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>번개장터 수수료는 얼마인가요?</summary>
+            <div class="faq-answer">
+              <p>일반상점은 상품 금액의 6%(2025년 9월 17일 이후 결제분)이고, 프로상점은 카테고리에 따라 6~10%입니다. 배송비를 따로 받으면 배송비의 3.5%가 부과됩니다. 번개머니로 정산받으면 상품가의 2.5%를 추가 적립하지만 인출 시 적립분은 소멸합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>크림(KREAM) 판매 수수료는 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>기본수수료 2,500원과 판매자 등급 수수료(Level 1 6.0% ~ Level 5 5.5%, VAT 별도)를 합친 금액에 부가세 10%를 더해 떼어 냅니다. 예를 들어 Level 1이 20만 원에 팔면 (2,500 + 200,000 × 6.0%) × 1.1 = 15,950원이 수수료로 정산금은 184,050원입니다. 검수센터 발송 배송비는 별도입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>마진율은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>이 계산기에서는 마진율 = 순이익 ÷ 판매가 × 100으로 계산합니다. 마켓 수수료·배송비·원가를 모두 뺀 뒤 판매가로 나눈 값입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>목표 마진을 남기려면 얼마에 팔아야 하나요?</summary>
+            <div class="faq-answer">
+              <p>수수료가 판매가에 비례하므로, 원하는 마진율 m%가 있으면 판매가 = (고정 수수료 + 매입원가 + 실제 배송비 + 기타 비용 − 배송비 × (1 − 배송비 수수료율)) ÷ (1 − 상품 수수료율 − m)로 역산합니다. 계산기에 목표 마진율을 넣으면 100원 단위로 올림한 판매가를 보여 줍니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>수수료율에 부가세가 포함되어 있나요?</summary>
+            <div class="faq-answer">
+              <p>네. 프리셋 요율은 각 플랫폼이 실제로 차감하는 부가세 포함 비율입니다. 판매자 본인의 부가가치세 신고·납부와 소득세는 이 계산에 포함되지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../customs-calculator/">
+          <strong>해외직구 관부가세 계산기</strong>
+          <span>해외 사입 원가에 관세·부가세를 더해 실제 매입원가를 구해 보세요.</span>
+        </a>
+        <a class="related-card" href="../image-converter/">
+          <strong>이미지 용량 줄이기·변환기</strong>
+          <span>상품 사진을 JPG·WebP로 줄여 빠르게 올리세요.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 수수료율은 각 플랫폼이 공개한 안내를 2026년 12월에 확인한 대표값이며, 실제 정산 금액은 판매자 등급·카테고리·프로모션에 따라 달라집니다. 법률·세무 자문이 아닙니다.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="./">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

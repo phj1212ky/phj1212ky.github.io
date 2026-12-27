@@ -1,0 +1,4 @@
+# Google AdSense ads.txt 예시
+# AdSense 승인 후 발급받은 게시자 ID(pub-0000000000000000)로 바꾼 뒤
+# 이 파일을 ads.txt 로 복사(또는 `python3 scripts/configure.py --site-url ... --adsense ca-pub-...` 실행)하세요.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

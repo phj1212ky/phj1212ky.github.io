@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""모아툴 OG 이미지(1200x630)와 앱 아이콘을 생성합니다.
+
+사용법:
+    python3 scripts/make_og_images.py
+
+필요 패키지: Pillow (pip install pillow)
+한국어 폰트: Noto Sans CJK KR (경로가 다르면 FONT_CANDIDATES에 추가하세요)
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "assets" / "img" / "og"
+IMG_DIR = ROOT / "assets" / "img"
+
+FONT_CANDIDATES = [
+    "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+    "C:/Windows/Fonts/malgun.ttf",
+]
+
+W, H = 1200, 630
+
+
+def find_font() -> str:
+    for p in FONT_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    raise SystemExit("한국어 폰트(Noto Sans CJK KR 등)를 찾지 못했습니다. FONT_CANDIDATES를 확인하세요.")
+
+
+FONT_PATH = find_font()
+
+
+def font(size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(FONT_PATH, size)
+
+
+def lerp(a: int, b: int, t: float) -> int:
+    return int(round(a + (b - a) * t))
+
+
+def gradient_bg() -> Image.Image:
+    # 왼쪽 위 진한 남색 → 가운데 파랑 → 오른쪽 아래 청록
+    c0 = (24, 42, 120)
+    c1 = (43, 87, 232)
+    c2 = (14, 159, 138)
+    img = Image.new("RGB", (W, H))
+    px = img.load()
+    for y in range(H):
+        for x in range(W):
+            t = (x / W * 0.72) + (y / H * 0.28)
+            t = max(0.0, min(1.0, t))
+            if t < 0.55:
+                k = t / 0.55
+                col = (lerp(c0[0], c1[0], k), lerp(c0[1], c1[1], k), lerp(c0[2], c1[2], k))
+            else:
+                k = (t - 0.55) / 0.45
+                col = (lerp(c1[0], c2[0], k), lerp(c1[1], c2[1], k), lerp(c1[2], c2[2], k))
+            px[x, y] = col
+    return img
+
+
+def add_circles(img: Image.Image) -> None:
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+    d.ellipse([W - 330, -170, W + 170, 330], fill=(255, 255, 255, 22))
+    d.ellipse([W - 190, 420, W + 150, 760], fill=(255, 255, 255, 16))
+    d.ellipse([-160, H - 200, 180, H + 140], fill=(255, 255, 255, 12))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB"), (0, 0))
+
+
+def draw_brand_mark(draw: ImageDraw.ImageDraw, x: int, y: int, size: int) -> None:
+    r = int(size * 0.28)
+    draw.rounded_rectangle([x, y, x + size, y + size], radius=r, fill=(255, 255, 255))
+    pad = int(size * 0.22)
+    gap = int(size * 0.08)
+    cell = (size - pad * 2 - gap) // 2
+    colors = {
+        (0, 0): (43, 87, 232),
+        (1, 0): (157, 183, 255),
+        (0, 1): (157, 183, 255),
+        (1, 1): (43, 87, 232),
+    }
+    for (cx, cy), col in colors.items():
+        x0 = x + pad + cx * (cell + gap)
+        y0 = y + pad + cy * (cell + gap)
+        draw.rounded_rectangle([x0, y0, x0 + cell, y0 + cell], radius=int(cell * 0.25), fill=col)
+
+
+def fit_lines(draw: ImageDraw.ImageDraw, text: str, fnt: ImageFont.FreeTypeFont, max_w: int) -> list[str]:
+    """공백 기준 줄바꿈. \n 은 그대로 유지."""
+    lines: list[str] = []
+    for para in text.split("\n"):
+        words = para.split(" ")
+        cur = ""
+        for w in words:
+            trial = (cur + " " + w).strip()
+            if draw.textlength(trial, font=fnt) <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = w
+        lines.append(cur)
+    return lines
+
+
+def make_og(filename: str, title: str, subtitle: str, tag: str) -> None:
+    img = gradient_bg()
+    add_circles(img)
+    draw = ImageDraw.Draw(img)
+
+    # 상단 브랜드
+    draw_brand_mark(draw, 72, 58, 60)
+    draw.text((150, 64), "모아툴", font=font(36), fill=(255, 255, 255), stroke_width=1, stroke_fill=(255, 255, 255))
+    tw = draw.textlength("모아툴", font=font(36))
+    draw.text((150 + tw + 14, 74), "MoaTool", font=font(24), fill=(210, 224, 255))
+
+    # 태그(작은 알약)
+    tag_font = font(24)
+    tag_w = int(draw.textlength(tag, font=tag_font)) + 44
+    draw.rounded_rectangle([W - 72 - tag_w, 66, W - 72, 112], radius=23, outline=(255, 255, 255), width=2)
+    draw.text((W - 72 - tag_w + 22, 73), tag, font=tag_font, fill=(255, 255, 255))
+
+    # 제목
+    title_font = font(76)
+    lines = fit_lines(draw, title, title_font, W - 144)
+    y = 186
+    for line in lines:
+        draw.text((72, y), line, font=title_font, fill=(255, 255, 255), stroke_width=2, stroke_fill=(255, 255, 255))
+        y += 94
+
+    # 구분선
+    y += 14
+    draw.rounded_rectangle([72, y, 148, y + 6], radius=3, fill=(255, 255, 255))
+    y += 30
+
+    # 부제
+    sub_font = font(30)
+    for line in fit_lines(draw, subtitle, sub_font, W - 144):
+        draw.text((72, y), line, font=sub_font, fill=(224, 234, 255))
+        y += 44
+
+    # 하단
+    foot_font = font(22)
+    draw.text((72, H - 62), "무료 · 회원가입 없음 · 브라우저에서 바로", font=foot_font, fill=(206, 224, 255))
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out = OUT_DIR / filename
+    img.save(out, "PNG", optimize=True)
+    print("saved", out.relative_to(ROOT))
+
+
+def make_icon(size: int, out_path: Path) -> None:
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    r = int(size * 0.28)
+    d.rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill=(43, 87, 232, 255))
+    pad = int(size * 0.24)
+    gap = int(size * 0.07)
+    cell = (size - pad * 2 - gap) // 2
+    colors = {
+        (0, 0): (255, 255, 255, 255),
+        (1, 0): (157, 183, 255, 255),
+        (0, 1): (157, 183, 255, 255),
+        (1, 1): (255, 255, 255, 255),
+    }
+    for (cx, cy), col in colors.items():
+        x0 = pad + cx * (cell + gap)
+        y0 = pad + cy * (cell + gap)
+        d.rounded_rectangle([x0, y0, x0 + cell, y0 + cell], radius=int(cell * 0.24), fill=col)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "PNG", optimize=True)
+    print("saved", out_path.relative_to(ROOT))
+
+
+def main() -> None:
+    make_og(
+        "og-home.png",
+        "계산과 변환,\n한곳에 모아툴",
+        "관부가세 · 판매 수수료 · 이미지 변환\n회원가입 없이 바로 쓰는 무료 웹툴",
+        "무료 웹툴",
+    )
+    make_og(
+        "og-customs.png",
+        "해외직구\n관부가세 계산기",
+        "면세 한도 $150 · 미국 발송 $200\n관세 · 부가세 · 총 결제 예상액",
+        "계산기",
+    )
+    make_og(
+        "og-fee.png",
+        "마켓 판매 수수료\n순수익 계산기",
+        "스마트스토어 · 번개장터 · 크림 · 쿠팡 · eBay\n수수료 · 정산금 · 마진율 · 목표 판매가",
+        "계산기",
+    )
+    make_og(
+        "og-image.png",
+        "이미지 용량 줄이기\n포맷 변환기",
+        "JPG · PNG · WebP · 크기 조정 · ZIP 다운로드\n서버 업로드 없이 브라우저에서",
+        "변환기",
+    )
+    make_icon(180, IMG_DIR / "apple-touch-icon.png")
+    make_icon(32, IMG_DIR / "favicon-32.png")
+
+
+if __name__ == "__main__":
+    main()
