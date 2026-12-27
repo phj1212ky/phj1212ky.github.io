@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>모아툴 — 무료 계산·변환 웹툴 허브 (관부가세·판매 수수료·이미지 변환)</title>
-  <meta name="description" content="해외직구 관부가세 계산기, 마켓 판매 수수료·마진 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로. 회원가입·설치 없이 브라우저에서 바로 동작합니다.">
+  <title>모아툴 — 무료 계산·변환 웹툴 허브 (관부가세·판매 수수료·글자수·이미지 변환)</title>
+  <meta name="description" content="해외직구 관부가세 계산기, 마켓 판매 수수료·마진 계산기, 글자수·바이트 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로. 회원가입·설치 없이 브라우저에서 바로 동작합니다.">
   <link rel="canonical" href="https://phj1212ky.github.io/">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#2b57e8">
@@ -17,14 +17,14 @@
   <meta property="og:site_name" content="모아툴">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="모아툴 — 무료 계산·변환 웹툴 허브">
-  <meta property="og:description" content="관부가세 계산기, 판매 수수료·마진 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로.">
+  <meta property="og:description" content="관부가세 계산기, 판매 수수료·마진 계산기, 글자수·바이트 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로.">
   <meta property="og:url" content="https://phj1212ky.github.io/">
   <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="모아툴 — 무료 계산·변환 웹툴 허브">
-  <meta name="twitter:description" content="관부가세 계산기, 판매 수수료·마진 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로.">
+  <meta name="twitter:description" content="관부가세 계산기, 판매 수수료·마진 계산기, 글자수·바이트 계산기, 이미지 용량 줄이기·포맷 변환기를 한곳에서 무료로.">
   <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-home.png">
 
   <script type="application/ld+json">
@@ -37,7 +37,7 @@
         "name": "모아툴",
         "url": "https://phj1212ky.github.io/",
         "inLanguage": "ko-KR",
-        "description": "해외직구 관부가세, 마켓 판매 수수료·마진, 이미지 용량 줄이기·포맷 변환을 한곳에서 무료로 제공하는 웹툴 허브"
+        "description": "해외직구 관부가세, 마켓 판매 수수료·마진, 글자수·바이트 세기, 이미지 용량 줄이기·포맷 변환을 한곳에서 무료로 제공하는 웹툴 허브"
       },
       {
         "@type": "ItemList",
@@ -58,6 +58,12 @@
           {
             "@type": "ListItem",
             "position": 3,
+            "name": "글자수 세기·바이트 계산기",
+            "url": "https://phj1212ky.github.io/tools/char-counter/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
             "name": "이미지 용량 줄이기·포맷 변환기",
             "url": "https://phj1212ky.github.io/tools/image-converter/"
           }
@@ -88,6 +94,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "모든 결과는 공개된 기준을 바탕으로 한 참고용 추정치입니다. 관세율·환율·마켓 수수료율은 시점과 조건에 따라 달라지므로, 실제 신고·결제 전에는 관세청 예상세액 조회나 각 플랫폼 판매자센터에서 최종 금액을 확인하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "글자수와 바이트는 어떻게 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "글자수는 문자 개수이고, 바이트는 컴퓨터가 저장하는 용량 단위입니다. 한글은 EUC-KR 기준 2바이트, UTF-8 기준 3바이트라서 같은 글이라도 글자수보다 바이트가 2~3배 커집니다. 글자수·바이트 계산기에서 두 값과 자기소개서·스마트스토어 상품명·SNS 글자수 제한을 함께 확인할 수 있습니다."
             }
           }
         ]
@@ -127,6 +141,7 @@
         <ul>
           <li><a href="tools/customs-calculator/">관부가세 계산기</a></li>
           <li><a href="tools/fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="tools/char-counter/">글자수 계산기</a></li>
           <li><a href="tools/image-converter/">이미지 변환기</a></li>
           <li><a href="games/neon-merge/">미니게임</a></li>
           <li><a href="about/">소개</a></li>
@@ -138,7 +153,7 @@
   <main id="main" class="container page">
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">계산과 변환, 한곳에 모아툴</h1>
-      <p class="hero-lead">해외직구 관부가세부터 마켓 판매 수수료·순이익, 이미지 용량 줄이기까지. 회원가입도 설치도 없이 브라우저에서 바로 쓰는 무료 도구 모음입니다.</p>
+      <p class="hero-lead">해외직구 관부가세부터 마켓 판매 수수료·순이익, 글자수·바이트 세기, 이미지 용량 줄이기까지. 회원가입도 설치도 없이 브라우저에서 바로 쓰는 무료 도구 모음입니다.</p>
       <ul class="hero-badges">
         <li>100% 무료</li>
         <li>회원가입 없음</li>
@@ -149,7 +164,7 @@
 
     <section class="section mt-0" aria-labelledby="tools-title">
       <div class="section-head">
-        <h2 id="tools-title">무료 도구 3종</h2>
+        <h2 id="tools-title">무료 도구 4종</h2>
         <p class="section-lead">필요한 도구를 골라 바로 사용해 보세요. 모든 계산은 입력하는 즉시 결과가 갱신됩니다.</p>
       </div>
 
@@ -164,6 +179,12 @@
           <span class="tool-icon teal" aria-hidden="true">📈</span>
           <h3>판매 수수료·순수익 계산기</h3>
           <p>스마트스토어·번개장터·크림·쿠팡·eBay 요율 프리셋으로 판매 수수료, 정산금, 순이익, 마진율과 목표 마진 판매가를 구합니다.</p>
+          <span class="tool-card-cta">계산하기</span>
+        </a>
+        <a class="tool-card" href="tools/char-counter/">
+          <span class="tool-icon violet" aria-hidden="true">🔤</span>
+          <h3>글자수 세기·바이트 계산기</h3>
+          <p>자기소개서·상품명·SNS 글의 공백 포함·제외 글자수와 한글 2바이트·UTF-8 바이트, 단어·줄 수, 원고지 매수, X 가중치를 즉시 계산합니다.</p>
           <span class="tool-card-cta">계산하기</span>
         </a>
         <a class="tool-card" href="tools/image-converter/">
@@ -225,6 +246,11 @@
                 <td>스마트스토어·번개장터·크림·쿠팡·eBay 셀러</td>
               </tr>
               <tr>
+                <td><a href="tools/char-counter/">글자수 세기·바이트 계산기</a></td>
+                <td>공백 포함·제외 글자수, 한글 2바이트·UTF-8 바이트, 원고지 매수, 글자수 제한 프리셋</td>
+                <td>자기소개서를 쓰거나 상품명·SNS 글을 올리는 분</td>
+              </tr>
+              <tr>
                 <td><a href="tools/image-converter/">이미지 용량 줄이기·변환기</a></td>
                 <td>JPG·PNG·WebP 변환, 크기 조정, 품질 조절, ZIP 다운로드</td>
                 <td>블로그·스마트스토어·SNS에 사진을 올리는 분</td>
@@ -258,9 +284,15 @@
             <p>모든 결과는 공개된 기준을 바탕으로 한 참고용 추정치입니다. 관세율·환율·마켓 수수료율은 시점과 조건에 따라 달라지므로, 실제 신고·결제 전에는 관세청 예상세액 조회나 각 플랫폼 판매자센터에서 최종 금액을 확인하세요.</p>
           </div>
         </details>
+        <details>
+          <summary>글자수와 바이트는 어떻게 다른가요?</summary>
+          <div class="faq-answer">
+            <p>글자수는 문자 개수이고, 바이트는 컴퓨터가 저장하는 용량 단위입니다. 한글은 EUC-KR 기준 2바이트, UTF-8 기준 3바이트라서 같은 글이라도 글자수보다 바이트가 2~3배 커집니다. 글자수·바이트 계산기에서 두 값과 자기소개서·스마트스토어 상품명·SNS 글자수 제한을 함께 확인할 수 있습니다.</p>
+          </div>
+        </details>
       </div>
       <div class="note-box">
-        각 도구 페이지에 기준 확인 시점(2026년 12월)과 출처·계산식을 적어 두었습니다. 세율·수수료율은 바뀔 수 있으니 중요한 결정 전에는 공식 안내를 함께 확인하세요.
+        각 도구 페이지에 기준 확인 시점(2026년 12월)과 출처·계산식을 적어 두었습니다. 세율·수수료율·글자수 제한은 바뀔 수 있으니 중요한 결정 전에는 공식 안내를 함께 확인하세요.
       </div>
     </section>
   </main>
@@ -285,6 +317,7 @@
         <ul>
           <li><a href="tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
           <li><a href="tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="tools/char-counter/">글자수 세기·바이트 계산기</a></li>
           <li><a href="tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
           <li><a href="games/neon-merge/">NEON MERGE 웹게임</a></li>
         </ul>

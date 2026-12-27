@@ -412,7 +412,7 @@ textarea {
 /* ---------- Tool cards ---------- */
 .tool-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(236px, 1fr));
   gap: 18px;
 }
 
@@ -458,6 +458,11 @@ textarea {
 .tool-icon.amber {
   background: var(--warn-soft);
   color: var(--warn);
+}
+
+.tool-icon.violet {
+  background: #efeaff;
+  color: #5b3fd6;
 }
 
 .tool-icon.neon {
@@ -1549,6 +1554,82 @@ table.info td.num {
 
 .footer-bottom p {
   margin: 0;
+}
+
+/* ---------- 글자수·바이트 계산기 ---------- */
+.char-textarea {
+  min-height: 230px;
+  resize: vertical;
+  line-height: 1.65;
+  font-family: var(--font);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.limit-wrap {
+  margin: 4px 0 2px;
+}
+
+.limit-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.limit-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+
+.limit-bar-fill.warn {
+  background: var(--warn);
+}
+
+.limit-bar-fill.over {
+  background: var(--danger);
+}
+
+.limit-status {
+  margin: 7px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.sub-title {
+  font-size: 0.98rem;
+  margin: 16px 0 8px;
+}
+
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.word-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.84rem;
+  color: var(--text-soft);
+}
+
+.word-chip b {
+  font-weight: 700;
+  color: var(--text);
 }
 
 /* ---------- Misc ---------- */
