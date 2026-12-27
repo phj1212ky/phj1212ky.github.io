@@ -82,6 +82,8 @@
       paused: 'PAUSED', resume: 'RESUME', restart: 'RESTART',
       gameOver: 'GAME OVER', newBest: 'NEW RECORD!', playAgain: 'PLAY AGAIN',
       retryHint: 'Enter / Space to retry',
+      supportBtn: 'Buy me a coffee',
+      supportNote: 'NEON MERGE is free to play. If you had fun, buy me a coffee.',
       combo: 'COMBO', danger: 'DANGER',
       overNote: 'Biggest orb: {tier}',
       overNoteCombo: 'Tip: merge quickly to chain combos up to ×5.',
@@ -101,6 +103,8 @@
       paused: '일시정지', resume: '계속하기', restart: '다시 시작',
       gameOver: '게임 오버', newBest: '신기록!', playAgain: '다시 하기',
       retryHint: 'Enter / Space로 재시작',
+      supportBtn: '커피 한 잔 후원하기',
+      supportNote: '무료로 만든 게임이에요. 재미있었다면 커피 한 잔으로 응원해 주세요.',
       combo: '콤보', danger: '위험',
       overNote: '최대 오브: {tier}',
       overNoteCombo: '팁: 빨리 합칠수록 콤보가 쌓여 최대 ×5까지!',
@@ -146,6 +150,28 @@
   const finalBestEl = document.getElementById('final-best');
   const newBestEl = document.getElementById('new-best');
   const overNoteEl = document.getElementById('over-note');
+
+  // ------------------------------------------------------------------ support link (config-gated)
+  // window.NEON_SUPPORT_CONFIG.url 이 있을 때만 게임 오버 화면에 후원 버튼을 표시합니다.
+  // 게임 포털(CrazyGames·Poki 등) iframe 안에서는 포털 규정상 외부 링크가 금지되므로 자동으로 숨깁니다.
+  const overSupportEl = document.getElementById('over-support');
+  const overSupportLinkEl = document.getElementById('over-support-link');
+  const SUPPORT_URL = (function () {
+    try {
+      const cfg = window.NEON_SUPPORT_CONFIG || {};
+      if (cfg.portal === true) return '';
+      if (window.top !== window.self) return '';
+      if (/(?:^|[?&])(?:portal|embed)=1(?:&|$)/.test(window.location.search || '')) return '';
+      return (typeof cfg.url === 'string' && /^https?:\/\//.test(cfg.url)) ? cfg.url : '';
+    } catch (e) { return ''; }
+  })();
+
+  function applySupportConfig() {
+    if (!overSupportEl) return;
+    if (!SUPPORT_URL) { overSupportEl.classList.add('hidden'); return; }
+    if (overSupportLinkEl) overSupportLinkEl.setAttribute('href', SUPPORT_URL);
+    overSupportEl.classList.remove('hidden');
+  }
 
   // ------------------------------------------------------------------ state
   const audio = new window.NeonAudio();
@@ -1406,6 +1432,7 @@
     loadPrefs();
     bindEvents();
     applyLang();
+    applySupportConfig();
     showScreen('start');
     layout();
     window.__NEON__ = api;

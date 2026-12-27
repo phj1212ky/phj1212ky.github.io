@@ -120,6 +120,7 @@
   </script>
 
   <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
   <script src="../../assets/js/ads.js" defer></script>
   <script src="../../assets/js/common.js" defer></script>
   <script src="../../assets/js/image.js" defer></script>
@@ -248,6 +249,14 @@
       <ul class="file-list" id="file-list" aria-label="변환할 이미지 목록"></ul>
     </section>
 
+    <!-- ===== 후원 배너: site-config.js의 support.enabled=true, support.url 설정 시 표시 ===== -->
+    <aside class="support-card" data-support-card hidden aria-label="후원 안내">
+      <p class="support-title"><span aria-hidden="true">☕</span> 도움이 됐다면, 커피 한 잔 후원하기</p>
+      <p class="support-desc">모아툴은 회원가입·설치 없이 무료로 운영돼요. 도메인·서버 비용을 후원으로 마련하고 있어요. 부담 없는 금액이면 충분합니다.</p>
+      <a class="btn btn-sm support-btn" data-support-link href="#" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기</a>
+      <p class="support-note" data-support-note>후원은 자발적인 응원이며, 도구 이용이나 광고와는 무관합니다.</p>
+    </aside>
+
     <!-- ===== AdSense 슬롯: 도구 상단 =====
          AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
     <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
@@ -357,6 +366,9 @@
     <aside class="note-box" aria-label="면책 안내">
       <strong>안내</strong> — 변환 결과는 브라우저가 지원하는 형식과 기기 성능에 따라 달라질 수 있습니다. 중요한 원본 파일은 따로 보관한 뒤 이용하세요. 변환은 원본 파일을 수정하지 않습니다.
     </aside>
+    <!-- ===== 제휴(파트너) 카드 자리: site-config.js의 partners 배열에 항목을 넣으면 표시 ===== -->
+    <aside class="partner-slot" data-partner-slot="image-converter" hidden aria-label="제휴 안내"></aside>
+
   </main>
 
   <footer class="site-footer">

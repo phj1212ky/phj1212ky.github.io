@@ -96,11 +96,24 @@
         <p id="over-note" class="over-note"></p>
         <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="playAgain">PLAY AGAIN</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space to retry</p>
+        <!-- 후원 링크: window.NEON_SUPPORT_CONFIG.url 이 있을 때만 표시 (포털 iframe/portal=1 에서는 자동 숨김) -->
+        <div id="over-support" class="over-support hidden">
+          <a id="over-support-link" class="support-pill" href="#" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">☕</span><span data-i18n="supportBtn">커피 한 잔 후원하기</span>
+          </a>
+          <p class="over-support-note" data-i18n="supportNote">무료로 만든 게임이에요. 재미있었다면 커피 한 잔으로 응원해 주세요.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <noscript><p style="color:#fff;text-align:center;padding:2em">NEON MERGE needs JavaScript enabled to run.</p></noscript>
+
+  <!-- 후원 링크 설정: url 에 http(s) 주소를 넣으면 게임 오버 화면에 후원 버튼이 표시됩니다.
+       외부 게임 포털(CrazyGames·Poki 등) 입점 빌드에서는 비워 두거나 portal: true 로 둡니다. -->
+  <script>
+    window.NEON_SUPPORT_CONFIG = { url: "", portal: false };
+  </script>
 
   <script src="js/audio.js"></script>
   <script src="js/game.js"></script>

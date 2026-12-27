@@ -111,6 +111,7 @@
   </script>
 
   <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/support.js" defer></script>
   <script src="assets/js/ads.js" defer></script>
   <script src="assets/js/common.js" defer></script>
   <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
@@ -295,6 +296,17 @@
         각 도구 페이지에 기준 확인 시점(2026년 12월)과 출처·계산식을 적어 두었습니다. 세율·수수료율·글자수 제한은 바뀔 수 있으니 중요한 결정 전에는 공식 안내를 함께 확인하세요.
       </div>
     </section>
+    <!-- ===== 후원 배너(홈): site-config.js의 support.enabled=true, support.url 설정 시 표시 ===== -->
+    <aside class="support-card support-card-wide" data-support-card hidden aria-label="후원 안내">
+      <p class="support-title"><span aria-hidden="true">☕</span> 도움이 됐다면, 커피 한 잔 후원하기</p>
+      <p class="support-desc">모아툴은 회원가입·설치 없이 무료로 운영돼요. 도메인·서버 비용을 후원으로 마련하고 있어요. 부담 없는 금액이면 충분합니다.</p>
+      <a class="btn btn-sm support-btn" data-support-link href="#" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기</a>
+      <p class="support-note" data-support-note>후원은 자발적인 응원이며, 도구 이용이나 광고와는 무관합니다.</p>
+    </aside>
+
+    <!-- ===== 제휴(파트너) 카드 자리: site-config.js의 partners 배열에 항목을 넣으면 표시 ===== -->
+    <aside class="partner-slot" data-partner-slot="tools" hidden aria-label="제휴 안내"></aside>
+
   </main>
 
   <footer class="site-footer">
