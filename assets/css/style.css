@@ -42,6 +42,7 @@
   --shadow-lg: 0 2px 4px rgba(16, 24, 40, 0.04), 0 18px 40px -16px rgba(30, 67, 196, 0.26);
 
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans CJK KR",
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
@@ -3132,4 +3133,331 @@ table.data tr.total td {
 
 .recent-tools-list a:hover {
   background: #dbe6ff;
+}
+
+/* =========================================================
+   English edition (en/) + light/dark theme
+   ---------------------------------------------------------
+   - .header-actions / .lang-switch / .theme-toggle: EN-header controls
+   - .nav-lang: KO pages' header "KO / EN" switch (nav item)
+   - html[data-theme="dark"]: dark palette for the toggle on EN pages
+     (KO pages never set data-theme, so their look is unchanged)
+   ========================================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lang-switch a,
+.lang-switch span.lang-current {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  text-decoration: none;
+}
+
+.lang-switch a[aria-current="true"],
+.lang-switch .lang-current {
+  background: var(--primary);
+  color: #fff;
+}
+
+.lang-sep {
+  padding: 0 1px;
+  color: var(--border-strong);
+  font-weight: 600;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.98rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-soft);
+}
+
+.nav-lang a {
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 10px !important;
+  font-size: 0.8rem !important;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 860px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-switch {
+    font-size: 0.76rem;
+  }
+
+  .lang-switch a,
+  .lang-switch span.lang-current {
+    padding: 5px 8px;
+  }
+}
+
+/* ---------- Dark theme palette ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #121b2e;
+  --surface-2: #0e1728;
+  --text: #e8eefb;
+  --text-soft: #c5d2e8;
+  --muted: #93a4bd;
+  --border: #223047;
+  --border-strong: #35496b;
+
+  --primary: #5b7cfa;
+  --primary-dark: #9db4ff;
+  --primary-soft: #17264d;
+  --accent: #2dd4bf;
+  --accent-soft: #0c2e2b;
+
+  --cat-finance: #6b8cff;
+  --cat-finance-soft: #17264d;
+  --cat-shipping: #2dd4bf;
+  --cat-shipping-soft: #0c2e2b;
+  --cat-life: #a78bfa;
+  --cat-life-soft: #241d4a;
+
+  --ok: #4ade80;
+  --ok-soft: #10331f;
+  --warn: #fbbf24;
+  --warn-soft: #3a2a0d;
+  --danger: #f87171;
+  --danger-soft: #3a1616;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .site-header {
+  background: rgba(11, 18, 32, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px -22px rgba(0, 0, 0, 0.8);
+}
+
+html[data-theme="dark"] .site-footer {
+  background: linear-gradient(180deg, rgba(18, 27, 46, 0.96), #0c1424);
+}
+
+html[data-theme="dark"] .input,
+html[data-theme="dark"] select.input,
+html[data-theme="dark"] input.input,
+html[data-theme="dark"] .choice {
+  background: var(--surface);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .input::placeholder {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .choice:has(input:checked) {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .stat {
+  background: var(--surface-2);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .calc-formula {
+  background: linear-gradient(180deg, #101b31 0%, #0d1626 100%);
+  border-color: var(--border);
+  border-left-color: var(--primary);
+}
+
+html[data-theme="dark"] .tool-meta span {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .nav-panel {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .btn-ghost {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-soft);
+}
+
+html[data-theme="dark"] .btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+html[data-theme="dark"] .next-step-card,
+html[data-theme="dark"] .next-step-copy {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .next-step-card:hover,
+html[data-theme="dark"] .next-step-card:focus-visible,
+html[data-theme="dark"] .next-step-copy:hover,
+html[data-theme="dark"] .next-step-copy:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+html[data-theme="dark"] .result-badge.free {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: rgba(74, 222, 128, 0.25);
+}
+
+html[data-theme="dark"] .result-main .result-value {
+  color: #a9c1ff;
+  background: linear-gradient(120deg, #b9cdff 0%, #7c9bff 55%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html[data-theme="dark"] .ad-slot {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .table-scroll {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .tool-finder {
+  background: rgba(18, 27, 46, 0.92);
+  border-color: var(--border);
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .tool-finder .search-input {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .tool-finder .filter-chip {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-soft);
+}
+
+html[data-theme="dark"] .tool-finder .filter-chip.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .note-box.info {
+  border-color: #2d4a8f;
+  color: #b9c9ff;
+}
+
+html[data-theme="dark"] .note-box.warn {
+  border-color: #6b4d12;
+}
+
+html[data-theme="dark"] .note-box.ok {
+  border-color: #1d5c3a;
+}
+
+html[data-theme="dark"] .tool-icon.violet {
+  background: #241d4a;
+  color: #c4b5fd;
+}
+
+html[data-theme="dark"] .recent-tools-list a:hover {
+  background: #22345f;
+}
+
+.nav-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nav-lang .lang-ko {
+  padding: 0 2px;
+  font-weight: 750;
+  color: var(--text-soft);
+}
+
+@media (max-width: 860px) {
+  .nav-lang {
+    padding: 8px 12px;
+  }
+}
+
+html[data-theme="dark"] .calc-result {
+  background: linear-gradient(180deg, #141f35 0%, #101a2d 100%);
+  border-color: var(--border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .site-nav a[aria-current="page"] {
+  background: linear-gradient(135deg, #3556d6 0%, #2743ad 100%);
+  color: #fff;
+}
+
+table.data th .sub {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
 }

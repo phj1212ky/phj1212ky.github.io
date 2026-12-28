@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI & Calorie Calculator — WHO BMI, BMR, TDEE & Macros | MoaTool</title>
+  <meta name="description" content="Free BMI and calorie calculator: WHO BMI category, BMR (Mifflin-St Jeor), daily calories to lose, maintain or gain weight, and protein, carb and fat targets. Metric or imperial units.">
+  <meta name="keywords" content="BMI calculator, calorie calculator, BMR calculator, TDEE calculator, macro calculator, weight loss calories, WHO BMI, Mifflin-St Jeor">
+  <link rel="canonical" href="https://phj1212ky.github.io/en/bmi-calculator/">
+  <link rel="alternate" hreflang="en" href="https://phj1212ky.github.io/en/bmi-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://phj1212ky.github.io/tools/bmi-calorie-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://phj1212ky.github.io/en/bmi-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/result-card.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoaTool">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="BMI & Calorie Calculator | MoaTool">
+  <meta property="og:description" content="WHO BMI, BMR, daily calories to lose, maintain or gain weight, and protein, carb and fat targets — metric or imperial.">
+  <meta property="og:url" content="https://phj1212ky.github.io/en/bmi-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-en-bmi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BMI & Calorie Calculator | MoaTool">
+  <meta name="twitter:description" content="WHO BMI, BMR, daily calories to lose, maintain or gain weight, and protein, carb and fat targets — metric or imperial.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-en-bmi.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/en/bmi-calculator/#app",
+        "name": "BMI & Calorie Calculator",
+        "url": "https://phj1212ky.github.io/en/bmi-calculator/",
+        "description": "Free BMI and calorie calculator: WHO BMI category, BMR (Mifflin-St Jeor), TDEE, calorie targets for losing, maintaining or gaining weight, and macro targets in metric or imperial units.",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web browser (JavaScript)",
+        "browserRequirements": "Requires JavaScript in a modern browser",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "WHO BMI category",
+          "Basal metabolic rate (Mifflin-St Jeor)",
+          "Total daily energy expenditure (TDEE)",
+          "Calorie targets to lose, maintain or gain weight",
+          "Daily protein, carbohydrate and fat targets",
+          "Metric and imperial units"
+        ],
+        "isPartOf": {
+          "@id": "https://phj1212ky.github.io/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "MoaTool",
+            "item": "https://phj1212ky.github.io/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "BMI & Calorie Calculator",
+            "item": "https://phj1212ky.github.io/en/bmi-calculator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a healthy BMI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the WHO scale, a BMI of 18.5 to 24.9 is normal weight, below 18.5 is underweight, 25.0 to 29.9 is overweight, and 30.0 or above is obesity (class I: 30–34.9, class II: 35–39.9, class III: 40+). Some health authorities in Asia use lower cut-offs (23 and 25) — if your doctor uses those, follow their guidance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is BMR calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This calculator uses the Mifflin-St Jeor equation: men: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5; women: the same formula minus 161. BMR is the energy your body burns at rest during a day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is TDEE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TDEE (total daily energy expenditure) is your BMR multiplied by an activity factor: 1.2 sedentary, 1.375 light (1–3 days of exercise a week), 1.55 moderate (3–5 days), 1.725 active (6–7 days) or 1.9 very active (hard training or a physical job)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many calories do I need to lose 1 lb a week?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A deficit of about 500 kcal a day is roughly 1 lb (0.45 kg) of fat loss a week. The lose target never goes below 1,500 kcal for men or 1,200 kcal for women, because very low intakes are hard to sustain and can be unsafe without medical supervision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the protein, carb and fat targets personalised?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are general starting points: protein 1.5 g per kg of body weight, fat 25% of daily calories and the remaining calories from carbohydrates. Medical conditions, training goals and personal preference can change these — adjust with a registered dietitian or your doctor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use pounds, feet and inches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose Imperial at the top of the form and enter height in feet and inches and weight in pounds. The results are identical — the calculator converts to metric internally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my health details stored or sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything is calculated in your browser and nothing is uploaded. The values appear in the page address only so you can share a link with the same inputs, so avoid sharing links with personal health details you want to keep private."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/en-bmi.js" defer></script>
+  <script src="../../assets/js/result-card.js" defer></script>
+  <script src="../../assets/js/en-common.js" defer></script>
+  <!-- Google AdSense site verification & auto ads (publisher ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MoaTool home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">Moa<b>Tool</b></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../tools/bmi-calorie-calculator/" hreflang="ko" lang="ko">KO</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="./" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><span data-theme-icon aria-hidden="true">🌙</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="../">Home</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-en-tools"><span aria-hidden="true">🧮</span> Calculators<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-en-tools">
+              <ul>
+                <li><a href="../percentage-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>Percentage & Discount</a></li>
+                <li><a href="../loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>Loan & Mortgage</a></li>
+                <li><a href="../compound-interest-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>Compound Interest</a></li>
+                <li><a href="../bmi-calculator/" aria-current="page"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI & Calories</a></li>
+                <li><a href="../unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>Unit Converter</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../#tools">All English tools →</a>
+            </div>
+          </li>
+          <li><a href="../#why">Why MoaTool</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li class="nav-lang"><a href="../../tools/bmi-calorie-calculator/" hreflang="ko" lang="ko">한국어</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><span aria-current="page">BMI &amp; Calorie Calculator</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>BMI &amp; Calorie Calculator</h1>
+      <p class="tool-lead">Check your body mass index on the WHO scale, estimate the calories your body burns at rest (BMR) and per day (TDEE), and get daily calorie and macronutrient targets for losing, maintaining or gaining weight. Switch between metric and imperial units.</p>
+      <div class="tool-meta"><span>Free · No sign-up</span><span>WHO BMI · Mifflin-St Jeor BMR · TDEE</span><span>Metric or imperial units</span></div>
+    </header>
+
+    <section class="calculator" aria-label="BMI and calorie calculator">
+      <form class="calc-form" id="bmi-form" novalidate>
+        <h2>About you</h2>
+
+        <div class="field">
+          <span class="field-label" id="bmi-unit-label">Units</span>
+          <div class="choices" role="radiogroup" aria-labelledby="bmi-unit-label">
+            <label class="choice">
+              <input type="radio" name="bmi-unit" value="metric" checked>
+              Metric (cm, kg)
+            </label>
+            <label class="choice">
+              <input type="radio" name="bmi-unit" value="imperial">
+              Imperial (ft/in, lb)
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="bmi-gender-label">Sex</span>
+          <div class="choices" role="radiogroup" aria-labelledby="bmi-gender-label">
+            <label class="choice">
+              <input type="radio" name="bmi-gender" value="male" checked>
+              Male
+            </label>
+            <label class="choice">
+              <input type="radio" name="bmi-gender" value="female">
+              Female
+            </label>
+          </div>
+          <span class="hint">Used for the BMR constant (+5 for men, −161 for women) and the minimum calorie floor.</span>
+        </div>
+
+        <div class="field">
+          <label for="bmi-age">Age (years)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="bmi-age" name="bmi-age" inputmode="numeric" min="10" max="120" step="1" value="30" autocomplete="off">
+            <span class="unit">yrs</span>
+          </div>
+          <span class="hint">10 to 120 years</span>
+        </div>
+
+        <div data-unit-panel="metric">
+          <div class="grid-2">
+            <div class="field">
+              <label for="bmi-height">Height (cm)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="bmi-height" name="bmi-height" inputmode="decimal" min="100" max="250" step="0.1" value="175" autocomplete="off">
+                <span class="unit">cm</span>
+              </div>
+              <span class="hint">Example: 175 · 172.5</span>
+            </div>
+            <div class="field">
+              <label for="bmi-weight">Weight (kg)</label>
+              <div class="input-group">
+                <input class="input" type="number" id="bmi-weight" name="bmi-weight" inputmode="decimal" min="20" max="300" step="0.1" value="75" autocomplete="off">
+                <span class="unit">kg</span>
+              </div>
+              <span class="hint">Example: 75 · 82.4</span>
+            </div>
+          </div>
+        </div>
+
+        <div data-unit-panel="imperial" hidden>
+          <div class="field">
+            <label for="bmi-height-ft">Height (feet &amp; inches)</label>
+            <div class="grid-2">
+              <div class="input-group">
+                <input class="input" type="number" id="bmi-height-ft" name="bmi-height-ft" inputmode="numeric" min="3" max="8" step="1" value="5" autocomplete="off">
+                <span class="unit">ft</span>
+              </div>
+              <div class="input-group">
+                <input class="input" type="number" id="bmi-height-in" name="bmi-height-in" inputmode="decimal" min="0" max="11.9" step="0.5" value="9" autocomplete="off">
+                <span class="unit">in</span>
+              </div>
+            </div>
+            <span class="hint">Example: 5 ft 9 in</span>
+          </div>
+          <div class="field">
+            <label for="bmi-weight-lb">Weight (pounds)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="bmi-weight-lb" name="bmi-weight-lb" inputmode="decimal" min="44" max="661" step="0.1" value="165" autocomplete="off">
+              <span class="unit">lb</span>
+            </div>
+            <span class="hint">Example: 165 lb</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bmi-activity">Activity level</label>
+          <select class="input" id="bmi-activity" name="bmi-activity">
+            <option value="sedentary">Sedentary — little or no exercise (×1.2)</option>
+            <option value="light">Light — exercise 1–3 days a week (×1.375)</option>
+            <option value="moderate" selected>Moderate — exercise 3–5 days a week (×1.55)</option>
+            <option value="active">Active — exercise 6–7 days a week (×1.725)</option>
+            <option value="very-active">Very active — hard training or physical job (×1.9)</option>
+          </select>
+          <span class="hint">Multiplied by BMR to estimate total daily energy (TDEE).</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="button" class="btn btn-ghost" id="bmi-example">Load example</button>
+          <button type="button" class="btn btn-ghost" id="bmi-reset">Reset</button>
+          <button type="button" class="btn btn-ghost" id="bmi-copy">Copy result</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="Result">
+        <h2>Result</h2>
+        <div id="bmi-result">
+          <p class="muted">Enter your sex, age, height and weight to see your BMI and calorie targets.</p>
+        </div>
+        <div class="btn-row result-card-actions">
+          <button type="button" class="btn btn-ghost" data-result-card-btn="share" data-result-card-label="Share result image">Share result image</button>
+          <button type="button" class="btn btn-ghost" data-result-card-btn="download" data-result-card-label="Save as image">Save as image</button>
+        </div>
+        <aside class="next-step" aria-label="Next steps">
+          <p class="next-step-title">Next, people usually open</p>
+          <div class="next-step-grid">
+            <a class="next-step-card" href="../percentage-calculator/">
+              <strong>Percentage & Discount</strong>
+              <span>Calculate now →</span>
+            </a>
+            <a class="next-step-card" href="../loan-calculator/">
+              <strong>Loan & Mortgage</strong>
+              <span>Calculate now →</span>
+            </a>
+          </div>
+          <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>Copy link to this result</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== AdSense slot (top): appears after site-config.js adsEnabled + slot ID are set ===== -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="Advertisement">
+      <span><span class="ad-label">AD</span>Ad space — Google AdSense ads appear here once approved</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">How to use this calculator</h2>
+        <ol class="steps">
+          <li>Choose <strong>Metric</strong> or <strong>Imperial</strong> and enter your sex, age, height and weight.</li>
+          <li>Pick the <strong>activity level</strong> that best matches a normal week.</li>
+          <li>Read your BMI and WHO category, your BMR, TDEE, and daily calorie targets for maintaining, losing or gaining weight.</li>
+          <li>The table shows daily protein, carbohydrate and fat targets for each goal.</li>
+          <li><strong>Copy result</strong> copies a text summary; the buttons above it save or share a PNG card.</li>
+        </ol>
+
+        <h2>Formulas and thresholds</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col">Formula / scale</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BMI</td><td>weight (kg) ÷ height (m)²</td><td>WHO: &lt;18.5 underweight · 18.5–24.9 normal · 25–29.9 overweight · 30+ obesity</td></tr>
+              <tr><td>BMR</td><td>10 × kg + 6.25 × cm − 5 × age + 5 (men) / − 161 (women)</td><td>Mifflin-St Jeor equation</td></tr>
+              <tr><td>TDEE</td><td>BMR × activity factor (1.2 to 1.9)</td><td>Estimated daily energy use</td></tr>
+              <tr><td>Lose / gain</td><td>TDEE − 500 kcal / TDEE + 500 kcal</td><td>Minimum 1,500 kcal (men) · 1,200 kcal (women)</td></tr>
+              <tr><td>Macros</td><td>protein 1.5 g/kg · fat 25% of calories ÷ 9 · carbs the rest ÷ 4</td><td>Starting point, not a prescription</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Worked example — man, 30, 175 cm, 75 kg, moderately active</h3>
+        <ul>
+          <li>BMI: 75 ÷ 1.75² = <strong>24.5</strong> — normal weight (healthy weight range 56.7–76.3 kg)</li>
+          <li>BMR: 10 × 75 + 6.25 × 175 − 5 × 30 + 5 = <strong>1,699 kcal</strong></li>
+          <li>TDEE: 1,699 × 1.55 = <strong>2,633 kcal</strong> · lose 2,133 kcal · gain 3,133 kcal</li>
+          <li>Maintenance macros: protein 113 g · carbs 381 g · fat 73 g</li>
+        </ul>
+
+        <h3>Things to remember</h3>
+        <ul>
+          <li>BMI is a screening measure, not a diagnosis. It can call very muscular people overweight and does not capture where body fat sits — read it alongside waist size and body composition.</li>
+          <li>BMR and TDEE are estimates; individual metabolism varies by roughly ±10%.</li>
+          <li>Weight targets this calculator shows are weight-based guidance, not medical advice. Talk to a healthcare professional before big diet changes, especially with a medical condition, pregnancy or medication.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is a healthy BMI?</summary>
+            <div class="faq-answer">
+              <p>On the WHO scale, a BMI of 18.5 to 24.9 is normal weight, below 18.5 is underweight, 25.0 to 29.9 is overweight, and 30.0 or above is obesity (class I: 30–34.9, class II: 35–39.9, class III: 40+). Some health authorities in Asia use lower cut-offs (23 and 25) — if your doctor uses those, follow their guidance.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How is BMR calculated?</summary>
+            <div class="faq-answer">
+              <p>This calculator uses the Mifflin-St Jeor equation: men: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5; women: the same formula minus 161. BMR is the energy your body burns at rest during a day.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What is TDEE?</summary>
+            <div class="faq-answer">
+              <p>TDEE (total daily energy expenditure) is your BMR multiplied by an activity factor: 1.2 sedentary, 1.375 light (1–3 days of exercise a week), 1.55 moderate (3–5 days), 1.725 active (6–7 days) or 1.9 very active (hard training or a physical job).</p>
+            </div>
+          </details>
+          <details>
+            <summary>How many calories do I need to lose 1 lb a week?</summary>
+            <div class="faq-answer">
+              <p>A deficit of about 500 kcal a day is roughly 1 lb (0.45 kg) of fat loss a week. The lose target never goes below 1,500 kcal for men or 1,200 kcal for women, because very low intakes are hard to sustain and can be unsafe without medical supervision.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Are the protein, carb and fat targets personalised?</summary>
+            <div class="faq-answer">
+              <p>They are general starting points: protein 1.5 g per kg of body weight, fat 25% of daily calories and the remaining calories from carbohydrates. Medical conditions, training goals and personal preference can change these — adjust with a registered dietitian or your doctor.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I use pounds, feet and inches?</summary>
+            <div class="faq-answer">
+              <p>Yes. Choose Imperial at the top of the form and enter height in feet and inches and weight in pounds. The results are identical — the calculator converts to metric internally.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Are my health details stored or sent anywhere?</summary>
+            <div class="faq-answer">
+              <p>No. Everything is calculated in your browser and nothing is uploaded. The values appear in the page address only so you can share a link with the same inputs, so avoid sharing links with personal health details you want to keep private.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">Related tools</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../percentage-calculator/">
+          <strong>Percentage & Discount Calculator</strong>
+          <span>Sale prices after a discount, X% of a number, percentage change, reverse percentages and target-margin selling prices — with the formula shown.</span>
+        </a>
+        <a class="related-card" href="../loan-calculator/">
+          <strong>Loan & Mortgage Payment Calculator</strong>
+          <span>Monthly payment, total interest and a full amortization schedule for equal-payment, equal-principal and interest-only loans.</span>
+        </a>
+        <a class="related-card" href="../compound-interest-calculator/">
+          <strong>Compound Interest & Savings Calculator</strong>
+          <span>See how a starting amount plus monthly contributions grows over time, with APY, total interest and a year-by-year table.</span>
+        </a>
+        <a class="related-card" href="../unit-converter/">
+          <strong>Unit Converter — Length, Weight, Area & Temperature</strong>
+          <span>Convert length, weight, area and temperature — cm to feet, kg to pounds, square feet to square metres, °F to °C and more.</span>
+        </a>
+        <a class="related-card" href="../">
+          <strong>All MoaTool English tools</strong>
+          <span>Back to the English hub and FAQ.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="Disclaimer">
+      <strong>For general information only</strong> — BMI, BMR and calorie targets are estimates and not medical advice. Consult a doctor or registered dietitian for personal guidance.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">Moa<b>Tool</b></span>
+        </a>
+        <p>Free, no-nonsense calculators for money, loans, health and everyday conversions. No sign-up, no install, and nothing you type leaves your browser.</p>
+      </div>
+      <nav aria-label="English tools">
+        <h2>English tools</h2>
+        <ul>
+          <li><a href="../percentage-calculator/">Percentage & Discount Calculator</a></li>
+          <li><a href="../loan-calculator/">Loan & Mortgage Payment Calculator</a></li>
+          <li><a href="../compound-interest-calculator/">Compound Interest & Savings Calculator</a></li>
+          <li><a href="../bmi-calculator/">BMI & Calorie Calculator</a></li>
+          <li><a href="../unit-converter/">Unit Converter — Length, Weight, Area & Temperature</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site links">
+        <h2>MoaTool</h2>
+        <ul>
+          <li><a href="../../">MoaTool 한국어 (22 tools · 18 guides)</a></li>
+          <li><a href="../../about/">About (Korean)</a></li>
+          <li><a href="../../privacy/">Privacy Policy (Korean)</a></li>
+          <li><a href="../../terms/">Terms of Use (Korean)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> MoaTool. Results are estimates for general information only — not financial, tax, legal, or medical advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

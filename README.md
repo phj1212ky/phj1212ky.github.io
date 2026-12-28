@@ -3,8 +3,8 @@
 검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
 빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
 
-- 상태: 도구 22종·가이드 12편 (2026-12-28 갱신), 자동 검증 **PASS 2569 / FAIL 0**
-- 사이트 주소: `https://moatool.example` (예시 도메인 — **배포 전 `scripts/configure.py`로 바꿔야 합니다**)
+- 상태: 도구 22종·가이드 18편·영문판 `/en/` 6면(허브 + 계산기 5종) (2026-12-28 갱신)
+- 사이트 주소: `https://phj1212ky.github.io/` (라이브 · GitHub Pages `main` 브랜치 루트) · 영문판 `https://phj1212ky.github.io/en/`
 
 ---
 

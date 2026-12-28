@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compound Interest Calculator — Savings Growth & APY | MoaTool</title>
+  <meta name="description" content="Free compound interest calculator: see how a starting balance plus monthly contributions grows with monthly, quarterly or annual compounding. Includes APY, total interest and a year-by-year table.">
+  <meta name="keywords" content="compound interest calculator, savings calculator, investment growth calculator, APY calculator, monthly contribution calculator, future value calculator">
+  <link rel="canonical" href="https://phj1212ky.github.io/en/compound-interest-calculator/">
+  <link rel="alternate" hreflang="en" href="https://phj1212ky.github.io/en/compound-interest-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://phj1212ky.github.io/tools/savings-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://phj1212ky.github.io/en/compound-interest-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/result-card.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoaTool">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="Compound Interest & Savings Calculator | MoaTool">
+  <meta property="og:description" content="See how a starting amount and monthly contributions grow over time, with APY, total interest and a year-by-year table.">
+  <meta property="og:url" content="https://phj1212ky.github.io/en/compound-interest-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-en-compound.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compound Interest & Savings Calculator | MoaTool">
+  <meta name="twitter:description" content="See how a starting amount and monthly contributions grow over time, with APY, total interest and a year-by-year table.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-en-compound.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/en/compound-interest-calculator/#app",
+        "name": "Compound Interest & Savings Calculator",
+        "url": "https://phj1212ky.github.io/en/compound-interest-calculator/",
+        "description": "Free compound interest calculator with starting balance, monthly contributions, monthly, quarterly or annual compounding, APY and a year-by-year growth table.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser (JavaScript)",
+        "browserRequirements": "Requires JavaScript in a modern browser",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Future value of a lump sum plus monthly contributions",
+          "Monthly, quarterly and annual compounding",
+          "Effective annual yield (APY)",
+          "Total contributions and total interest earned",
+          "Year-by-year growth table"
+        ],
+        "isPartOf": {
+          "@id": "https://phj1212ky.github.io/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "MoaTool",
+            "item": "https://phj1212ky.github.io/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compound Interest & Savings Calculator",
+            "item": "https://phj1212ky.github.io/en/compound-interest-calculator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is compound interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compound interest is interest paid on your principal and on the interest already earned. With $10,000 at 7% compounded monthly, the first month earns about $58 in interest; the next month earns interest on $10,058. Over long periods that snowball effect becomes the largest part of the balance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between APR and APY?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "APR is the nominal annual rate before compounding. APY (effective annual yield) includes the effect of compounding: APY = (1 + rate ÷ n)^n − 1. A 7% nominal rate compounded monthly gives an APY of about 7.229%; compounded annually it equals 7%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are monthly contributions added at the start or end of the month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the end of each month. Depositing at the beginning of the month would earn one extra month of interest per deposit, so the balance would be slightly higher. This keeps the estimate conservative."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What rate should I enter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a savings account or CD, enter the APY your bank quotes (and choose annual compounding) for the closest match. For long-term investing, assumptions of roughly 5–8% a year are common, but returns are not guaranteed and vary by year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the calculator account for taxes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result is before tax. Interest earned in a taxable account is usually taxed as income when it is paid or withdrawn, which lowers what you keep. Tax-advantaged accounts (for example an IRA or 401(k) in the US) are taxed differently."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should interest compound to grow faster?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "More frequent compounding gives slightly more growth at the same nominal rate. At 7% a year, monthly compounding adds about 0.23 percentage points over annual compounding — meaningful over decades, but small next to the effect of the rate itself and how long you save."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/en-compound.js" defer></script>
+  <script src="../../assets/js/result-card.js" defer></script>
+  <script src="../../assets/js/en-common.js" defer></script>
+  <!-- Google AdSense site verification & auto ads (publisher ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MoaTool home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">Moa<b>Tool</b></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../tools/savings-calculator/" hreflang="ko" lang="ko">KO</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="./" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><span data-theme-icon aria-hidden="true">🌙</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="../">Home</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-en-tools"><span aria-hidden="true">🧮</span> Calculators<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-en-tools">
+              <ul>
+                <li><a href="../percentage-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>Percentage & Discount</a></li>
+                <li><a href="../loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>Loan & Mortgage</a></li>
+                <li><a href="../compound-interest-calculator/" aria-current="page"><span class="nav-panel-ico" aria-hidden="true">📈</span>Compound Interest</a></li>
+                <li><a href="../bmi-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI & Calories</a></li>
+                <li><a href="../unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>Unit Converter</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../#tools">All English tools →</a>
+            </div>
+          </li>
+          <li><a href="../#why">Why MoaTool</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li class="nav-lang"><a href="../../tools/savings-calculator/" hreflang="ko" lang="ko">한국어</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><span aria-current="page">Compound Interest &amp; Savings Calculator</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>Compound Interest &amp; Savings Calculator</h1>
+      <p class="tool-lead">See how savings grow when interest earns interest. Add a starting balance and optional monthly contributions, choose a rate and compounding frequency, and get the future balance, total interest, effective annual yield (APY) and a year-by-year breakdown.</p>
+      <div class="tool-meta"><span>Free · No sign-up</span><span>Monthly · Quarterly · Annual compounding</span><span>Year-by-year growth table</span></div>
+    </header>
+
+    <section class="calculator" aria-label="Compound interest and savings calculator">
+      <form class="calc-form" id="compound-form" novalidate>
+        <h2>Savings plan</h2>
+
+        <div class="field">
+          <label for="compound-initial">Starting amount ($)</label>
+          <div class="input-group input-prefix">
+            <span class="unit">$</span>
+            <input class="input" type="number" id="compound-initial" name="compound-initial" inputmode="decimal" min="0" step="100" value="10000" autocomplete="off">
+          </div>
+          <span class="hint">A lump sum you start with. Enter 0 if you start from nothing.</span>
+        </div>
+
+        <div class="field">
+          <label for="compound-monthly">Monthly contribution ($)</label>
+          <div class="input-group input-prefix">
+            <span class="unit">$</span>
+            <input class="input" type="number" id="compound-monthly" name="compound-monthly" inputmode="decimal" min="0" step="10" value="200" autocomplete="off">
+          </div>
+          <span class="hint">Added at the end of each month. Enter 0 for a lump sum only.</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="compound-rate">Annual interest rate (%)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="compound-rate" name="compound-rate" inputmode="decimal" min="0" max="100" step="0.1" value="7" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <span class="hint">Nominal annual rate</span>
+          </div>
+          <div class="field">
+            <label for="compound-years">Period (years)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="compound-years" name="compound-years" inputmode="numeric" min="1" max="60" step="1" value="20" autocomplete="off">
+              <span class="unit">yrs</span>
+            </div>
+            <span class="hint">1 to 60 years</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="compound-frequency">Compounding frequency</label>
+          <select class="input" id="compound-frequency" name="compound-frequency">
+            <option value="12" selected>Monthly (12 times a year)</option>
+            <option value="4">Quarterly (4 times a year)</option>
+            <option value="1">Annually (once a year)</option>
+          </select>
+          <span class="hint">How often interest is added to the balance.</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="button" class="btn btn-ghost" id="compound-example">Load example</button>
+          <button type="button" class="btn btn-ghost" id="compound-reset">Reset</button>
+          <button type="button" class="btn btn-ghost" id="compound-copy">Copy result</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="Result">
+        <h2>Result</h2>
+        <div id="compound-result">
+          <p class="muted">Enter a starting amount, monthly contribution, rate and period to see the growth.</p>
+        </div>
+        <div class="btn-row result-card-actions">
+          <button type="button" class="btn btn-ghost" data-result-card-btn="share" data-result-card-label="Share result image">Share result image</button>
+          <button type="button" class="btn btn-ghost" data-result-card-btn="download" data-result-card-label="Save as image">Save as image</button>
+        </div>
+        <aside class="next-step" aria-label="Next steps">
+          <p class="next-step-title">Next, people usually open</p>
+          <div class="next-step-grid">
+            <a class="next-step-card" href="../percentage-calculator/">
+              <strong>Percentage & Discount</strong>
+              <span>Calculate now →</span>
+            </a>
+            <a class="next-step-card" href="../loan-calculator/">
+              <strong>Loan & Mortgage</strong>
+              <span>Calculate now →</span>
+            </a>
+          </div>
+          <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>Copy link to this result</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== AdSense slot (top): appears after site-config.js adsEnabled + slot ID are set ===== -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="Advertisement">
+      <span><span class="ad-label">AD</span>Ad space — Google AdSense ads appear here once approved</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">How to use this calculator</h2>
+        <ol class="steps">
+          <li>Enter a <strong>starting amount</strong> and, if you like, a <strong>monthly contribution</strong> (added at the end of each month).</li>
+          <li>Enter the <strong>annual interest rate</strong>, the <strong>period in years</strong> and how often interest compounds.</li>
+          <li>Read the future balance, total contributions, total interest and the effective annual yield (APY). The table below shows the balance at the end of every year.</li>
+          <li><strong>Copy result</strong> copies a text summary; the buttons above it save or share a PNG card.</li>
+        </ol>
+
+        <h2>Formulas</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Formula</th><th scope="col">Example (7%, monthly, 20 years)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Effective annual yield</td><td>APY = (1 + rate ÷ n)<sup>n</sup> − 1</td><td>(1 + 0.07 ÷ 12)<sup>12</sup> − 1 = 7.229%</td></tr>
+              <tr><td>Monthly rate</td><td>r = (1 + APY)<sup>1/12</sup> − 1</td><td>0.5833% per month</td></tr>
+              <tr><td>Future balance</td><td>FV = P × (1+r)<sup>N</sup> + PMT × ((1+r)<sup>N</sup> − 1) ÷ r</td><td>N = 240 months</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>P</strong> is the starting amount, <strong>PMT</strong> is the monthly contribution and <strong>N</strong> is the number of months (years × 12).</p>
+
+        <h3>Worked example — $10,000 start + $200 a month at 7% for 20 years</h3>
+        <ul>
+          <li>Future balance: <strong>$144,572.72</strong></li>
+          <li>Total contributions: $10,000 + $200 × 240 = <strong>$58,000.00</strong></li>
+          <li>Total interest earned: <strong>$86,572.72</strong></li>
+          <li>Effective annual yield: <strong>7.229%</strong> (7% nominal, compounded monthly)</li>
+        </ul>
+
+        <h3>Things to remember</h3>
+        <ul>
+          <li>Results are before tax and before any account fees.</li>
+          <li>The rate is assumed to stay the same for the whole period; real savings rates and investment returns change.</li>
+          <li>Starting earlier matters more than contributing more later, because early deposits compound the longest.</li>
+          <li>If you are comparing savings products, use the APY each provider quotes, or enter the nominal rate with the matching compounding frequency.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is compound interest?</summary>
+            <div class="faq-answer">
+              <p>Compound interest is interest paid on your principal and on the interest already earned. With $10,000 at 7% compounded monthly, the first month earns about $58 in interest; the next month earns interest on $10,058. Over long periods that snowball effect becomes the largest part of the balance.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What is the difference between APR and APY?</summary>
+            <div class="faq-answer">
+              <p>APR is the nominal annual rate before compounding. APY (effective annual yield) includes the effect of compounding: APY = (1 + rate ÷ n)^n − 1. A 7% nominal rate compounded monthly gives an APY of about 7.229%; compounded annually it equals 7%.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Are monthly contributions added at the start or end of the month?</summary>
+            <div class="faq-answer">
+              <p>At the end of each month. Depositing at the beginning of the month would earn one extra month of interest per deposit, so the balance would be slightly higher. This keeps the estimate conservative.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What rate should I enter?</summary>
+            <div class="faq-answer">
+              <p>For a savings account or CD, enter the APY your bank quotes (and choose annual compounding) for the closest match. For long-term investing, assumptions of roughly 5–8% a year are common, but returns are not guaranteed and vary by year.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does the calculator account for taxes?</summary>
+            <div class="faq-answer">
+              <p>No. The result is before tax. Interest earned in a taxable account is usually taxed as income when it is paid or withdrawn, which lowers what you keep. Tax-advantaged accounts (for example an IRA or 401(k) in the US) are taxed differently.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How often should interest compound to grow faster?</summary>
+            <div class="faq-answer">
+              <p>More frequent compounding gives slightly more growth at the same nominal rate. At 7% a year, monthly compounding adds about 0.23 percentage points over annual compounding — meaningful over decades, but small next to the effect of the rate itself and how long you save.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">Related tools</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../percentage-calculator/">
+          <strong>Percentage & Discount Calculator</strong>
+          <span>Sale prices after a discount, X% of a number, percentage change, reverse percentages and target-margin selling prices — with the formula shown.</span>
+        </a>
+        <a class="related-card" href="../loan-calculator/">
+          <strong>Loan & Mortgage Payment Calculator</strong>
+          <span>Monthly payment, total interest and a full amortization schedule for equal-payment, equal-principal and interest-only loans.</span>
+        </a>
+        <a class="related-card" href="../bmi-calculator/">
+          <strong>BMI & Calorie Calculator</strong>
+          <span>WHO BMI, BMR, daily calories to lose, maintain or gain weight, and protein, carb and fat targets — in metric or imperial units.</span>
+        </a>
+        <a class="related-card" href="../unit-converter/">
+          <strong>Unit Converter — Length, Weight, Area & Temperature</strong>
+          <span>Convert length, weight, area and temperature — cm to feet, kg to pounds, square feet to square metres, °F to °C and more.</span>
+        </a>
+        <a class="related-card" href="../">
+          <strong>All MoaTool English tools</strong>
+          <span>Back to the English hub and FAQ.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="Disclaimer">
+      <strong>For general information only</strong> — figures are estimates before tax and fees. Actual savings or investment results depend on the provider, market returns and how long you stay invested.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">Moa<b>Tool</b></span>
+        </a>
+        <p>Free, no-nonsense calculators for money, loans, health and everyday conversions. No sign-up, no install, and nothing you type leaves your browser.</p>
+      </div>
+      <nav aria-label="English tools">
+        <h2>English tools</h2>
+        <ul>
+          <li><a href="../percentage-calculator/">Percentage & Discount Calculator</a></li>
+          <li><a href="../loan-calculator/">Loan & Mortgage Payment Calculator</a></li>
+          <li><a href="../compound-interest-calculator/">Compound Interest & Savings Calculator</a></li>
+          <li><a href="../bmi-calculator/">BMI & Calorie Calculator</a></li>
+          <li><a href="../unit-converter/">Unit Converter — Length, Weight, Area & Temperature</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site links">
+        <h2>MoaTool</h2>
+        <ul>
+          <li><a href="../../">MoaTool 한국어 (22 tools · 18 guides)</a></li>
+          <li><a href="../../about/">About (Korean)</a></li>
+          <li><a href="../../privacy/">Privacy Policy (Korean)</a></li>
+          <li><a href="../../terms/">Terms of Use (Korean)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> MoaTool. Results are estimates for general information only — not financial, tax, legal, or medical advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

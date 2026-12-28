@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan & Mortgage Payment Calculator — Monthly Payment & Amortization | MoaTool</title>
+  <meta name="description" content="Free loan and mortgage calculator: monthly payment, total interest and amortization schedule for fixed-rate loans. Compare equal-payment (amortizing), equal-principal and interest-only repayment.">
+  <meta name="keywords" content="loan calculator, mortgage calculator, monthly payment calculator, amortization schedule, loan interest calculator, mortgage payment, interest-only loan">
+  <link rel="canonical" href="https://phj1212ky.github.io/en/loan-calculator/">
+  <link rel="alternate" hreflang="en" href="https://phj1212ky.github.io/en/loan-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://phj1212ky.github.io/tools/loan-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://phj1212ky.github.io/en/loan-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/result-card.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoaTool">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="Loan & Mortgage Payment Calculator | MoaTool">
+  <meta property="og:description" content="Monthly payment, total interest and amortization schedule for equal-payment, equal-principal and interest-only loans.">
+  <meta property="og:url" content="https://phj1212ky.github.io/en/loan-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-en-loan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loan & Mortgage Payment Calculator | MoaTool">
+  <meta name="twitter:description" content="Monthly payment, total interest and amortization schedule for equal-payment, equal-principal and interest-only loans.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-en-loan.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/en/loan-calculator/#app",
+        "name": "Loan & Mortgage Payment Calculator",
+        "url": "https://phj1212ky.github.io/en/loan-calculator/",
+        "description": "Free loan and mortgage payment calculator with monthly payment, total interest, amortization schedule and three repayment methods.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser (JavaScript)",
+        "browserRequirements": "Requires JavaScript in a modern browser",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Equal payment (amortizing) monthly payment",
+          "Equal principal monthly payment",
+          "Interest-only (bullet) payment",
+          "Total interest and total repayment",
+          "Month-by-month amortization schedule"
+        ],
+        "isPartOf": {
+          "@id": "https://phj1212ky.github.io/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "MoaTool",
+            "item": "https://phj1212ky.github.io/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Loan & Mortgage Payment Calculator",
+            "item": "https://phj1212ky.github.io/en/loan-calculator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is a monthly mortgage payment calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a fixed-rate amortizing loan the payment is A = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the amount borrowed, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of months. For a $300,000 loan at 6.5% over 30 years (360 months), the payment is about $1,896.20 a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does “amortizing” mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each payment first covers the interest owed for that month; whatever is left reduces the principal. Early payments are mostly interest and later payments are mostly principal, which is why interest falls slowly at first. The schedule table shows the split for every month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Equal payment vs equal principal — which costs less interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Equal principal costs less total interest because the balance falls faster: the principal portion is the same every month and interest is charged on what remains. The downside is that the first payments are higher. For $300,000 at 6.5% over 30 years, equal principal costs about $293,313 in total interest versus $382,633 for equal payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator include property tax, insurance or PMI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It calculates principal and interest only. Property taxes, homeowners insurance, mortgage insurance (PMI) and HOA fees are usually collected separately in escrow — add them to the monthly payment yourself if you want a full housing cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for an adjustable-rate mortgage (ARM)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculator assumes a fixed rate for the whole term. For an ARM, run it with the rate for each fixed period and then again for the expected rate afterwards, or ask your lender for an amortization schedule that includes rate adjustments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my loan details saved or sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All calculations run in your browser. The numbers appear in the page address only so you can copy a link with the same inputs — avoid sharing links containing amounts you want to keep private."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/en-loan.js" defer></script>
+  <script src="../../assets/js/result-card.js" defer></script>
+  <script src="../../assets/js/en-common.js" defer></script>
+  <!-- Google AdSense site verification & auto ads (publisher ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MoaTool home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">Moa<b>Tool</b></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../tools/loan-calculator/" hreflang="ko" lang="ko">KO</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="./" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><span data-theme-icon aria-hidden="true">🌙</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="../">Home</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-en-tools"><span aria-hidden="true">🧮</span> Calculators<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-en-tools">
+              <ul>
+                <li><a href="../percentage-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>Percentage & Discount</a></li>
+                <li><a href="../loan-calculator/" aria-current="page"><span class="nav-panel-ico" aria-hidden="true">🏦</span>Loan & Mortgage</a></li>
+                <li><a href="../compound-interest-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>Compound Interest</a></li>
+                <li><a href="../bmi-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI & Calories</a></li>
+                <li><a href="../unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>Unit Converter</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../#tools">All English tools →</a>
+            </div>
+          </li>
+          <li><a href="../#why">Why MoaTool</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li class="nav-lang"><a href="../../tools/loan-calculator/" hreflang="ko" lang="ko">한국어</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><span aria-current="page">Loan &amp; Mortgage Payment Calculator</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>Loan &amp; Mortgage Payment Calculator</h1>
+      <p class="tool-lead">Estimate your monthly payment, total interest and full repayment schedule for a fixed-rate loan or mortgage. Choose equal payments (amortizing), equal principal or interest-only, and see how much of every month goes to interest and principal.</p>
+      <div class="tool-meta"><span>Free · No sign-up</span><span>Equal payment · Equal principal · Interest-only</span><span>Full amortization schedule</span></div>
+    </header>
+
+    <section class="calculator" aria-label="Loan and mortgage payment calculator">
+      <form class="calc-form" id="loan-form" novalidate>
+        <h2>Loan details</h2>
+
+        <div class="field">
+          <label for="loan-method">Repayment method</label>
+          <select class="input" id="loan-method" name="loan-method">
+            <option value="equal-payment" selected>Equal payment (amortizing) — same payment every month</option>
+            <option value="equal-principal">Equal principal — same principal every month, interest falls</option>
+            <option value="bullet">Interest-only (bullet) — interest monthly, principal at the end</option>
+          </select>
+          <span class="hint">Changing the method updates the result and the amortization schedule immediately.</span>
+        </div>
+
+        <div class="field">
+          <label for="loan-principal">Loan amount ($)</label>
+          <div class="input-group input-prefix">
+            <span class="unit">$</span>
+            <input class="input" type="number" id="loan-principal" name="loan-principal" inputmode="decimal" min="0" step="1000" value="300000" autocomplete="off">
+          </div>
+          <span class="hint">The total amount you borrow. Example: 300,000</span>
+        </div>
+
+        <div class="field">
+          <label for="loan-rate">Annual interest rate (%)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="loan-rate" name="loan-rate" inputmode="decimal" min="0" max="100" step="0.01" value="6.5" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <span class="hint">Nominal annual rate. Example: 6.5%</span>
+        </div>
+
+        <div class="field">
+          <label for="loan-term">Loan term</label>
+          <div class="grid-2">
+            <div class="input-group">
+              <input class="input" type="number" id="loan-term" name="loan-term" inputmode="numeric" min="1" step="1" value="30" autocomplete="off">
+              <span class="unit" id="loan-term-unit-label">yrs</span>
+            </div>
+            <select class="input" id="loan-term-unit" name="loan-term-unit" aria-label="Term unit">
+              <option value="year" selected>years</option>
+              <option value="month">months</option>
+            </select>
+          </div>
+          <span class="hint">Up to 600 months (50 years). 30 years = 360 months</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="button" class="btn btn-ghost" id="loan-example">Load example</button>
+          <button type="button" class="btn btn-ghost" id="loan-reset">Reset</button>
+          <button type="button" class="btn btn-ghost" id="loan-copy">Copy result</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="Result">
+        <h2>Result</h2>
+        <div id="loan-result">
+          <p class="muted">Enter the loan amount, annual rate and term to see the payment here.</p>
+        </div>
+        <div class="btn-row result-card-actions">
+          <button type="button" class="btn btn-ghost" data-result-card-btn="share" data-result-card-label="Share result image">Share result image</button>
+          <button type="button" class="btn btn-ghost" data-result-card-btn="download" data-result-card-label="Save as image">Save as image</button>
+        </div>
+        <aside class="next-step" aria-label="Next steps">
+          <p class="next-step-title">Next, people usually open</p>
+          <div class="next-step-grid">
+            <a class="next-step-card" href="../percentage-calculator/">
+              <strong>Percentage & Discount</strong>
+              <span>Calculate now →</span>
+            </a>
+            <a class="next-step-card" href="../compound-interest-calculator/">
+              <strong>Compound Interest</strong>
+              <span>Calculate growth →</span>
+            </a>
+          </div>
+          <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>Copy link to this result</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== AdSense slot (top): appears after site-config.js adsEnabled + slot ID are set ===== -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="Advertisement">
+      <span><span class="ad-label">AD</span>Ad space — Google AdSense ads appear here once approved</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">How to use this calculator</h2>
+        <ol class="steps">
+          <li><strong>Choose a repayment method</strong> — equal payment (amortizing), equal principal, or interest-only.</li>
+          <li>Enter the loan amount, the annual interest rate and the term (years or months).</li>
+          <li>Read the monthly payment, total interest and total repayment. The schedule below the result lists every month's payment, interest, principal and remaining balance.</li>
+          <li>Use <strong>Show all payments</strong> to expand the schedule beyond the first 12 months.</li>
+          <li><strong>Copy result</strong> copies a text summary; the buttons above it save or share a PNG card.</li>
+        </ol>
+
+        <h2>Repayment methods and formulas</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col">Formula</th><th scope="col">What it means</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Equal payment (amortizing)</td><td>A = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)</td><td>Same payment every month; early payments are mostly interest</td></tr>
+              <tr><td>Equal principal</td><td>principal P ÷ n each month + interest on the remaining balance</td><td>Payments start higher and fall every month; less total interest</td></tr>
+              <tr><td>Interest-only (bullet)</td><td>monthly interest = P × r; principal repaid at the end</td><td>Lowest monthly cost; highest total interest</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>In the formulas, <strong>P</strong> is the loan amount, <strong>r</strong> is the monthly interest rate (annual rate ÷ 12 ÷ 100) and <strong>n</strong> is the number of monthly payments.</p>
+
+        <h3>Worked example — $300,000 at 6.5% for 30 years</h3>
+        <ul>
+          <li><strong>Equal payment:</strong> about $1,896.20 per month · total interest $382,633 · total repayment $682,633</li>
+          <li><strong>Equal principal:</strong> first payment $2,458.33, last payment $837.85 · total interest $293,313 · total repayment $593,313</li>
+          <li><strong>Interest-only:</strong> $1,625.00 per month, plus $300,000 at the end · total interest $585,000 · total repayment $885,000</li>
+        </ul>
+
+        <h3>Things to remember</h3>
+        <ul>
+          <li>Lenders may use different day-count conventions, rounding or fees, so the actual payment can differ by a few cents or dollars.</li>
+          <li>This calculator covers principal and interest only — property tax, insurance, PMI and HOA fees are extra.</li>
+          <li>A shorter term raises the monthly payment but usually lowers total interest; a longer term does the opposite.</li>
+          <li>A 1% lower rate can save tens of thousands of dollars over 30 years — try your rate and the quoted alternative side by side.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How is a monthly mortgage payment calculated?</summary>
+            <div class="faq-answer">
+              <p>For a fixed-rate amortizing loan the payment is A = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the amount borrowed, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of months. For a $300,000 loan at 6.5% over 30 years (360 months), the payment is about $1,896.20 a month.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What does “amortizing” mean?</summary>
+            <div class="faq-answer">
+              <p>Each payment first covers the interest owed for that month; whatever is left reduces the principal. Early payments are mostly interest and later payments are mostly principal, which is why interest falls slowly at first. The schedule table shows the split for every month.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Equal payment vs equal principal — which costs less interest?</summary>
+            <div class="faq-answer">
+              <p>Equal principal costs less total interest because the balance falls faster: the principal portion is the same every month and interest is charged on what remains. The downside is that the first payments are higher. For $300,000 at 6.5% over 30 years, equal principal costs about $293,313 in total interest versus $382,633 for equal payment.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does this calculator include property tax, insurance or PMI?</summary>
+            <div class="faq-answer">
+              <p>No. It calculates principal and interest only. Property taxes, homeowners insurance, mortgage insurance (PMI) and HOA fees are usually collected separately in escrow — add them to the monthly payment yourself if you want a full housing cost.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I use it for an adjustable-rate mortgage (ARM)?</summary>
+            <div class="faq-answer">
+              <p>The calculator assumes a fixed rate for the whole term. For an ARM, run it with the rate for each fixed period and then again for the expected rate afterwards, or ask your lender for an amortization schedule that includes rate adjustments.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Are my loan details saved or sent anywhere?</summary>
+            <div class="faq-answer">
+              <p>No. All calculations run in your browser. The numbers appear in the page address only so you can copy a link with the same inputs — avoid sharing links containing amounts you want to keep private.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">Related tools</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../percentage-calculator/">
+          <strong>Percentage & Discount Calculator</strong>
+          <span>Sale prices after a discount, X% of a number, percentage change, reverse percentages and target-margin selling prices — with the formula shown.</span>
+        </a>
+        <a class="related-card" href="../compound-interest-calculator/">
+          <strong>Compound Interest & Savings Calculator</strong>
+          <span>See how a starting amount plus monthly contributions grows over time, with APY, total interest and a year-by-year table.</span>
+        </a>
+        <a class="related-card" href="../bmi-calculator/">
+          <strong>BMI & Calorie Calculator</strong>
+          <span>WHO BMI, BMR, daily calories to lose, maintain or gain weight, and protein, carb and fat targets — in metric or imperial units.</span>
+        </a>
+        <a class="related-card" href="../unit-converter/">
+          <strong>Unit Converter — Length, Weight, Area & Temperature</strong>
+          <span>Convert length, weight, area and temperature — cm to feet, kg to pounds, square feet to square metres, °F to °C and more.</span>
+        </a>
+        <a class="related-card" href="../">
+          <strong>All MoaTool English tools</strong>
+          <span>Back to the English hub and FAQ.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="Disclaimer">
+      <strong>For general information only</strong> — figures are estimates based on a fixed rate and the formulas above. Your lender's actual payment, fees and escrow amounts may differ.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">Moa<b>Tool</b></span>
+        </a>
+        <p>Free, no-nonsense calculators for money, loans, health and everyday conversions. No sign-up, no install, and nothing you type leaves your browser.</p>
+      </div>
+      <nav aria-label="English tools">
+        <h2>English tools</h2>
+        <ul>
+          <li><a href="../percentage-calculator/">Percentage & Discount Calculator</a></li>
+          <li><a href="../loan-calculator/">Loan & Mortgage Payment Calculator</a></li>
+          <li><a href="../compound-interest-calculator/">Compound Interest & Savings Calculator</a></li>
+          <li><a href="../bmi-calculator/">BMI & Calorie Calculator</a></li>
+          <li><a href="../unit-converter/">Unit Converter — Length, Weight, Area & Temperature</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site links">
+        <h2>MoaTool</h2>
+        <ul>
+          <li><a href="../../">MoaTool 한국어 (22 tools · 18 guides)</a></li>
+          <li><a href="../../about/">About (Korean)</a></li>
+          <li><a href="../../privacy/">Privacy Policy (Korean)</a></li>
+          <li><a href="../../terms/">Terms of Use (Korean)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> MoaTool. Results are estimates for general information only — not financial, tax, legal, or medical advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -46,14 +46,39 @@
   var BRAND = '모아툴';
   var BRAND_EN = 'MoaTool';
 
+  /* 페이지 언어(data.locale / options.locale / <html lang>)에 따른 카드 문구.
+     기본값은 한국어라 기존 페이지 출력은 그대로입니다. 영어 페이지는 <html lang="en">만으로 자동 적용됩니다. */
+  var TEXT = {
+    ko: {
+      footerTag: ' — 무료 계산기',
+      footerMeta: '회원가입 없이 무료',
+      dateText: function (date) { return date + ' 기준'; },
+      footnote: function (date) { return '참고용 추정치 · ' + date + ' 기준'; },
+      tryPrefix: '직접 계산해보기 → '
+    },
+    en: {
+      footerTag: ' — Free Calculator',
+      footerMeta: 'Free · No sign-up',
+      dateText: function (date) { return 'as of ' + date; },
+      footnote: function (date) { return 'Estimate only · as of ' + date; },
+      tryPrefix: 'Try it yourself → '
+    }
+  };
+
+  function localeOf(data, options) {
+    var raw = (options && options.locale) || (data && data.locale);
+    if (!raw && typeof document !== 'undefined' && document.documentElement) raw = document.documentElement.lang;
+    return /^en/i.test(String(raw || '')) ? 'en' : 'ko';
+  }
+
   var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", sans-serif';
 
   /* 사이트 카테고리 색상(style.css)과 동일 — 도구만 넘기면 테마 자동 선택 */
   var THEMES = {
-    finance:  { name: 'finance',  main: '#2b57e8', dark: '#1633a8', light: '#6a8cf7', soft: '#eaf0ff', badge: '세금·금융' },
-    career:   { name: 'career',   main: '#c2410c', dark: '#7c2a08', light: '#f08a4b', soft: '#fff1e6', badge: '직장·커리어' },
-    shipping: { name: 'shipping', main: '#0b8f7c', dark: '#065c4f', light: '#38bda7', soft: '#e2f5f0', badge: '쇼핑·직구' },
-    life:     { name: 'life',     main: '#6b46d6', dark: '#452a9e', light: '#9a7cf0', soft: '#f0ebff', badge: '생활·부동산' }
+    finance:  { name: 'finance',  main: '#2b57e8', dark: '#1633a8', light: '#6a8cf7', soft: '#eaf0ff', badge: '세금·금융', badgeEn: 'Finance' },
+    career:   { name: 'career',   main: '#c2410c', dark: '#7c2a08', light: '#f08a4b', soft: '#fff1e6', badge: '직장·커리어', badgeEn: 'Career' },
+    shipping: { name: 'shipping', main: '#0b8f7c', dark: '#065c4f', light: '#38bda7', soft: '#e2f5f0', badge: '쇼핑·직구', badgeEn: 'Shopping' },
+    life:     { name: 'life',     main: '#6b46d6', dark: '#452a9e', light: '#9a7cf0', soft: '#f0ebff', badge: '생활·부동산', badgeEn: 'Everyday' }
   };
 
   var CATEGORY_BY_TOOL = {
@@ -261,26 +286,34 @@
     var url = toAbsoluteUrl(data.url || options.url || (toolId ? (siteUrl + '/tools/' + toolId + '/') : siteUrl));
     var theme = pickTheme(data, options);
     var layout = resolveLayout({ layout: options.layout || data.layout });
+    var locale = localeOf(data, options);
+    var T = TEXT[locale];
+    var today = todayLabel();
+    var defaultBrand = locale === 'en' ? BRAND_EN : BRAND;
+    var defaultBrandEn = locale === 'en' ? '' : BRAND_EN;
+    var brandEnRaw = (options.brandEn !== undefined) ? options.brandEn
+      : ((data.brandEn !== undefined) ? data.brandEn : defaultBrandEn);
 
     return {
       toolId: toolId,
+      locale: locale,
       title: title,
       subtitle: String(data.subtitle || '').trim(),
-      badge: String(data.badge || (data.toolId && theme.badge) || '').trim(),
+      badge: String(data.badge || (data.toolId && (locale === 'en' ? theme.badgeEn : theme.badge)) || '').trim(),
       main: {
         label: String(mainIn.label || '').trim(),
         value: mainValue,
         note: String(mainIn.note || '').trim()
       },
       items: items,
-      footnote: String(data.footnote || ('참고용 추정치 · ' + todayLabel() + ' 기준')).trim(),
+      footnote: String(data.footnote || T.footnote(today)).trim(),
       url: url,
       displayUrl: stripProtocol(url),
       theme: theme,
       layout: layout,
-      brand: String(options.brand || data.brand || BRAND).trim() || BRAND,
-      brandEn: String(options.brandEn || data.brandEn || BRAND_EN).trim() || BRAND_EN,
-      date: String(data.date || options.date || todayLabel()).trim(),
+      brand: String(options.brand || data.brand || defaultBrand).trim() || defaultBrand,
+      brandEn: String(brandEnRaw).trim(),
+      date: String(data.date || options.date || today).trim(),
       watermark: options.watermark !== false,
       shareTitle: String(options.shareTitle || title)
     };
@@ -426,19 +459,20 @@
     setFont(ctx, 700, L.footerBrandSize);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
+    var T = TEXT[norm.locale] || TEXT.ko;
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(norm.brand + ' — 무료 계산기', left, footerTop);
+    ctx.fillText(norm.brand + T.footerTag, left, footerTop);
 
     setFont(ctx, 600, L.footerMetaSize);
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.fillText('회원가입 없이 무료', right, footerTop + (L.footerBrandSize - L.footerMetaSize) * 0.5 + 2);
+    ctx.fillText(T.footerMeta, right, footerTop + (L.footerBrandSize - L.footerMetaSize) * 0.5 + 2);
 
     // 2줄: URL 워터마크 pill + 기준일
     var pillTop = footerTop + L.footerLine2Gap;
     var pillH = L.footerPillH;
     if (norm.watermark) {
-      var dateText = norm.date + ' 기준';
+      var dateText = T.dateText(norm.date);
       setFont(ctx, 600, L.footerMetaSize);
       var dateW = ctx.measureText(dateText).width;
       var maxUrlW = p.cardW - dateW - 28 - 36;
@@ -470,7 +504,7 @@
       ctx.textAlign = 'right';
       setFont(ctx, 600, L.footerMetaSize);
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      ctx.fillText(norm.date + ' 기준', right, pillTop + 8);
+      ctx.fillText(T.dateText(norm.date), right, pillTop + 8);
     }
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
@@ -805,7 +839,8 @@
       var it = norm.items[i];
       lines.push('· ' + (it.label ? it.label + ' ' : '') + it.value);
     }
-    lines.push('직접 계산해보기 → ' + norm.url);
+    var T = TEXT[norm.locale] || TEXT.ko;
+    lines.push(T.tryPrefix + norm.url);
     return lines.join('\n');
   }
 
