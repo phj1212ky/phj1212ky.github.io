@@ -133,6 +133,7 @@
   <script src="../../assets/js/ads.js" defer></script>
   <script src="../../assets/js/common.js" defer></script>
   <script src="../../assets/js/percent.js" defer></script>
+  <script src="../../assets/js/nextstep.js" defer></script>
   <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
 </head>
@@ -375,6 +376,21 @@
         <div id="percent-result">
           <p class="muted">계산 종류를 고르고 값을 입력하면 결과가 여기에 표시됩니다.</p>
         </div>
+        <!-- ===== 다음 단계 추천: 결과 직후 내부 순환 (nextstep.js·CSS) ===== -->
+        <aside class="next-step" aria-label="다음 단계 추천">
+          <p class="next-step-title">이 계산 다음으로 많이 찾는 도구</p>
+          <div class="next-step-grid">
+            <a class="next-step-card" href="../fee-calculator/">
+              <strong>마켓 판매 수수료·순수익 계산기</strong>
+              <span>판매 수수료·순이익 계산 →</span>
+            </a>
+            <a class="next-step-card" href="../savings-calculator/">
+              <strong>예금·적금 만기 이자 계산기</strong>
+              <span>할인·복리 이자 계산 →</span>
+            </a>
+          </div>
+          <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>결과 링크 복사</button></p>
+        </aside>
         <!-- ===== 후원 배너: site-config.js의 support.enabled=true, support.url 설정 시 표시 ===== -->
         <aside class="support-card" data-support-card hidden aria-label="후원 안내">
           <p class="support-title"><span aria-hidden="true">☕</span> 도움이 됐다면, 커피 한 잔 후원하기</p>

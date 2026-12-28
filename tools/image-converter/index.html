@@ -125,6 +125,7 @@
   <script src="../../assets/js/ads.js" defer></script>
   <script src="../../assets/js/common.js" defer></script>
   <script src="../../assets/js/image.js" defer></script>
+  <script src="../../assets/js/nextstep.js" defer></script>
   <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
 </head>
@@ -294,6 +295,22 @@
 
       <p class="empty-state" id="empty-state">아직 선택한 이미지가 없습니다. 위 영역에 사진을 끌어다 놓거나 클릭해 고르세요.</p>
       <ul class="file-list" id="file-list" aria-label="변환할 이미지 목록"></ul>
+
+      <!-- ===== 다음 단계 추천: 결과 직후 내부 순환 (nextstep.js·CSS) ===== -->
+      <aside class="next-step" aria-label="다음 단계 추천">
+        <p class="next-step-title">이 계산 다음으로 많이 찾는 도구</p>
+        <div class="next-step-grid">
+          <a class="next-step-card" href="../char-counter/">
+            <strong>글자수 세기·바이트 계산기</strong>
+            <span>상품명·설명 글자수 확인 →</span>
+          </a>
+          <a class="next-step-card" href="../fee-calculator/">
+            <strong>마켓 판매 수수료·순수익 계산기</strong>
+            <span>판매 수수료·마진 →</span>
+          </a>
+        </div>
+        <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>결과 링크 복사</button></p>
+      </aside>
     </section>
 
     <!-- ===== 후원 배너: site-config.js의 support.enabled=true, support.url 설정 시 표시 ===== -->

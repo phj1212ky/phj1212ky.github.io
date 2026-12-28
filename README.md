@@ -3,7 +3,7 @@
 검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
 빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
 
-- 상태: 도구 16종·가이드 12편 (2026-12-28 갱신), 자동 검증 **PASS 1876 / FAIL 0**
+- 상태: 도구 16종·가이드 12편 (2026-12-28 갱신), 자동 검증 **PASS 1986 / FAIL 0**
 - 사이트 주소: `https://moatool.example` (예시 도메인 — **배포 전 `scripts/configure.py`로 바꿔야 합니다**)
 
 ---
@@ -46,6 +46,7 @@
 - 페이지마다: `<title>`, meta description, canonical, Open Graph·Twitter 카드, `theme-color`, favicon, `lang="ko"`
 - JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 16종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 12편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
 - **탐색 UX (v3)**: 헤더는 7개 항목(홈 · 세금·금융 · 직장·커리어 · 쇼핑·직구 · 생활·부동산 드롭다운 · 가이드 · 소개)으로 정리하고, 홈 히어로 아래 **스티키 검색창 + 카테고리 필터 칩**(전체 16 · 💰 세금·금융 3 · 💼 직장·커리어 3 · 📦 쇼핑·직구 3 · 🏠 생활·부동산 7, 모바일 가로 스와이프)과 **인기/NEW 배지**, `?cat=` 필터 진입을 지원합니다. 푸터에는 도구 16종·가이드 12편 링크를 모두 둡니다.
+- **순환 UX (next-step)**: 모든 도구 결과 카드 직후에 **"이 계산 다음으로 많이 찾는 도구" 2개 추천 카드**(+ 해당 가이드 CTA)를 정적 마크업으로 두어 세션당 페이지뷰를 늘립니다. `assets/js/nextstep.js`가 **결과 링크 복사**(입력값↔주소 쿼리스트링 동기화·복원, 초기화 시 쿼리 제거)와 **최근 계산한 도구**(localStorage, 홈 `#recent-tools`에 최대 5개)를 담당하며 외부 요청은 없습니다.
 - 각 도구 페이지에 사용 방법, 계산식·원리, 표, FAQ(6~8문항), 관련 도구, 면책 안내를 넣어 AdSense 콘텐츠 요건을 충족하도록 작성
 - AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 승인 전에는 점선 안내 박스만 보이고 **광고 스크립트·외부 요청은 0건**
 - `assets/js/ads.js` + `assets/js/site-config.js`: `adsEnabled: true` 와 게시자 ID·슬롯 ID를 넣으면 해당 자리에 `<ins class="adsbygoogle">`가 자동 삽입
@@ -262,7 +263,7 @@ python -m playwright install chromium
 python3 tests/verify_site.py
 ```
 
-검증 항목(총 1876개 체크):
+검증 항목(총 1986개 체크):
 
 1. **정적 페이지 32개**(홈·도구 16·가이드 12·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
 2. **관부가세 계산기** — 문서 예시(250+20, 1400원, 13% → 91,854원 / 469,854원), $150·$200 경계(면세/과세), 미국 $200.01, 목록통관 불가($150 기준), 건강기능식품 자동 기준, 한미 FTA(관세 0%·부가세 42,000원), 서적(부가세 면제), IT 0%, 직접 입력 20%(448,000원), 200만원 초과 경고, 오류 처리, 초기화, 순수 함수 288케이스 독립 구현 대조
