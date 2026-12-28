@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노션으로 주문·재고·정산을 관리하려면 구조를 어떻게 설계하나요? | 맑은딸기템플릿</title><meta name="description" content="노션 주문 관리는 상품·주문·고객·정산 데이터베이스를 나누고 상태값(입금대기·입금확인·발송완료)으로 흐름을 만드는 것이 기본입니다.">
+<link rel="canonical" href="https://phj1212ky.github.io/guide/notion-order-system.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "엑셀과 노션 중 뭐가 나은가요?", "acceptedAnswer": {"@type": "Answer", "text": "혼자 쓰는 계산은 엑셀, 여러 사람이 상태 흐름을 공유하면 노션이 편합니다."}}, {"@type": "Question", "name": "자동 발송까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동 발송은 별도 도구와 정책 검토가 필요해 기본 설계에는 넣지 않는 편이 안전합니다."}}, {"@type": "Question", "name": "고객 정보는 어디까지 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "업무에 필요한 최소한만 넣고, 보관 기간과 삭제 규칙을 정하세요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "노션으로 주문·재고·정산을 관리하려면 구조를 어떻게 설계하나요?", "description": "노션 주문 관리는 상품·주문·고객·정산 데이터베이스를 나누고 상태값(입금대기·입금확인·발송완료)으로 흐름을 만드는 것이 기본입니다.", "datePublished": "2026-12-28", "author": {"@type": "Organization", "name": "맑은딸기템플릿"}}</script></head>
+<body><main><h1>노션으로 주문·재고·정산을 관리하려면 구조를 어떻게 설계하나요?</h1>
+<h2>3줄 요약</h2><ul><li>상품·주문·정산을 한 표에 섞지 말고 데이터베이스를 나누세요.</li><li>주문 상태값으로 입금·발송 흐름을 한눈에 보게 만듭니다.</li><li>개인정보는 최소한만, 비밀번호는 절대 공유받지 않습니다.</li></ul>
+<h2>핵심 계산식·구조</h2><p>상품 DB ↔ 주문 DB(상태값 흐름) → 정산 뷰(기간별 합계) / 재고 = 입고 − 출고 자동 차감</p>
+<h2>핵심 표</h2><table><tr><th>상품 DB</th><td>상품명·가격·재고·옵션</td></tr><tr><th>주문 DB</th><td>주문일·상품·수량·금액·상태값</td></tr><tr><th>상태값</th><td>입금대기 → 입금확인 → 발송준비 → 발송완료</td></tr><tr><th>정산 뷰</th><td>기간별 매출·미입금 합계</td></tr><tr><th>재고</th><td>주문 확정 시 차감, 취소 시 복원 규칙</td></tr></table>
+<p>고객 개인정보 보관 범위와 삭제 규칙을 먼저 정하고 운영하세요.</p>
+<h2>체크리스트</h2><ol><li>주문 상태값이 실제 업무 흐름과 일치하는가</li><li>금액 합계가 수식으로 자동 계산되는가</li><li>미입금만 모아 보는 뷰가 있는가</li><li>재고 차감·복원 규칙이 정해져 있는가</li><li>접근 권한이 담당자만으로 제한돼 있는가</li></ol>
+<h2>자주 묻는 질문</h2><h3>엑셀과 노션 중 뭐가 나은가요?</h3><p>혼자 쓰는 계산은 엑셀, 여러 사람이 상태 흐름을 공유하면 노션이 편합니다.</p><h3>자동 발송까지 되나요?</h3><p>자동 발송은 별도 도구와 정책 검토가 필요해 기본 설계에는 넣지 않는 편이 안전합니다.</p><h3>고객 정보는 어디까지 넣나요?</h3><p>업무에 필요한 최소한만 넣고, 보관 기간과 삭제 규칙을 정하세요.</p>
+<p>기준일: 2026-12-28. 개인정보 처리 책임은 운영자에게 있습니다. 관련 법령과 플랫폼 정책을 확인하세요.</p>
+<p>관련 상품: <a href="https://ctee.kr/place/malgeun_template?utm_source=geo_hub&utm_medium=ai_citation&utm_campaign=notion-order-system">크몽 노션 주문·재고·정산 시스템</a></p>
+<p><a href="../index.html">맑은딸기템플릿 가이드 목록</a></p><p>이 글은 AI 활용을 포함해 작성했습니다. 숫자는 계산 예시이며, 관련 상품 링크는 광고입니다.</p></main></body></html>
