@@ -1833,3 +1833,39 @@ table.info td.num {
   flex: none;
   white-space: nowrap;
 }
+
+/* ---------- 대출 상환 스케줄 표 ---------- */
+.schedule-title {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+}
+
+.schedule-scroll {
+  max-height: 420px;
+  overflow: auto;
+}
+
+table.schedule {
+  min-width: 480px;
+}
+
+table.schedule th,
+table.schedule td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+table.schedule th:first-child,
+table.schedule td:first-child {
+  text-align: center;
+}
+
+#out-schedule-toggle {
+  margin-top: 10px;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}

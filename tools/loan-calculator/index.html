@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대출 이자 계산기 (원리금균등·원금균등·만기일시 상환) | 모아툴</title>
+  <meta name="description" content="1억 원·연 4.5%·30년 원리금균등상환은 월 506,685원, 총 이자 82,406,712원. 원리금균등·원금균등·만기일시 상환을 비교하고 회차별 상환 스케줄까지 무료로 계산합니다.">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/loan-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="대출 이자 계산기 | 모아툴">
+  <meta property="og:description" content="원리금균등·원금균등·만기일시 상환의 월 상환액, 총 이자, 총 상환액과 회차별 스케줄을 계산합니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/loan-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-loan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="대출 이자 계산기 | 모아툴">
+  <meta name="twitter:description" content="원리금균등·원금균등·만기일시 상환 비교와 상환 스케줄을 즉시 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-loan.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/loan-calculator/#app",
+        "name": "대출 이자 계산기",
+        "url": "https://phj1212ky.github.io/tools/loan-calculator/",
+        "description": "원리금균등·원금균등·만기일시 상환 방식의 월 상환액, 총 이자, 총 상환액과 회차별 상환 스케줄을 계산하는 무료 대출 이자 계산기입니다.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "원리금균등상환 월 상환액·총 이자·총 상환액 계산",
+          "원금균등상환 첫 달·마지막 달 상환액과 총 이자 계산",
+          "만기일시상환 월 이자와 만기 상환액 계산",
+          "대출 기간 년·개월 단위 입력",
+          "회차별 상환 스케줄(원금·이자·남은 원금) 표시"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "대출 이자 계산기", "item": "https://phj1212ky.github.io/tools/loan-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "1억 원을 연 4.5%로 30년 원리금균등상환하면 월 상환액과 총 이자는 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "월 상환액은 506,685원, 총 이자는 82,406,712원, 총 상환액은 182,406,712원입니다. 매월 같은 금액을 360개월 동안 갚는 방식으로, 첫 달 상환액 중 이자가 375,000원, 원금이 131,685원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "원리금균등상환과 원금균등상환은 어떻게 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "원리금균등은 매월 상환액이 같고 초기에는 이자 비중이 큽니다. 원금균등은 매월 원금을 똑같이 갚아 상환액이 점점 줄어드는 대신 초기 부담이 큽니다. 1억 원·연 4.5%·30년이면 원리금균등 총 이자는 82,406,712원, 원금균등 총 이자는 67,687,500원으로 원금균등이 14,719,212원 적습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "만기일시상환은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "만기까지 매월 이자만 내고 마지막 달에 원금을 한꺼번에 갚는 방식입니다. 1억 원·연 4.5%·30년이면 매월 이자 375,000원, 총 이자 135,000,000원이고, 만기 상환액은 원금과 이자를 합친 100,375,000원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "대출 이자는 어떻게 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "월 이율 = 연 이자율 ÷ 12 ÷ 100으로 바꾼 뒤, 그 달에 남아 있는 원금에 곱합니다. 예를 들어 원금 1억 원, 연 4.5%이면 월 이율은 0.375%이고, 첫 달 이자는 100,000,000 × 0.375% = 375,000원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "계산 결과가 실제 은행 상환액과 왜 차이가 나나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "이 계산기는 매월 같은 이율을 적용하는 표준 공식을 씁니다. 실제 상환액은 이자 계산 일수(365일 기준 일할 계산), 원 단위 반올림, 거치기간, 대출 실행일과 상환일, 변동금리, 중도상환수수료에 따라 몇 원에서 수십 원 또는 그 이상 차이가 날 수 있습니다. 정확한 금액은 금융기관의 상환 스케줄을 확인하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "대출 기간은 어떻게 입력하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "기간 옆의 단위에서 ‘년’ 또는 ‘개월’을 고릅니다. 예를 들어 30년은 360개월, 5년은 60개월로 환산되어 계산됩니다. 기간은 1~600개월(50년)까지 입력할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "중도상환수수료도 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 이 계산기는 원금·이자 상환액만 계산하며 중도상환수수료, 인지세, 근저당 설정비 같은 부대비용은 반영하지 않습니다. 중도상환수수료는 상품과 상환 시점에 따라 다르므로 대출 약관이나 은행 상담으로 확인하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 금액은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/loan.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="./" aria-current="page">대출 이자 계산기</a></li>
+          <li><a href="../char-counter/">글자수 계산기</a></li>
+          <li><a href="../image-converter/">이미지 변환기</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">대출 이자 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>대출 이자 계산기</h1>
+      <p class="tool-lead">대출 원금·연 이자율·기간을 넣으면 원리금균등·원금균등·만기일시 상환 방식의 월 상환액, 총 이자, 총 상환액을 바로 계산합니다. 회차별로 원금과 이자가 어떻게 나뉘는지 상환 스케줄로 확인하세요.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>원리금균등 · 원금균등 · 만기일시 + 상환 스케줄</span>
+        <span>브라우저에서만 계산 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="대출 이자 계산기">
+      <form class="calc-form" id="loan-form" novalidate>
+        <h2>대출 조건</h2>
+
+        <div class="field">
+          <label for="loan-method">상환 방식</label>
+          <select class="input" id="loan-method" name="loan-method">
+            <option value="equal-payment" selected>원리금균등상환 — 매월 같은 금액</option>
+            <option value="equal-principal">원금균등상환 — 매월 같은 원금, 이자는 점점 감소</option>
+            <option value="bullet">만기일시상환 — 매월 이자만, 만기에 원금 상환</option>
+          </select>
+          <span class="hint">바꾸는 즉시 계산 결과와 상환 스케줄이 갱신됩니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="loan-principal">대출 원금 (원)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="loan-principal" name="loan-principal" inputmode="numeric" min="0" step="1000000" value="100000000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">빌린 금액 전체. 예: 1억 원 = 100,000,000</span>
+        </div>
+
+        <div class="field">
+          <label for="loan-rate">연 이자율 (%)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="loan-rate" name="loan-rate" inputmode="decimal" min="0" max="100" step="0.1" value="4.5" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <span class="hint">1년 기준 이자율. 예: 연 4.5%</span>
+        </div>
+
+        <div class="field">
+          <label for="loan-term">대출 기간</label>
+          <div class="grid-2">
+            <div class="input-group">
+              <input class="input" type="number" id="loan-term" name="loan-term" inputmode="numeric" min="1" step="1" value="30" autocomplete="off">
+              <span class="unit" id="loan-term-unit-label">년</span>
+            </div>
+            <select class="input" id="loan-term-unit" name="loan-term-unit" aria-label="기간 단위">
+              <option value="year" selected>년</option>
+              <option value="month">개월</option>
+            </select>
+          </div>
+          <span class="hint">최대 600개월(50년). 30년 = 360개월</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="loan-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="loan-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="loan-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="loan-result">
+          <p class="muted">대출 원금·연 이자율·기간을 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>상환 방식</strong>에서 원리금균등·원금균등·만기일시 중 하나를 고릅니다.</li>
+          <li><strong>대출 원금</strong>과 <strong>연 이자율</strong>을 입력하고, <strong>대출 기간</strong>은 옆의 단위에서 년 또는 개월을 골라 넣습니다.</li>
+          <li>입력하는 즉시 월 상환액(또는 첫 달·매월 이자), 총 이자, 총 상환액과 계산식이 갱신됩니다.</li>
+          <li>결과 아래 <strong>상환 스케줄</strong>에서 회차별 월 상환액·이자·원금·남은 원금을 확인합니다. 12회차를 넘으면 <strong>전체 회차 보기</strong>로 펼칩니다.</li>
+          <li><strong>예시 넣기</strong>는 1억 원·연 4.5%·30년 조건으로, <strong>초기화</strong>는 모든 입력을 처음 상태로 되돌립니다. <strong>결과 복사</strong>는 요약을 클립보드에 복사합니다.</li>
+        </ol>
+
+        <h2>계산식</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">상환 방식</th>
+                <th scope="col">계산식</th>
+                <th scope="col">설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>공통</td>
+                <td>월 이율 r = 연 이자율 ÷ 12 ÷ 100<br>이자 = 남은 원금 × r</td>
+                <td>연 4.5% → 월 이율 0.375%</td>
+              </tr>
+              <tr>
+                <td>원리금균등상환</td>
+                <td>월 상환액 A = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)<br>총 이자 = A × n − P</td>
+                <td>P = 원금, n = 개월 수. 매월 같은 금액을 상환하며, 초기에는 이자 비중이 큽니다. 이자율이 0%면 P ÷ n</td>
+              </tr>
+              <tr>
+                <td>원금균등상환</td>
+                <td>매월 원금 = P ÷ n<br>k회차 이자 = (P − (k−1) × P ÷ n) × r<br>총 이자 = P × r × (n+1) ÷ 2</td>
+                <td>매월 원금을 똑같이 갚아 상환액이 점점 줄어듭니다</td>
+              </tr>
+              <tr>
+                <td>만기일시상환</td>
+                <td>매월 이자 = P × r<br>총 이자 = P × r × n<br>만기 상환액 = P + 월 이자</td>
+                <td>매월 이자만 내고 마지막 달에 원금을 한꺼번에 갚습니다</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1억 원 · 연 4.5% · 30년(360개월) 상환 방식 비교</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">상환 방식</th>
+                <th scope="col">월 상환액</th>
+                <th scope="col">총 이자</th>
+                <th scope="col">총 상환액</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>원리금균등상환</td>
+                <td>매월 506,685원</td>
+                <td>82,406,712원</td>
+                <td>182,406,712원</td>
+              </tr>
+              <tr>
+                <td>원금균등상환</td>
+                <td>첫 달 652,778원 → 마지막 달 278,819원</td>
+                <td>67,687,500원</td>
+                <td>167,687,500원</td>
+              </tr>
+              <tr>
+                <td>만기일시상환</td>
+                <td>매월 이자 375,000원 · 만기 100,375,000원</td>
+                <td>135,000,000원</td>
+                <td>235,000,000원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>다른 조건 예시</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">원금 · 금리 · 기간</th>
+                <th scope="col">원리금균등 월 상환액</th>
+                <th scope="col">총 이자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3억 원 · 연 4.0% · 30년</td>
+                <td>1,432,246원</td>
+                <td>215,608,519원</td>
+              </tr>
+              <tr>
+                <td>5,000만 원 · 연 5.0% · 20년</td>
+                <td>329,978원</td>
+                <td>29,194,689원</td>
+              </tr>
+              <tr>
+                <td>2,000만 원 · 연 4.5% · 5년</td>
+                <td>372,860원</td>
+                <td>2,371,623원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>자주 쓰는 활용 예</h3>
+        <ul>
+          <li><strong>내 집 마련 전세·주택담보대출 비교</strong> — 같은 금리·기간이면 원리금균등은 매월 부담이 일정하고, 원금균등은 첫 달이 가장 무겁습니다. 두 방식을 모두 계산해 첫 달 부담과 총 이자를 비교하세요.</li>
+          <li><strong>금리 0.5%p 차이 체감</strong> — 원금과 기간이 같아도 금리에 따라 총 이자가 크게 달라집니다. 금리만 바꿔 다시 계산해 보세요.</li>
+          <li><strong>중도상환 계획</strong> — 상환 스케줄에서 회차별 남은 원금을 보고, 중도상환했을 때 줄어드는 이자를 가늠할 수 있습니다.</li>
+        </ul>
+
+        <h3>주의할 점</h3>
+        <ul>
+          <li>이 계산기는 매월 같은 이율을 적용하는 표준 상환 공식을 사용한 <strong>참고용 추정치</strong>입니다. 실제 금융기관의 상환액은 이자 계산 일수(365일 기준 일할), 원 단위 반올림, 거치기간, 대출 실행일·상환일, 변동금리, 금리 상한·하한에 따라 달라질 수 있습니다.</li>
+          <li>중도상환수수료, 인지세, 근저당 설정·말소 비용 같은 부대비용은 포함하지 않았습니다.</li>
+          <li>결과의 월 상환액은 원 단위로 반올림해 표시하며, 스케줄의 각 회차도 원 단위 반올림 값이라 합계가 총액과 몇 원 차이 날 수 있습니다.</li>
+          <li>대출 계약 전에는 금융기관의 실제 상환 스케줄과 약관을 확인하세요.</li>
+        </ul>
+
+        <p class="small muted">기준 확인: 2026년 12월 · 표준 원리금균등·원금균등·만기일시 상환 공식 적용 (금융기관별 실제 상환액은 약정 조건에 따름)</p>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>1억 원을 연 4.5%로 30년 원리금균등상환하면 월 상환액과 총 이자는 얼마인가요?</summary>
+            <div class="faq-answer">
+              <p>월 상환액은 506,685원, 총 이자는 82,406,712원, 총 상환액은 182,406,712원입니다. 매월 같은 금액을 360개월 동안 갚는 방식으로, 첫 달 상환액 중 이자가 375,000원, 원금이 131,685원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>원리금균등상환과 원금균등상환은 어떻게 다른가요?</summary>
+            <div class="faq-answer">
+              <p>원리금균등은 매월 상환액이 같고 초기에는 이자 비중이 큽니다. 원금균등은 매월 원금을 똑같이 갚아 상환액이 점점 줄어드는 대신 초기 부담이 큽니다. 1억 원·연 4.5%·30년이면 원리금균등 총 이자는 82,406,712원, 원금균등 총 이자는 67,687,500원으로 원금균등이 14,719,212원 적습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>만기일시상환은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>만기까지 매월 이자만 내고 마지막 달에 원금을 한꺼번에 갚는 방식입니다. 1억 원·연 4.5%·30년이면 매월 이자 375,000원, 총 이자 135,000,000원이고, 만기 상환액은 원금과 이자를 합친 100,375,000원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>대출 이자는 어떻게 계산되나요?</summary>
+            <div class="faq-answer">
+              <p>월 이율 = 연 이자율 ÷ 12 ÷ 100으로 바꾼 뒤, 그 달에 남아 있는 원금에 곱합니다. 예를 들어 원금 1억 원, 연 4.5%이면 월 이율은 0.375%이고, 첫 달 이자는 100,000,000 × 0.375% = 375,000원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>계산 결과가 실제 은행 상환액과 왜 차이가 나나요?</summary>
+            <div class="faq-answer">
+              <p>이 계산기는 매월 같은 이율을 적용하는 표준 공식을 씁니다. 실제 상환액은 이자 계산 일수(365일 기준 일할 계산), 원 단위 반올림, 거치기간, 대출 실행일과 상환일, 변동금리, 중도상환수수료에 따라 몇 원에서 수십 원 또는 그 이상 차이가 날 수 있습니다. 정확한 금액은 금융기관의 상환 스케줄을 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>대출 기간은 어떻게 입력하나요?</summary>
+            <div class="faq-answer">
+              <p>기간 옆의 단위에서 ‘년’ 또는 ‘개월’을 고릅니다. 예를 들어 30년은 360개월, 5년은 60개월로 환산되어 계산됩니다. 기간은 1~600개월(50년)까지 입력할 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>중도상환수수료도 계산되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 이 계산기는 원금·이자 상환액만 계산하며 중도상환수수료, 인지세, 근저당 설정비 같은 부대비용은 반영하지 않습니다. 중도상환수수료는 상품과 상환 시점에 따라 다르므로 대출 약관이나 은행 상담으로 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 값이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 금액은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../percent-calculator/">
+          <strong>퍼센트·할인율 계산기</strong>
+          <span>증감률과 비율 계산으로 금리 변동 폭을 빠르게 확인하세요.</span>
+        </a>
+        <a class="related-card" href="../vat-calculator/">
+          <strong>부가세 계산기</strong>
+          <span>공급가액·부가세·합계와 신고 납부세액을 계산합니다.</span>
+        </a>
+        <a class="related-card" href="../fee-calculator/">
+          <strong>마켓 판매 수수료·순수익 계산기</strong>
+          <span>판매 수수료를 뺀 순이익과 마진을 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../customs-calculator/">
+          <strong>해외직구 관부가세 계산기</strong>
+          <span>면세 한도와 관세·부가세를 계산해 보세요.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 계산기는 표준 상환 공식을 적용한 참고용 도구이며 금융·투자 자문이 아닙니다. 실제 대출 조건과 상환액은 금융기관의 약정과 상환 스케줄을 확인하세요.
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="./">대출 이자 계산기</a></li>
+          <li><a href="../char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

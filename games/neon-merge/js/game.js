@@ -90,6 +90,10 @@
       overNoteZero: 'Drop orbs — identical orbs merge and level up.',
       coreBurst: 'CORE BURST!',
       langBtn: '한국어',
+      moaTools: 'Free calculators on MoaTool →',
+      moaCustoms: 'Customs tax', moaFee: 'Market fees', moaVat: 'VAT 10%', moaLoan: 'Loan interest',
+      moaPercent: 'Percent', moaChar: 'Char count', moaImage: 'Image resize',
+      moaMore: 'More free calculators → MoaTool',
       pauseLabel: 'Pause', resumeLabel: 'Resume', muteLabel: 'Mute sound', unmuteLabel: 'Unmute sound'
     },
     ko: {
@@ -111,6 +115,10 @@
       overNoteZero: '오브를 떨어뜨려 같은 것끼리 합치세요.',
       coreBurst: '코어 버스트!',
       langBtn: 'EN',
+      moaTools: '무료 계산 도구 모아툴 →',
+      moaCustoms: '관부가세', moaFee: '판매 수수료', moaVat: '부가세', moaLoan: '대출 이자',
+      moaPercent: '퍼센트', moaChar: '글자수', moaImage: '이미지 변환',
+      moaMore: '무료 계산 도구 더 보기 → 모아툴',
       pauseLabel: '일시정지', resumeLabel: '계속하기', muteLabel: '소리 끄기', unmuteLabel: '소리 켜기'
     }
   };

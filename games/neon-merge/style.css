@@ -388,3 +388,46 @@ body {
   letter-spacing: .02em;
 }
 #stage.short .over-support-note { display: none; }
+
+/* ===== MoaTool 무료 도구 링크 ===== */
+.moa-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4em;
+  max-width: 22em;
+  margin-top: .2em;
+}
+.moa-tools-title {
+  font-size: .66em;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: #9fd8ff;
+  text-decoration: none;
+}
+.moa-tools-title:hover { color: #fff; text-decoration: underline; }
+.moa-tools-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35em .5em;
+}
+.moa-tools-links a {
+  font-size: .56em;
+  color: #a9bbdf;
+  text-decoration: none;
+  padding: .4em .8em;
+  border: 1px solid rgba(150, 190, 255, .22);
+  border-radius: 999px;
+  background: rgba(10, 16, 40, .5);
+}
+.moa-tools-links a:hover { color: #fff; border-color: rgba(150, 190, 255, .6); }
+.moa-tools a:focus-visible, .moa-more a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.moa-more { margin: .15em 0 0; }
+.moa-more a {
+  font-size: .62em;
+  color: #9fd8ff;
+  text-decoration: none;
+}
+.moa-more a:hover { color: #fff; text-decoration: underline; }
+#stage.short .moa-tools { display: none; }
