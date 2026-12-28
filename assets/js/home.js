@@ -2,9 +2,10 @@
  * 모아툴 홈 — 도구 검색·카테고리 빠른 필터 (home.js)
  *
  * 외부 요청·저장 없이 브라우저 안에서만 동작합니다.
- *  - .filter-chip[data-filter] 버튼: 전체 / 세금·금융 / 쇼핑·직구 / 건강·생활
+ *  - .filter-chip[data-filter] 버튼: 전체 / 세금·금융 / 직장·커리어 / 쇼핑·직구 / 생활·부동산
  *  - #tool-search 입력: 카드 제목·설명·키워드(data-keywords)에서 검색
  *  - 결과에 따라 .tool-card[hidden] 처리, #filter-status·#tool-empty 갱신
+ *  - 주소의 ?cat=finance 같은 값으로 들어오면 해당 카테고리를 자동 선택
  */
 (function () {
   'use strict';
@@ -32,13 +33,25 @@
       ));
     });
 
-    function activeLabel() {
+    function findChip(filter) {
       for (var i = 0; i < chips.length; i++) {
-        if (chips[i].getAttribute('data-filter') === active) {
-          return chips[i].getAttribute('data-label') || chips[i].textContent.replace(/\d+/g, '').trim();
-        }
+        if (chips[i].getAttribute('data-filter') === filter) return chips[i];
       }
+      return null;
+    }
+
+    function activeLabel() {
+      var chip = findChip(active);
+      if (chip) return chip.getAttribute('data-label') || chip.textContent.replace(/\d+/g, '').trim();
       return '전체';
+    }
+
+    function syncChips() {
+      chips.forEach(function (c) {
+        var on = c.getAttribute('data-filter') === active;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
 
     function apply() {
@@ -67,11 +80,7 @@
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         active = chip.getAttribute('data-filter') || 'all';
-        chips.forEach(function (c) {
-          var on = c === chip;
-          c.classList.toggle('is-active', on);
-          c.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        syncChips();
         apply();
       });
     });
@@ -79,6 +88,18 @@
     if (input) {
       input.addEventListener('input', apply);
       input.addEventListener('search', apply);
+    }
+
+    // ?cat=... 로 들어오면 해당 카테고리 필터를 켠 채로 시작
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var preset = params.get('cat');
+      if (preset && findChip(preset)) {
+        active = preset;
+        syncChips();
+      }
+    } catch (err) {
+      /* URLSearchParams를 지원하지 않으면 전체로 시작 */
     }
 
     apply();

@@ -137,21 +137,57 @@
         <span class="nav-toggle-bar"></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-        <ul>
-          <li><a href="../../tools/customs-calculator/">관부가세</a></li>
-          <li><a href="../../tools/fee-calculator/">수수료</a></li>
-          <li><a href="../../tools/percent-calculator/">퍼센트</a></li>
-          <li><a href="../../tools/vat-calculator/">부가세</a></li>
-          <li><a href="../../tools/loan-calculator/">대출이자</a></li>
-          <li><a href="../../tools/savings-calculator/">예적금</a></li>
-          <li><a href="../../tools/salary-calculator/">연봉</a></li>
-          <li><a href="../../tools/shipping-weight-calculator/">부피무게</a></li>
-          <li><a href="../../tools/char-counter/">글자수</a></li>
-          <li><a href="../../tools/image-converter/">이미지</a></li>
-          <li><a href="../../tools/real-estate-calculator/">복비</a></li>
-          <li><a href="../../tools/bmi-calorie-calculator/">BMI</a></li>
-          <li><a href="../../tools/date-age-calculator/">날짜</a></li>
-          <li><a href="../../tools/unit-converter/">단위변환</a></li>
+        <ul class="nav-list">
+          <li><a href="../../">홈</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-finance"><span aria-hidden="true">💰</span> 세금·금융<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-finance">
+              <ul>
+                <li><a href="../../tools/vat-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>부가세 계산기</a></li>
+                <li><a href="../../tools/loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>대출 이자 계산기</a></li>
+                <li><a href="../../tools/savings-calculator/"><span class="nav-panel-ico" aria-hidden="true">💰</span>예금·적금 만기 이자 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=finance#tools">세금·금융 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-career"><span aria-hidden="true">💼</span> 직장·커리어<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-career">
+              <ul>
+                <li><a href="../../tools/salary-calculator/"><span class="nav-panel-ico" aria-hidden="true">💼</span>연봉·월급 실수령액 계산기</a></li>
+                <li><a href="../../tools/severance-calculator/"><span class="nav-panel-ico" aria-hidden="true">📄</span>퇴직금 계산기</a></li>
+                <li><a href="../../tools/unemployment-calculator/"><span class="nav-panel-ico" aria-hidden="true">🛟</span>실업급여 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=career#tools">직장·커리어 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-shipping"><span aria-hidden="true">📦</span> 쇼핑·직구<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-shipping">
+              <ul>
+                <li><a href="../../tools/customs-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>해외직구 관부가세 계산기</a></li>
+                <li><a href="../../tools/fee-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>판매 수수료·순수익 계산기</a></li>
+                <li><a href="../../tools/shipping-weight-calculator/"><span class="nav-panel-ico" aria-hidden="true">📦</span>배대지 부피무게·해외배송비 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=shipping#tools">쇼핑·직구 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-life"><span aria-hidden="true">🏠</span> 생활·부동산<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-life">
+              <ul>
+                <li><a href="../../tools/real-estate-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏠</span>부동산 중개보수(복비)·취득세 계산기</a></li>
+                <li><a href="../../tools/unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>평수·단위 변환기</a></li>
+                <li><a href="../../tools/date-age-calculator/"><span class="nav-panel-ico" aria-hidden="true">📅</span>D-Day·날짜·만 나이 계산기</a></li>
+                <li><a href="../../tools/bmi-calorie-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI·기초대사량·칼로리 계산기</a></li>
+                <li><a href="../../tools/percent-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>퍼센트·할인율 계산기</a></li>
+                <li><a href="../../tools/char-counter/"><span class="nav-panel-ico" aria-hidden="true">🔤</span>글자수 세기·바이트 계산기</a></li>
+                <li><a href="../../tools/image-converter/"><span class="nav-panel-ico" aria-hidden="true">🖼️</span>이미지 용량 줄이기·변환기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=life#tools">생활·부동산 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li><a href="../../#guides">가이드</a></li>
           <li><a href="../../about/">소개</a></li>
         </ul>
       </nav>
@@ -410,19 +446,38 @@
         <h2>도구</h2>
         <ul>
           <li><a href="../../tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
-          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
-          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../../tools/salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../../tools/severance-calculator/">퇴직금 계산기</a></li>
+          <li><a href="../../tools/unemployment-calculator/">실업급여 계산기</a></li>
+          <li><a href="../../tools/real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="../../tools/bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
           <li><a href="../../tools/vat-calculator/">부가세 계산기</a></li>
           <li><a href="../../tools/loan-calculator/">대출 이자 계산기</a></li>
           <li><a href="../../tools/savings-calculator/">예금·적금 만기 이자 계산기</a></li>
-          <li><a href="../../tools/salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
           <li><a href="../../tools/shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../../tools/unit-converter/">평수·단위 변환기</a></li>
+          <li><a href="../../tools/date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
           <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a></li>
           <li><a href="../../tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
-          <li><a href="../../tools/real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
-          <li><a href="../../tools/bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
-          <li><a href="../../tools/date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
-          <li><a href="../../tools/unit-converter/">평수·단위 변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="가이드 링크">
+        <h2>가이드</h2>
+        <ul>
+          <li><a href="../../guides/salary-tax-deduction/">2026 연봉 실수령액·4대보험·식대 절세</a></li>
+          <li><a href="../../guides/severance-pay-tax/">퇴직금 계산 공식·퇴직소득세·IRP 이연</a></li>
+          <li><a href="../../guides/unemployment-benefit-guide/">실업급여 수급 조건·자진퇴사 예외·신청 절차</a></li>
+          <li><a href="../../guides/savings-deposit-tax/">예금 vs 적금 이자·세금 절세</a></li>
+          <li><a href="../../guides/real-estate-fee-tax/">부동산 복비·생애최초 취득세 감면</a></li>
+          <li><a href="../../guides/pyeong-sqm-guide/">아파트 전용면적·평수 환산표</a></li>
+          <li><a href="../../guides/bmi-calorie-diet/">한국인 BMI 정상 범위·감량 칼로리</a></li>
+          <li><a href="../../guides/customs-duty-150-vs-200/">해외직구 관부가세 $150 vs $200</a></li>
+          <li><a href="../../guides/shipping-volume-weight/">배대지 부피무게 5000 vs 6000</a></li>
+          <li><a href="../../guides/resell-fee-comparison/">판매 채널 수수료 비교 2026</a></li>
+          <li><a href="../../guides/smartstore-product-name/">스마트스토어 상품명 50자 SEO</a></li>
+          <li><a href="../../guides/resume-char-count/">자소서·SNS 글자수·바이트 기준</a></li>
         </ul>
       </nav>
       <nav aria-label="사이트 정보">

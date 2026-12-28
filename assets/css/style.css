@@ -2538,237 +2538,449 @@ table.data tr.total td {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), #f7f9fe);
 }
 
-/* ===== 후원·제휴 컴포넌트 (monetization) — style.css 끝에 이어 붙입니다 ===== */
-.support-card {
-  margin-top: 16px;
-  padding: 14px 16px;
-  background: linear-gradient(180deg, #fffdf6 0%, var(--surface-2) 100%);
-  border: 1px solid var(--border);
-  border-left: 3px solid #e2a93b;
-  border-radius: var(--radius-sm);
-  text-align: left;
+/* =========================================================================
+   v3 (2026-12-28) — 헤더 카테고리 드롭다운 · 스티키 검색/필터 · 인기/NEW 배지
+   - 도구 16종·가이드 12편 확장에 맞춰 헤더를 7개 항목(홈 + 카테고리 4 + 가이드 + 소개)으로 정리
+   - 직장·커리어 카테고리 포인트 컬러 추가
+   - 홈: 히어로 아래 스티키 검색창 + 카테고리 필터 칩(모바일 가로 스와이프)
+   ========================================================================= */
+
+:root {
+  --cat-career: #c2410c;
+  --cat-career-soft: #fff1e6;
 }
 
-.support-card[hidden] {
-  display: none;
+/* ---------- 카테고리 컬러: 직장·커리어 ---------- */
+.tool-card[data-category="career"] {
+  --cat-color: var(--cat-career);
+  --cat-soft: var(--cat-career-soft);
+  --cat-ink: #9a3412;
 }
 
-.support-title {
-  margin: 0 0 4px;
-  font-weight: 750;
-  font-size: 0.98rem;
-  color: var(--text);
+.tool-icon.career {
+  background: var(--cat-career-soft);
+  color: var(--cat-career);
 }
 
-.support-desc {
-  margin: 0 0 10px;
-  font-size: 0.86rem;
-  color: var(--muted);
-  line-height: 1.55;
+/* ---------- 헤더 내비게이션 v3 ---------- */
+.site-nav .nav-list {
+  gap: 2px;
 }
 
-.btn.support-btn {
-  background: #fff6df;
-  border: 1px solid #e0b458;
-  color: #7a4a00;
-  font-weight: 750;
-  font-size: 0.88rem;
-  padding: 8px 15px;
-  border-radius: 999px;
-}
-
-.btn.support-btn:hover {
-  background: #ffeec4;
-  text-decoration: none;
-}
-
-.support-note {
-  margin: 8px 0 0;
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-
-.support-card-wide {
-  margin-top: 24px;
-  padding: 18px 20px;
-}
-
-@media (max-width: 480px) {
-  .support-card {
-    padding: 12px 13px;
-  }
-}
-
-/* ---------- 제휴(파트너) 카드 자리 ---------- */
-.partner-slot {
-  margin-top: 24px;
-}
-
-.partner-slot[hidden] {
-  display: none;
-}
-
-.partner-slot-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.partner-slot-title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 750;
-  color: var(--text);
-}
-
-.partner-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 600px) {
-  .partner-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.partner-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.15s ease, transform 0.12s ease;
-}
-
-.partner-card:hover {
-  border-color: var(--primary);
-  transform: translateY(-1px);
-  text-decoration: none;
-}
-
-.partner-badge {
-  align-self: flex-start;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 1px 8px;
-}
-
-.partner-card-title {
-  font-size: 0.95rem;
-  font-weight: 750;
-  color: var(--text);
-}
-
-.partner-card-desc {
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.partner-card-cta {
-  margin-top: 4px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.partner-disclosure {
-  margin: 8px 0 0;
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-
-/* ---------- 가이드 CTA ---------- */
-.guide-cta {
-  display: flex;
-  flex-wrap: wrap;
+.site-nav .nav-list > li > a,
+.nav-group-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
-  margin: 18px 0 6px;
-  padding: 16px 18px;
+  gap: 5px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.site-nav .nav-list > li > a:hover,
+.nav-group-btn:hover {
   background: var(--primary-soft);
-  border: 1px solid #c8d6ff;
-  border-radius: var(--radius-sm);
+  color: var(--primary-dark);
+  text-decoration: none;
 }
 
-.guide-cta > span {
-  flex: 1 1 260px;
+.site-nav .nav-list > li > a[aria-current="page"] {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgba(43, 87, 232, 0.8);
 }
 
-.guide-cta-title {
-  display: block;
-  font-weight: 750;
+.nav-group {
+  position: relative;
+}
+
+.nav-group-btn.is-current {
+  background: var(--primary-soft);
   color: var(--primary-dark);
 }
 
-.guide-cta-desc {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.87rem;
-  color: var(--text-soft);
-}
-
-.guide-cta .btn {
+.nav-caret {
+  width: 6px;
+  height: 6px;
+  margin-left: 1px;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
   flex: none;
+}
+
+.nav-group.is-open .nav-caret {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+/* 마우스가 버튼에서 패널로 넘어갈 때 끊기지 않게 하는 다리 */
+.nav-group::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+}
+
+.nav-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 70;
+  min-width: 264px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 22px 48px -20px rgba(16, 24, 40, 0.38), 0 2px 6px rgba(16, 24, 40, 0.06);
+}
+
+.nav-group.is-open .nav-panel {
+  display: block;
+}
+
+.nav-panel ul {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.nav-panel li {
+  width: 100%;
+}
+
+.nav-panel a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-/* ---------- 대출 상환 스케줄 표 ---------- */
-.schedule-title {
-  margin: 18px 0 8px;
-  font-size: 1rem;
+.nav-panel a:hover {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  text-decoration: none;
 }
 
-.schedule-scroll {
-  max-height: 420px;
-  overflow: auto;
+.nav-panel a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  box-shadow: none;
 }
 
-table.schedule {
-  min-width: 480px;
-}
-
-table.schedule th,
-table.schedule td {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-table.schedule th:first-child,
-table.schedule td:first-child {
+.nav-panel-ico {
+  width: 1.2em;
   text-align: center;
+  flex: none;
 }
 
-#out-schedule-toggle {
-  margin-top: 10px;
+.nav-panel-all {
+  margin-top: 6px !important;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 10px 10px !important;
+  color: var(--primary) !important;
+  font-size: 0.83rem !important;
+  font-weight: 750 !important;
 }
 
-.btn-small {
-  padding: 6px 12px;
-  font-size: 0.82rem;
+.nav-panel-all:hover {
+  background: var(--primary-soft) !important;
 }
 
-/* ---------- BMI 계산기 매크로 표 ---------- */
-table.data.macro-table th {
-  width: 30%;
+@media (max-width: 860px) {
+  .site-nav .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .site-nav .nav-list > li > a,
+  .nav-group-btn {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .nav-group-btn .nav-caret {
+    margin-left: auto;
+  }
+
+  .nav-group .nav-panel {
+    position: static;
+    right: auto;
+    min-width: 0;
+    width: 100%;
+    margin: 2px 0 4px;
+    padding: 2px 0 4px 8px;
+    border: 0;
+    border-left: 2px solid var(--primary-soft);
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .nav-panel a {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+
+  .nav-panel-all {
+    border-top: 0;
+    margin-top: 2px !important;
+  }
+
+  .nav-group::after {
+    display: none;
+  }
 }
 
-table.data.macro-table td {
+/* ---------- 홈: 스티키 검색 + 필터 바 ---------- */
+.tool-finder {
+  position: sticky;
+  top: 66px;
+  z-index: 45;
+  margin: 0 0 28px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  border-radius: 20px;
+  box-shadow: 0 14px 34px -24px rgba(16, 24, 40, 0.5);
+}
+
+.tool-finder-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool-finder .hero-search {
+  flex: 1 1 300px;
+  min-width: 220px;
+  margin-top: 0;
+  flex-direction: row;
+  gap: 0;
+}
+
+.tool-finder .filter-chips {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.tool-finder .search-box {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tool-finder .search-icon {
+  left: 15px;
+  width: 18px;
+  height: 18px;
+}
+
+.tool-finder .search-input {
+  padding: 11px 14px 11px 42px;
+  border-radius: 13px;
+  border: 1px solid #cbd6e5;
+  background: #fff;
+  box-shadow: none;
+  font-size: 0.95rem;
+}
+
+.tool-finder .search-input:hover {
+  border-color: #aebcd2;
+}
+
+.tool-finder .search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(43, 87, 232, 0.15);
+}
+
+.tool-finder .filter-chips {
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px;
+  margin: -2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tool-finder .filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-finder .filter-chip {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  box-shadow: none;
   white-space: nowrap;
+}
+
+.tool-finder .filter-chip:hover {
+  background: var(--primary-soft);
+  border-color: rgba(43, 87, 232, 0.35);
+  color: var(--primary-dark);
+  transform: none;
+}
+
+.tool-finder .filter-chip:focus-visible {
+  outline: 3px solid rgba(43, 87, 232, 0.45);
+  outline-offset: 2px;
+}
+
+.tool-finder .filter-chip.is-active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(43, 87, 232, 0.8);
+}
+
+.tool-finder .chip-count {
+  background: rgba(43, 87, 232, 0.1);
+  color: var(--primary-dark);
+}
+
+.tool-finder .filter-chip.is-active .chip-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+.filter-emoji {
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .tool-finder {
+    top: 66px;
+    margin-bottom: 22px;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .tool-finder-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .tool-finder .hero-search {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tool-finder .filter-chips {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .tool-finder .filter-chip {
+    padding: 7px 12px;
+    font-size: 0.84rem;
+  }
+}
+
+#tools,
+#guides {
+  scroll-margin-top: 86px;
+}
+
+/* ---------- 도구 카드: 인기 / NEW 배지 ---------- */
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.tool-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tool-flag-hot {
+  background: linear-gradient(135deg, #ff7a3d 0%, #e0463c 100%);
+  color: #fff;
+  box-shadow: 0 6px 12px -8px rgba(224, 70, 60, 0.7);
+}
+
+.tool-flag-new {
+  background: linear-gradient(135deg, #0e9f8a 0%, #0b7c8c 100%);
+  color: #fff;
+  box-shadow: 0 6px 12px -8px rgba(14, 159, 138, 0.7);
+}
+
+/* ---------- 푸터 4열(도구 16 + 가이드 12 + 사이트) ---------- */
+.footer-grid {
+  grid-template-columns: 1.25fr 1fr 1.1fr 0.62fr;
+  gap: 22px;
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* 데스크톱: 카테고리 버튼에 마우스를 올리면 패널 열림(클릭·키보드는 is-open으로 고정) */
+@media (min-width: 861px) {
+  .nav-group:hover .nav-panel {
+    display: block;
+  }
+
+  .nav-group:hover .nav-caret {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+
+  .nav-group:hover .nav-group-btn {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
 }

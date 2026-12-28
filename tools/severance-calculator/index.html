@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퇴직금 계산기 — 1일 평균임금·퇴직소득세·실수령액 (2026) | 모아툴</title>
+  <meta name="description" content="퇴직금 계산기: 입사일·퇴사일과 최근 3개월 급여 총액, 연간 상여금, 연차수당을 입력하면 재직일수와 1일 평균임금, 세전 퇴직금, 퇴직소득세(간이)·지방소득세, 실수령액을 바로 계산합니다. 1년 미만 재직은 지급 대상 아님을 안내합니다.">
+  <meta name="keywords" content="퇴직금 계산기, 퇴직금 계산, 퇴직소득세 계산기, 1일 평균임금, 퇴직금 세금, 퇴직금 실수령액, 상여금 퇴직금, 연차수당 퇴직금, 퇴직금 공식, 2026 퇴직금">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/severance-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="퇴직금 계산기 (1일 평균임금·퇴직소득세·실수령액) | 모아툴">
+  <meta property="og:description" content="입사일·퇴사일과 최근 3개월 급여, 상여금·연차수당으로 1일 평균임금과 세전 퇴직금, 퇴직소득세·지방소득세, 실수령액을 즉시 계산합니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/severance-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-severance.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="퇴직금 계산기 (1일 평균임금·퇴직소득세·실수령액) | 모아툴">
+  <meta name="twitter:description" content="재직일수·1일 평균임금·세전 퇴직금·퇴직소득세·실수령액을 회원가입 없이 바로 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-severance.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/severance-calculator/#app",
+        "name": "퇴직금 계산기",
+        "url": "https://phj1212ky.github.io/tools/severance-calculator/",
+        "description": "입사일·퇴사일과 최근 3개월 급여 총액, 연간 상여금, 연차수당을 입력하면 재직일수, 1일 평균임금, 세전 퇴직금, 퇴직소득세(간이)와 지방소득세, 실수령액을 계산하는 무료 퇴직금 계산기입니다.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "입사일·퇴사일로 재직일수·3개월 평균임금 산정기간 자동 계산",
+          "최근 3개월 급여 총액·연간 상여금·연차수당으로 1일 평균임금 계산",
+          "세전 퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365",
+          "퇴직소득세(간이)·지방소득세와 실수령액 계산",
+          "1년(365일) 미만 재직 시 지급 대상 아님 안내"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "퇴직금 계산기", "item": "https://phj1212ky.github.io/tools/severance-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "퇴직금은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365로 계산합니다. 1일 평균임금은 퇴직일 이전 3개월 동안 지급된 임금 총액(상여금·연차수당은 최근 1년 지급액의 3/12을 더함)을 그 기간의 달력 일수로 나눈 금액입니다. 예를 들어 1일 평균임금 180,000원, 재직 2,099일이면 세전 퇴직금은 31,053,699원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "최근 3개월 급여 총액에는 무엇을 넣나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "퇴직일 이전 3개월(퇴직일 3개월 전 같은 날부터 퇴직일 전날까지, 달력 일수 89~92일) 동안 실제로 지급된 세전 임금 총액을 넣습니다. 기본급·직무수당·연장근로수당 등 임금에 해당하는 항목을 포함하고, 여기에 최근 1년간 지급된 상여금과 연차수당 각각의 3/12을 더합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "상여금과 연차수당도 퇴직금에 포함되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 근로기준법 시행령 제2조에 따라 정기적으로 지급된 상여금과 연차수당은 최근 1년간 지급된 총액의 3/12(3개월분)을 평균임금 산정 임금총액에 포함합니다. 이 계산기는 연간 상여금 총액과 연차수당 총액을 각각 4로 나눠 3개월분을 반영합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1년 미만으로 일했는데 퇴직금을 받을 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "근로자퇴직급여 보장법 제4조에 따라 4주간을 평균해 1주간 소정근로시간이 15시간 이상이고 계속근로기간이 1년 이상인 근로자에게 퇴직금을 지급합니다. 재직일수가 365일 미만이면 원칙적으로 퇴직금 지급 대상이 아니며, 이 계산기도 1년 미만은 0원으로 안내합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "퇴직소득세는 얼마나 떼나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용하고, 그 세액을 다시 12로 나눠 근속연수를 곱한 뒤 지방소득세 10%를 더합니다. 예를 들어 근속 20년·퇴직금 1억 원이면 퇴직소득세 1,120,000원, 지방소득세 112,000원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "퇴직금을 IRP로 받으면 세금이 줄어드나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "퇴직금을 IRP(개인형퇴직연금) 같은 연금계좌로 이체하면 퇴직소득세를 바로 떼지 않고 과세이연합니다. 55세 이후 연금으로 받으면 연금실제수령연차 10년차까지 퇴직소득세의 70%, 11~20년차 60%, 21년차 이후 50%만 과세되어 일시금보다 유리합니다. 다만 중도에 연금 외로 인출하면 이연된 퇴직소득세가 전액 부과됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "평균임금 산정기간에 육아휴직·휴직 기간이 있으면 어떻게 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "근로기준법 시행령 제2조는 수습기간, 사용자의 귀책사유로 인한 휴업, 출산전후휴가, 육아휴직 등으로 평균임금이 낮아지는 경우 그 기간과 그 기간에 지급된 임금을 평균임금 산정에서 제외하도록 정하고 있습니다. 이 계산기는 단순 계산이므로 휴직 기간이 있었다면 회사 또는 고용노동부 상담(1350)으로 정확한 금액을 확인하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 급여와 날짜가 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 날짜와 금액은 브라우저 안에서만 계산하며 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/severance.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="../../">홈</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-finance"><span aria-hidden="true">💰</span> 세금·금융<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-finance">
+              <ul>
+                <li><a href="../vat-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>부가세 계산기</a></li>
+                <li><a href="../loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>대출 이자 계산기</a></li>
+                <li><a href="../savings-calculator/"><span class="nav-panel-ico" aria-hidden="true">💰</span>예금·적금 만기 이자 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=finance#tools">세금·금융 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn is-current" aria-expanded="false" aria-controls="nav-career"><span aria-hidden="true">💼</span> 직장·커리어<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-career">
+              <ul>
+                <li><a href="../salary-calculator/"><span class="nav-panel-ico" aria-hidden="true">💼</span>연봉·월급 실수령액 계산기</a></li>
+                <li><a href="../severance-calculator/" aria-current="page"><span class="nav-panel-ico" aria-hidden="true">📄</span>퇴직금 계산기</a></li>
+                <li><a href="../unemployment-calculator/"><span class="nav-panel-ico" aria-hidden="true">🛟</span>실업급여 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=career#tools">직장·커리어 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-shipping"><span aria-hidden="true">📦</span> 쇼핑·직구<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-shipping">
+              <ul>
+                <li><a href="../customs-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>해외직구 관부가세 계산기</a></li>
+                <li><a href="../fee-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>판매 수수료·순수익 계산기</a></li>
+                <li><a href="../shipping-weight-calculator/"><span class="nav-panel-ico" aria-hidden="true">📦</span>배대지 부피무게·해외배송비 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=shipping#tools">쇼핑·직구 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-life"><span aria-hidden="true">🏠</span> 생활·부동산<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-life">
+              <ul>
+                <li><a href="../real-estate-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏠</span>부동산 중개보수(복비)·취득세 계산기</a></li>
+                <li><a href="../unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>평수·단위 변환기</a></li>
+                <li><a href="../date-age-calculator/"><span class="nav-panel-ico" aria-hidden="true">📅</span>D-Day·날짜·만 나이 계산기</a></li>
+                <li><a href="../bmi-calorie-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI·기초대사량·칼로리 계산기</a></li>
+                <li><a href="../percent-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>퍼센트·할인율 계산기</a></li>
+                <li><a href="../char-counter/"><span class="nav-panel-ico" aria-hidden="true">🔤</span>글자수 세기·바이트 계산기</a></li>
+                <li><a href="../image-converter/"><span class="nav-panel-ico" aria-hidden="true">🖼️</span>이미지 용량 줄이기·변환기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=life#tools">생활·부동산 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li><a href="../../#guides">가이드</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">퇴직금 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>퇴직금 계산기</h1>
+      <p class="tool-lead"><strong>입사일·퇴사일</strong>을 넣으면 재직일수와 평균임금 산정기간을 자동으로 계산하고, <strong>최근 3개월 급여 총액·연간 상여금·연차수당</strong>으로 <strong>1일 평균임금</strong>, <strong>세전 퇴직금</strong>, <strong>퇴직소득세(간이)·지방소득세</strong>와 <strong>실수령액</strong>을 바로 보여 줍니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>평균임금 · 퇴직금 · 퇴직소득세 (2026년 기준)</span>
+        <span>브라우저에서만 계산 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="퇴직금 계산기">
+      <form class="calc-form" id="sev-form" novalidate>
+        <h2>재직기간과 급여 입력</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="sev-start">입사일</label>
+            <input class="input" type="date" id="sev-start" name="sev-start" value="2021-01-01">
+            <span class="hint">근로계약을 시작한 날 (예: 2021-01-01)</span>
+          </div>
+          <div class="field">
+            <label for="sev-end">퇴사일 (마지막 근무일)</label>
+            <input class="input" type="date" id="sev-end" name="sev-end" value="2026-09-30">
+            <span class="hint">입사일·퇴사일 모두 포함해 재직일수를 셉니다.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sev-pay">최근 3개월 급여 총액 (원)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="sev-pay" name="sev-pay" inputmode="numeric" min="0" step="10000" value="13800000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">퇴직일 이전 3개월 동안 지급된 세전 임금 총액. 예: 월 460만 원 × 3개월 = 13,800,000</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="sev-bonus">연간 상여금 총액 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="sev-bonus" name="sev-bonus" inputmode="numeric" min="0" step="10000" value="7360000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">최근 1년간 받은 상여금 총액. 3/12(3개월분)만 반영합니다. 없으면 0</span>
+          </div>
+          <div class="field">
+            <label for="sev-leave">연차수당 총액 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="sev-leave" name="sev-leave" inputmode="numeric" min="0" step="10000" value="3680000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">최근 1년간 받은 연차수당 총액. 3/12(3개월분)만 반영합니다. 없으면 0</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="sev-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="sev-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="sev-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="sev-result">
+          <p class="muted">재직기간과 급여를 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>입사일</strong>과 <strong>퇴사일</strong>을 입력합니다. 재직일수(입사일·퇴사일 모두 포함)와 평균임금 산정기간(퇴직일 이전 3개월)의 일수가 자동으로 계산됩니다.</li>
+          <li><strong>최근 3개월 급여 총액</strong>에 퇴직일 이전 3개월 동안 지급된 세전 임금 총액을 입력합니다.</li>
+          <li><strong>연간 상여금 총액</strong>과 <strong>연차수당 총액</strong>은 최근 1년간 받은 금액을 입력하면 3/12(3개월분)만 자동으로 반영됩니다. 없으면 0을 입력하세요.</li>
+          <li>입력하는 즉시 <strong>1일 평균임금</strong>, <strong>세전 퇴직금</strong>, <strong>퇴직소득세(간이)·지방소득세</strong>, <strong>실수령액</strong>이 갱신됩니다.</li>
+          <li><strong>예시 넣기</strong>는 입사 2021-01-01·퇴사 2026-09-30·3개월 급여 13,800,000원·연간 상여금 7,360,000원·연차수당 3,680,000원 조건을, <strong>초기화</strong>는 모든 입력을 처음 상태로 되돌립니다. <strong>결과 복사</strong>는 요약을 클립보드에 복사합니다.</li>
+        </ol>
+
+        <h2>퇴직금 계산 공식</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">공식</th>
+                <th scope="col">근거</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1일 평균임금</td>
+                <td>(최근 3개월 급여 총액 + 연간 상여금 × 3/12 + 연간 연차수당 × 3/12) ÷ 3개월 일수</td>
+                <td>근로기준법 제2조 제1항 제6호, 시행령 제2조</td>
+              </tr>
+              <tr>
+                <td>세전 퇴직금</td>
+                <td>1일 평균임금 × 30일 × 재직일수 ÷ 365</td>
+                <td>근로자퇴직급여 보장법 제8조</td>
+              </tr>
+              <tr>
+                <td>지급 요건</td>
+                <td>1주 15시간 이상 · 계속근로 1년(365일) 이상</td>
+                <td>근로자퇴직급여 보장법 제4조</td>
+              </tr>
+              <tr>
+                <td>지급 기한</td>
+                <td>퇴직일부터 14일 이내 (합의 시 연장 가능)</td>
+                <td>근로자퇴직급여 보장법 제9조</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">평균임금 산정기간은 퇴직일 3개월 전 같은 날부터 퇴직일 전날까지입니다(예: 2026-09-30 퇴직 → 2026-06-30 ~ 2026-09-29, 92일). 같은 날이 없는 달은 말일로 맞춥니다.</p>
+
+        <h2>계산 예시 — 입사 2021-01-01, 퇴사 2026-09-30</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">계산</th>
+                <th scope="col">결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>재직일수</td><td>2021-01-01 ~ 2026-09-30 (양끝 포함)</td><td class="num">2,099일</td></tr>
+              <tr><td>평균임금 산정기간</td><td>2026-06-30 ~ 2026-09-29</td><td class="num">92일</td></tr>
+              <tr><td>최근 3개월 급여 총액</td><td>입력값</td><td class="num">13,800,000원</td></tr>
+              <tr><td>연간 상여금의 3/12</td><td>7,360,000 × 3 ÷ 12</td><td class="num">1,840,000원</td></tr>
+              <tr><td>연차수당의 3/12</td><td>3,680,000 × 3 ÷ 12</td><td class="num">920,000원</td></tr>
+              <tr><td>평균임금 산정 임금총액</td><td>13,800,000 + 1,840,000 + 920,000</td><td class="num">16,560,000원</td></tr>
+              <tr><td>1일 평균임금</td><td>16,560,000 ÷ 92일</td><td class="num">180,000원</td></tr>
+              <tr class="total"><td>세전 퇴직금</td><td>180,000 × 30 × 2,099 ÷ 365</td><td class="num">31,053,699원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>퇴직소득세(간이) 계산 순서</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">내용</th>
+                <th scope="col">예시 (근속 6년·퇴직금 31,053,699원)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>근속연수</td><td>입사일~퇴사일 다음 날까지 달력 햇수, 남는 기간은 1년으로 올림</td><td class="num">6년</td></tr>
+              <tr><td>근속연수공제</td><td>5년 초과 10년 이하: 500만 + 200만 × (근속연수 − 5)</td><td class="num">7,000,000원</td></tr>
+              <tr><td>환산급여</td><td>(퇴직금 − 근속연수공제) ÷ 근속연수 × 12</td><td class="num">48,107,398원</td></tr>
+              <tr><td>환산급여공제</td><td>800만 + (환산급여 − 800만) × 60%</td><td class="num">32,064,438원</td></tr>
+              <tr><td>과세표준</td><td>환산급여 − 환산급여공제</td><td class="num">16,042,960원</td></tr>
+              <tr><td>환산산출세액</td><td>과세표준 × 15% − 1,260,000</td><td class="num">1,146,444원</td></tr>
+              <tr><td>퇴직소득세</td><td>환산산출세액 ÷ 12 × 근속연수</td><td class="num">573,222원</td></tr>
+              <tr><td>지방소득세</td><td>퇴직소득세 × 10%</td><td class="num">57,322원</td></tr>
+              <tr class="total"><td>실수령액</td><td>세전 퇴직금 − 퇴직소득세 − 지방소득세</td><td class="num">30,423,155원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>근속연수공제·환산급여공제·기본세율 (2026년)</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">구간</th>
+                <th scope="col">근속연수공제</th>
+                <th scope="col">환산급여공제</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>5년 이하 / 환산급여 800만 이하</td><td>100만 원 × 근속연수</td><td>환산급여 전액</td></tr>
+              <tr><td>5년 초과 10년 이하 / 800만~7,000만</td><td>500만 + 200만 × (근속연수 − 5)</td><td>800만 + 초과분 × 60%</td></tr>
+              <tr><td>10년 초과 20년 이하 / 7,000만~1억</td><td>1,500만 + 250만 × (근속연수 − 10)</td><td>4,520만 + 초과분 × 55%</td></tr>
+              <tr><td>20년 초과 / 1억~3억</td><td>4,000만 + 300만 × (근속연수 − 20)</td><td>6,170만 + 초과분 × 45%</td></tr>
+              <tr><td>— / 3억 초과</td><td>—</td><td>1억 5,170만 + 초과분 × 35%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">기본세율(소득세법 제55조): 과세표준 1,400만 원 이하 6%, 5,000만 원 이하 15%(누진공제 126만), 8,800만 원 이하 24%(576만), 1.5억 원 이하 35%(1,544만), 3억 원 이하 38%(1,994만), 5억 원 이하 40%(2,594만), 10억 원 이하 42%(3,594만), 10억 원 초과 45%(6,594만).</p>
+
+        <h3>퇴직금을 늘리는 체크포인트</h3>
+        <ul>
+          <li><strong>상여금·연차수당 챙기기</strong>: 최근 1년 지급분의 3/12이 평균임금에 들어갑니다. 연차수당을 받지 않았다면 지급 여부를 확인하세요.</li>
+          <li><strong>평균임금 낮추는 휴직 피하기</strong>: 퇴직 직전 3개월에 무급휴직·휴업이 있으면 평균임금이 낮아질 수 있습니다.</li>
+          <li><strong>IRP 과세이연</strong>: 퇴직금을 IRP로 이체하면 퇴직소득세를 바로 내지 않고, 55세 이후 연금으로 받을 때 연차에 따라 70%·60%·50%만 과세됩니다. 자세한 내용은 <a href="../../guides/severance-pay-tax/">퇴직금 계산 공식·퇴직소득세 절세 가이드</a>에서 확인하세요.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>퇴직금은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365로 계산합니다. 1일 평균임금은 퇴직일 이전 3개월 동안 지급된 임금 총액(상여금·연차수당은 최근 1년 지급액의 3/12을 더함)을 그 기간의 달력 일수로 나눈 금액입니다. 예를 들어 1일 평균임금 180,000원, 재직 2,099일이면 세전 퇴직금은 31,053,699원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>최근 3개월 급여 총액에는 무엇을 넣나요?</summary>
+            <div class="faq-answer">
+              <p>퇴직일 이전 3개월(퇴직일 3개월 전 같은 날부터 퇴직일 전날까지, 달력 일수 89~92일) 동안 실제로 지급된 세전 임금 총액을 넣습니다. 기본급·직무수당·연장근로수당 등 임금에 해당하는 항목을 포함하고, 여기에 최근 1년간 지급된 상여금과 연차수당 각각의 3/12을 더합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>상여금과 연차수당도 퇴직금에 포함되나요?</summary>
+            <div class="faq-answer">
+              <p>네. 근로기준법 시행령 제2조에 따라 정기적으로 지급된 상여금과 연차수당은 최근 1년간 지급된 총액의 3/12(3개월분)을 평균임금 산정 임금총액에 포함합니다. 이 계산기는 연간 상여금 총액과 연차수당 총액을 각각 4로 나눠 3개월분을 반영합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>1년 미만으로 일했는데 퇴직금을 받을 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>근로자퇴직급여 보장법 제4조에 따라 4주간을 평균해 1주간 소정근로시간이 15시간 이상이고 계속근로기간이 1년 이상인 근로자에게 퇴직금을 지급합니다. 재직일수가 365일 미만이면 원칙적으로 퇴직금 지급 대상이 아니며, 이 계산기도 1년 미만은 0원으로 안내합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>퇴직소득세는 얼마나 떼나요?</summary>
+            <div class="faq-answer">
+              <p>퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용하고, 그 세액을 다시 12로 나눠 근속연수를 곱한 뒤 지방소득세 10%를 더합니다. 예를 들어 근속 20년·퇴직금 1억 원이면 퇴직소득세 1,120,000원, 지방소득세 112,000원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>퇴직금을 IRP로 받으면 세금이 줄어드나요?</summary>
+            <div class="faq-answer">
+              <p>퇴직금을 IRP(개인형퇴직연금) 같은 연금계좌로 이체하면 퇴직소득세를 바로 떼지 않고 과세이연합니다. 55세 이후 연금으로 받으면 연금실제수령연차 10년차까지 퇴직소득세의 70%, 11~20년차 60%, 21년차 이후 50%만 과세되어 일시금보다 유리합니다. 다만 중도에 연금 외로 인출하면 이연된 퇴직소득세가 전액 부과됩니다. 자세한 내용은 <a href="../../guides/severance-pay-tax/">퇴직금 계산 공식·퇴직소득세 절세 가이드</a>를 참고하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>평균임금 산정기간에 육아휴직·휴직 기간이 있으면 어떻게 되나요?</summary>
+            <div class="faq-answer">
+              <p>근로기준법 시행령 제2조는 수습기간, 사용자의 귀책사유로 인한 휴업, 출산전후휴가, 육아휴직 등으로 평균임금이 낮아지는 경우 그 기간과 그 기간에 지급된 임금을 평균임금 산정에서 제외하도록 정하고 있습니다. 이 계산기는 단순 계산이므로 휴직 기간이 있었다면 회사 또는 고용노동부 상담(1350)으로 정확한 금액을 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 급여와 날짜가 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 날짜와 금액은 브라우저 안에서만 계산하며 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구와 가이드</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../../guides/severance-pay-tax/">
+          <strong>가이드: 퇴직금 계산 공식과 퇴직소득세 절세 — IRP 이연</strong>
+          <span>평균임금·퇴직금 공식, 퇴직소득세 계산 순서, IRP 과세이연과 연금 수령 절세</span>
+        </a>
+        <a class="related-card" href="../unemployment-calculator/">
+          <strong>실업급여(구직급여) 계산기</strong>
+          <span>2026년 상·하한액과 나이·가입기간별 소정급여일수, 예상 총 수령액</span>
+        </a>
+        <a class="related-card" href="../salary-calculator/">
+          <strong>연봉·월급 실수령액 계산기</strong>
+          <span>4대보험·소득세 공제 후 월 실수령액과 연봉별 실수령액</span>
+        </a>
+        <a class="related-card" href="../savings-calculator/">
+          <strong>예금·적금 만기 이자 계산기</strong>
+          <span>퇴직금을 예금·적금에 넣었을 때의 세후 이자 계산</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 계산기는 근로기준법 제2조·근로자퇴직급여 보장법 제8조, 소득세법 제48조·제55조(2026년 기준)를 바탕으로 한 참고용 추정치입니다. 평균임금 제외 기간(육아휴직·휴업 등), 중간정산, 퇴직연금(DB·DC) 정산 방식, 회사의 임금 구성에 따라 실제 퇴직금과 세액은 달라질 수 있으므로, 실제 지급액은 회사와 고용노동부(1350), 세액은 국세청·세무 전문가로 확인하세요.
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../../tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../../tools/salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../../tools/severance-calculator/">퇴직금 계산기</a></li>
+          <li><a href="../../tools/unemployment-calculator/">실업급여 계산기</a></li>
+          <li><a href="../../tools/real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="../../tools/bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="../../tools/vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../../tools/loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../../tools/savings-calculator/">예금·적금 만기 이자 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../../tools/shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../../tools/unit-converter/">평수·단위 변환기</a></li>
+          <li><a href="../../tools/date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../../tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="가이드 링크">
+        <h2>가이드</h2>
+        <ul>
+          <li><a href="../../guides/salary-tax-deduction/">2026 연봉 실수령액·4대보험·식대 절세</a></li>
+          <li><a href="../../guides/severance-pay-tax/">퇴직금 계산 공식·퇴직소득세·IRP 이연</a></li>
+          <li><a href="../../guides/unemployment-benefit-guide/">실업급여 수급 조건·자진퇴사 예외·신청 절차</a></li>
+          <li><a href="../../guides/savings-deposit-tax/">예금 vs 적금 이자·세금 절세</a></li>
+          <li><a href="../../guides/real-estate-fee-tax/">부동산 복비·생애최초 취득세 감면</a></li>
+          <li><a href="../../guides/pyeong-sqm-guide/">아파트 전용면적·평수 환산표</a></li>
+          <li><a href="../../guides/bmi-calorie-diet/">한국인 BMI 정상 범위·감량 칼로리</a></li>
+          <li><a href="../../guides/customs-duty-150-vs-200/">해외직구 관부가세 $150 vs $200</a></li>
+          <li><a href="../../guides/shipping-volume-weight/">배대지 부피무게 5000 vs 6000</a></li>
+          <li><a href="../../guides/resell-fee-comparison/">판매 채널 수수료 비교 2026</a></li>
+          <li><a href="../../guides/smartstore-product-name/">스마트스토어 상품명 50자 SEO</a></li>
+          <li><a href="../../guides/resume-char-count/">자소서·SNS 글자수·바이트 기준</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
