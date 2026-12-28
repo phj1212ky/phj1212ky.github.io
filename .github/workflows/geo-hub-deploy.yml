@@ -1,0 +1,37 @@
+name: GEO hub deploy
+on:
+  push:
+    paths: ["deploy-package-v1.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract allowed files only
+        run: |
+          set -euo pipefail
+          test -f deploy-package-v1.zip
+          rm -rf /tmp/geo && mkdir -p /tmp/geo
+          unzip -o deploy-package-v1.zip -d /tmp/geo
+          SRC=""
+          if [ -f /tmp/geo/index.html ]; then SRC=/tmp/geo; else for d in /tmp/geo/*/; do if [ -f "${d}index.html" ]; then SRC="${d%/}"; break; fi; done; fi
+          test -n "$SRC"
+          echo "SRC=$SRC"
+          find "$SRC" -type f | sort
+          for f in index.html robots.txt sitemap.xml; do test -f "$SRC/$f"; cp "$SRC/$f" "./$f"; done
+          test -d "$SRC/guide"
+          mkdir -p guide
+          count=$(find "$SRC/guide" -maxdepth 1 -name '*.html' | wc -l)
+          echo "guide html count=$count"
+          test "$count" -eq 30
+          cp "$SRC"/guide/*.html guide/
+          rm -f deploy-package-v1.zip .github/workflows/geo-hub-deploy.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html robots.txt sitemap.xml guide deploy-package-v1.zip .github/workflows/geo-hub-deploy.yml
+          git status --short
+          git commit -m "Publish GEO hub (index, robots, sitemap, 30 guides)"
+          git push
