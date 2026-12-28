@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age Calculator — Exact Age &amp; Birthday Countdown | MoaTool</title>
+  <meta name="description" content="Free age calculator: enter a date of birth to see your exact age in years, months and days, total days lived, the weekday you were born, zodiac signs, and a countdown to your next birthday.">
+  <meta name="keywords" content="age calculator, birthday calculator, how old am I, birthday countdown, date of birth calculator, age in days, next birthday, days until birthday, chinese zodiac, western zodiac, age on a date">
+  <link rel="canonical" href="https://phj1212ky.github.io/en/age-calculator/">
+  <link rel="alternate" hreflang="en" href="https://phj1212ky.github.io/en/age-calculator/">
+  <link rel="alternate" hreflang="ko" href="https://phj1212ky.github.io/tools/dday-age-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://phj1212ky.github.io/en/age-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/result-card.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoaTool">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="Age Calculator — Exact Age &amp; Birthday Countdown | MoaTool">
+  <meta property="og:description" content="Exact age in years, months and days, total days lived, day of the week you were born, zodiac signs, and a countdown to your next birthday — free, instant, private.">
+  <meta property="og:url" content="https://phj1212ky.github.io/en/age-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-en-age.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Age Calculator — Exact Age &amp; Birthday Countdown | MoaTool">
+  <meta name="twitter:description" content="Enter a birth date to see your exact age in years, months and days, days lived, weekday born, zodiac signs and how many days until your next birthday.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-en-age.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/en/age-calculator/#app",
+        "name": "Age & Birthday Countdown Calculator",
+        "url": "https://phj1212ky.github.io/en/age-calculator/",
+        "description": "Free age calculator that shows exact age in years, months and days on any date, total days lived, day of the week born, Chinese and western zodiac signs, and a countdown to the next birthday.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser (JavaScript)",
+        "browserRequirements": "Requires JavaScript in a modern browser",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Exact age in years, months and days on any as-of date",
+          "Total days, weeks and hours lived",
+          "Countdown to the next birthday with weekday and turning age",
+          "Day of the week you were born",
+          "Chinese zodiac and western zodiac signs",
+          "10,000-day milestone date"
+        ],
+        "isPartOf": {
+          "@id": "https://phj1212ky.github.io/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "MoaTool",
+            "item": "https://phj1212ky.github.io/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Age & Birthday Countdown Calculator",
+            "item": "https://phj1212ky.github.io/en/age-calculator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is age in years, months and days calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Count complete calendar years from the birth date to the as-of date, then complete months from the latest birthday anniversary, then the remaining days. For example, born 12 December 1997 and as of 28 December 2026 → 29 years, 0 months, 16 days. The birth day itself counts as day 0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many days until my next birthday?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take the month and day of your birth in the current year (or next year if it has already passed) and subtract the as-of date. For 12 December born, on 28 December 2026 the next birthday is 12 December 2027 — a Sunday — 349 days away, when you turn 30."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I was born on 29 February?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In non-leap years the birthday is treated as 28 February. The calculator counts the next birthday on 28 February of the next non-leap year and divides the time between birthdays accordingly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can the result differ by a day from other calculators?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dates are compared as calendar dates only (time of day is ignored), converted to UTC day numbers so time zones and daylight saving never shift a day. Some services count the first day as day 1 instead of day 0, which changes day counts by one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are the zodiac signs determined?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Chinese zodiac animal is assigned by calendar birth year ((year − 4) mod 12). The western zodiac is assigned by month and day range (for example 22 November – 21 December is Sagittarius). Births before Lunar New Year can belong to the previous Chinese zodiac year, and the western sign cusp can differ by a day between astrology sources."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my birth date sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every calculation runs in your browser. Nothing is uploaded or stored on a server, and a date you enter appears in the page address only so you can share a result link."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/en-age.js" defer></script>
+  <script src="../../assets/js/result-card.js" defer></script>
+  <script src="../../assets/js/en-common.js" defer></script>
+  <!-- Google AdSense site verification & auto ads (publisher ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="MoaTool home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">Moa<b>Tool</b></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="../../tools/dday-age-calculator/" hreflang="ko" lang="ko">KO</a>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <a href="./" hreflang="en" lang="en" aria-current="true">EN</a>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false"><span data-theme-icon aria-hidden="true">🌙</span></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="../">Home</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn is-current" aria-expanded="false" aria-controls="nav-en-tools"><span aria-hidden="true">🧮</span> Calculators<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-en-tools">
+              <ul>
+                <li><a href="../percentage-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>Percentage &amp; Discount</a></li>
+                <li><a href="../loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>Loan &amp; Mortgage</a></li>
+                <li><a href="../compound-interest-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>Compound Interest</a></li>
+                <li><a href="../bmi-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI &amp; Calories</a></li>
+                <li><a href="../unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>Unit Converter</a></li>
+                <li><a href="../age-calculator/" aria-current="page"><span class="nav-panel-ico" aria-hidden="true">🎂</span>Age &amp; Birthday</a></li>
+                <li><a href="../password-generator/"><span class="nav-panel-ico" aria-hidden="true">🔐</span>Password &amp; Random</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../#tools">All English tools →</a>
+            </div>
+          </li>
+          <li><a href="../#why">Why MoaTool</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+          <li class="nav-lang"><a href="../../tools/dday-age-calculator/" hreflang="ko" lang="ko">한국어</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><span aria-current="page">Age &amp; Birthday Countdown Calculator</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>Age &amp; Birthday Countdown Calculator</h1>
+      <p class="tool-lead">Enter a birth date to see your <strong>exact age</strong> in years, months and days on any date, the <strong>number of days</strong> you have lived, the <strong>weekday you were born</strong>, your <strong>zodiac signs</strong>, and a <strong>countdown to your next birthday</strong>. Leave the “as of” date blank to use today.</p>
+      <div class="tool-meta"><span>Free · No sign-up</span><span>Exact age · Birthday countdown · Days lived · Zodiac</span><span>Calculated in your browser · nothing uploaded</span></div>
+    </header>
+
+    <section class="calculator" aria-label="Age and birthday countdown calculator">
+      <form class="calc-form" id="age-form" novalidate>
+        <h2>Date of birth</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="age-birth">Birth date</label>
+            <input class="input" type="date" id="age-birth" name="age-birth" value="1997-12-12" min="1900-01-01" max="2200-12-31">
+            <span class="hint">Your date of birth (calendar / Gregorian date).</span>
+          </div>
+          <div class="field">
+            <label for="age-asof">As of date (optional — blank = today)</label>
+            <input class="input" type="date" id="age-asof" name="age-asof" min="1900-01-01" max="2200-12-31">
+            <span class="hint">Find your age on a past or future date, or leave blank for today.</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="button" class="btn btn-ghost" id="age-example">Load example</button>
+          <button type="button" class="btn btn-ghost" id="age-reset">Reset</button>
+          <button type="button" class="btn btn-ghost" id="age-copy">Copy result</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="Result">
+        <h2>Result</h2>
+        <div id="age-result">
+          <p class="muted">Enter your date of birth to see your exact age and birthday countdown.</p>
+        </div>
+        <div class="btn-row result-card-actions">
+          <button type="button" class="btn btn-ghost" data-result-card-btn="share" data-result-card-label="Share result image">Share result image</button>
+          <button type="button" class="btn btn-ghost" data-result-card-btn="download" data-result-card-label="Save as image">Save as image</button>
+        </div>
+        <aside class="next-step" aria-label="Next steps">
+          <p class="next-step-title">Next, people usually open</p>
+          <div class="next-step-grid">
+            <a class="next-step-card" href="../bmi-calculator/">
+              <strong>BMI &amp; Calorie Calculator</strong>
+              <span>Age-based BMR &amp; daily calories →</span>
+            </a>
+            <a class="next-step-card" href="../percentage-calculator/">
+              <strong>Percentage &amp; Discount</strong>
+              <span>Discounts &amp; percent change →</span>
+            </a>
+          </div>
+          <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>Copy link to this result</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== AdSense slot (top): appears after site-config.js adsEnabled + slot ID are set ===== -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="Advertisement">
+      <span><span class="ad-label">AD</span>Ad space — Google AdSense ads appear here once approved</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">How to use this calculator</h2>
+        <ol class="steps">
+          <li><strong>Birth date</strong> — pick the day you were born.</li>
+          <li><strong>As of date</strong> — optional. Leave it blank for today, or pick a date to see how old you were (or will be) on that day.</li>
+          <li>Results update immediately: exact age in years, months and days, total days and weeks lived, the weekday you were born, zodiac signs, and the countdown to your next birthday.</li>
+          <li><strong>Copy result</strong> copies a plain-text summary; the buttons above it save or share the result as a PNG card.</li>
+        </ol>
+
+        <h2>How age is calculated</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Example (born 12 Dec 1997, as of 28 Dec 2026)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Years</td><td>Complete calendar years from the birth date</td><td>29 years (29th birthday was 12 Dec 2026)</td></tr>
+              <tr><td>Months</td><td>Complete months since the last birthday anniversary</td><td>0 months</td></tr>
+              <tr><td>Days</td><td>Days since the last monthly anniversary</td><td>16 days → <strong>29 years, 0 months, 16 days</strong></td></tr>
+              <tr><td>Days lived</td><td>As-of date − birth date (birth day = day 0)</td><td>10,608 days</td></tr>
+              <tr><td>Next birthday</td><td>Birth month/day in the current or next year</td><td>12 Dec 2027 (Sunday) → D-349, turning 30</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rules and edge cases</h3>
+        <ul>
+          <li>Only calendar dates are compared — the time of day is ignored. Dates are converted to UTC day numbers so time zones and daylight saving never shift a day.</li>
+          <li><strong>29 February birthdays</strong> are treated as 28 February in non-leap years.</li>
+          <li>Some cultures count the birth day as day 1; this calculator counts it as day 0 (standard elapsed-days counting).</li>
+          <li>Chinese zodiac is based on the calendar birth year ((year − 4) mod 12); births before Lunar New Year can belong to the previous year's animal.</li>
+          <li>Western zodiac is assigned by month/day range; the exact cusp day can differ slightly between astrology references.</li>
+        </ul>
+
+        <h3>Common uses</h3>
+        <ul>
+          <li><strong>Forms and applications</strong> — confirm your exact age on a deadline date.</li>
+          <li><strong>Birthday countdown</strong> — see how many days until the next birthday and what weekday it falls on.</li>
+          <li><strong>Milestones</strong> — find the date of your 10,000th day alive.</li>
+          <li><strong>K-pop / school / military age</strong> — check which age bracket applies on a given date.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How is age in years, months and days calculated?</summary>
+            <div class="faq-answer">
+              <p>Count complete calendar years from the birth date to the as-of date, then complete months from the latest birthday anniversary, then the remaining days. For example, born 12 December 1997 and as of 28 December 2026 → 29 years, 0 months, 16 days. The birth day itself counts as day 0.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How many days until my next birthday?</summary>
+            <div class="faq-answer">
+              <p>Take the month and day of your birth in the current year (or next year if it has already passed) and subtract the as-of date. For 12 December born, on 28 December 2026 the next birthday is 12 December 2027 — a Sunday — 349 days away, when you turn 30.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if I was born on 29 February?</summary>
+            <div class="faq-answer">
+              <p>In non-leap years the birthday is treated as 28 February. The calculator counts the next birthday on 28 February of the next non-leap year and divides the time between birthdays accordingly.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why can the result differ by a day from other calculators?</summary>
+            <div class="faq-answer">
+              <p>Dates are compared as calendar dates only (time of day is ignored), converted to UTC day numbers so time zones and daylight saving never shift a day. Some services count the first day as day 1 instead of day 0, which changes day counts by one.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How are the zodiac signs determined?</summary>
+            <div class="faq-answer">
+              <p>The Chinese zodiac animal is assigned by calendar birth year ((year − 4) mod 12). The western zodiac is assigned by month and day range (for example 22 November – 21 December is Sagittarius). Births before Lunar New Year can belong to the previous Chinese zodiac year, and the western sign cusp can differ by a day between astrology sources.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Is my birth date sent anywhere?</summary>
+            <div class="faq-answer">
+              <p>No. Every calculation runs in your browser. Nothing is uploaded or stored on a server, and a date you enter appears in the page address only so you can share a result link.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">Related tools</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../bmi-calculator/">
+          <strong>BMI &amp; Calorie Calculator</strong>
+          <span>WHO BMI, BMR, daily calories to lose, maintain or gain weight, and protein, carb and fat targets — in metric or imperial units.</span>
+        </a>
+        <a class="related-card" href="../percentage-calculator/">
+          <strong>Percentage &amp; Discount Calculator</strong>
+          <span>Sale prices after a discount, X% of a number, percentage change, reverse percentages and target-margin selling price.</span>
+        </a>
+        <a class="related-card" href="../compound-interest-calculator/">
+          <strong>Compound Interest &amp; Savings Calculator</strong>
+          <span>See how a starting amount plus monthly contributions grows over time, with APY and a year-by-year table.</span>
+        </a>
+        <a class="related-card" href="../password-generator/">
+          <strong>Strong Password Generator &amp; Random Picker</strong>
+          <span>Create strong random passwords with an entropy rating, pick from a list, draw a random number or flip a coin.</span>
+        </a>
+        <a class="related-card" href="../">
+          <strong>All MoaTool English tools</strong>
+          <span>Back to the English hub and FAQ.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="Disclaimer">
+      <strong>For general information only</strong> — this calculator applies the Gregorian calendar rules above. Legal or contractual age rules can differ by jurisdiction; check with the relevant authority for official matters.
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">Moa<b>Tool</b></span>
+        </a>
+        <p>Free, no-nonsense calculators for money, loans, health and everyday conversions. No sign-up, no install, and nothing you type leaves your browser.</p>
+      </div>
+      <nav aria-label="English tools">
+        <h2>English tools</h2>
+        <ul>
+          <li><a href="../percentage-calculator/">Percentage &amp; Discount Calculator</a></li>
+          <li><a href="../loan-calculator/">Loan &amp; Mortgage Payment Calculator</a></li>
+          <li><a href="../compound-interest-calculator/">Compound Interest &amp; Savings Calculator</a></li>
+          <li><a href="../bmi-calculator/">BMI &amp; Calorie Calculator</a></li>
+          <li><a href="../unit-converter/">Unit Converter — Length, Weight, Area &amp; Temperature</a></li>
+          <li><a href="../age-calculator/">Age &amp; Birthday Countdown Calculator</a></li>
+          <li><a href="../password-generator/">Strong Password Generator &amp; Random Picker</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site links">
+        <h2>MoaTool</h2>
+        <ul>
+          <li><a href="../../">MoaTool 한국어 (25 tools · 18 guides)</a></li>
+          <li><a href="../../about/">About (Korean)</a></li>
+          <li><a href="../../privacy/">Privacy Policy (Korean)</a></li>
+          <li><a href="../../terms/">Terms of Use (Korean)</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> MoaTool. Results are estimates for general information only — not financial, tax, legal, or medical advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

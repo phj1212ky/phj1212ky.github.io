@@ -163,7 +163,7 @@ def main() -> None:
     make_og(
         "og-en-home.png",
         "Everyday math,\nin one place",
-        "Percentage · Loan & mortgage · Compound interest · BMI & calories · Unit converter\nFree, instant and private — no sign-up, nothing uploaded",
+        "Percentage · Loan & mortgage · Compound interest · BMI & calories · Unit converter · Age & birthday · Password & picker\nFree, instant and private — no sign-up, nothing uploaded",
         "Free tools",
     )
     make_og(
@@ -195,6 +195,18 @@ def main() -> None:
         "Unit Converter",
         "Length · Weight · Area · Temperature\ncm ↔ ft · kg ↔ lb · ft² ↔ m² · °C ↔ °F ↔ K",
         "Converter",
+    )
+    make_og(
+        "og-en-age.png",
+        "Age & Birthday\nCountdown Calculator",
+        "Exact age · Days lived · Next birthday countdown\nWeekday born · Zodiac signs · 10,000-day mark",
+        "Everyday",
+    )
+    make_og(
+        "og-en-password.png",
+        "Strong Password Generator\n& Random Picker",
+        "Length 6–64 · Entropy rating · Exclude ambiguous\nPick from a list · Random number · Coin flip",
+        "Security",
     )
 
 

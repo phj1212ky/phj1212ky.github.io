@@ -3461,3 +3461,33 @@ table.data th .sub {
   font-weight: 500;
   color: var(--muted);
 }
+
+/* ---------- 비밀번호 생성기 출력 (v7) ---------- */
+.pw-output {
+  margin: 10px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow-x: auto;
+}
+
+.pw-output code {
+  font-family: var(--mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  color: var(--text);
+}
+
+html[data-theme="dark"] .pw-output {
+  border-color: var(--border);
+}
+
+/* ---------- v7 신규 도구 결과 표: 금액 열 줄바꿈 방지 ---------- */
+#out-deduction-table td:nth-child(2),
+#out-credit-table td:nth-child(2),
+#out-table td:nth-child(2) {
+  white-space: nowrap;
+}
