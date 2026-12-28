@@ -475,6 +475,11 @@ textarea {
   color: #b8432f;
 }
 
+.tool-icon.rush {
+  background: #e9ebff;
+  color: #4340d8;
+}
+
 .tool-grid.game-grid {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }

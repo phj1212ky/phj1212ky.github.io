@@ -1,0 +1,21 @@
+GATE RUSH: Squad Shooter
+=======================
+
+A free HTML5 canvas arcade game — crowd/gate shooter.
+
+- Code, art and sound: original, generated in-house (vanilla JavaScript + Canvas 2D + Web Audio API).
+- No external assets, fonts, libraries, images or audio files are loaded. Everything is drawn on a
+  single 480x854 canvas and every sound is synthesised at runtime with Web Audio.
+- No tracking, no accounts, no network calls. Progress (coins, upgrades, best stage, mute) is stored
+  only in the browser's localStorage under the key "gateRushSave_v1".
+
+Controls
+--------
+- Move: drag (mouse or touch) or Arrow keys / A · D
+- Auto-fire: always on
+- Pause: P or Esc (or the pause button)   ·   Mute: M (or the sound button)
+- Start / retry / next stage: Enter or Space
+
+License
+-------
+Free to play and share. © 2026 MoaTool (phj1212ky.github.io).

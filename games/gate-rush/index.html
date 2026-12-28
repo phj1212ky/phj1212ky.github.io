@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>GATE RUSH: Squad Shooter — Free HTML5 Arcade Game</title>
+  <meta name="description" content="GATE RUSH: Squad Shooter is a fast, addictive crowd-shooter arcade game. Drag to move, auto-fire, shoot the gates to flip their numbers, grow your squad, dodge red debuffs and blast through enemy waves and bosses. Free — no install, plays on mobile and desktop.">
+  <meta name="theme-color" content="#05060f">
+  <meta property="og:title" content="GATE RUSH: Squad Shooter — Free Web Game">
+  <meta property="og:description" content="Shoot the gates, grow your squad, shred the boss. Drag to move + auto-fire — a hyper-casual gate shooter.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://phj1212ky.github.io/games/gate-rush/">
+  <link rel="canonical" href="https://phj1212ky.github.io/games/gate-rush/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GATE RUSH: Squad Shooter">
+  <meta name="twitter:description" content="Shoot the gates, grow your squad, shred the boss.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233fe6ff'/%3E%3Cstop offset='1' stop-color='%238f6bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307081c'/%3E%3Cpath d='M32 8l17 44-17-10-17 10z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoGame","name":"GATE RUSH: Squad Shooter","url":"https://phj1212ky.github.io/games/gate-rush/","description":"Hyper-casual gate shooter arcade game: drag to move, auto-fire, shoot gates to flip their numbers, grow your squad and defeat waves and bosses.","genre":["Arcade","Shooter"],"gamePlatform":["Web Browser"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","ko"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+</head>
+<body>
+  <div id="bg" aria-hidden="true"></div>
+
+  <main id="stage">
+    <canvas id="game" width="480" height="854" aria-label="GATE RUSH playfield"></canvas>
+
+    <!-- ============ HUD ============ -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div class="hud-top">
+        <span class="stage-tag">STAGE <b id="hud-stage">1</b></span>
+        <div class="progress"><i id="hud-progress"></i></div>
+      </div>
+
+      <div class="coin-pill" title="Coins">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#ffd24a"/><circle cx="12" cy="12" r="6.1" fill="none" stroke="#a86a00" stroke-width="1.8"/><path d="M12 8.2v7.6M9.7 10.2h4.6M9.7 13.8h4.6" stroke="#a86a00" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <b id="hud-coins">0</b>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill squad" title="Squad">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-4 3.5-6 7.2-6s6.6 2 7.2 6z"/></svg>
+          <b id="hud-squad">1</b>
+        </div>
+        <div class="stat-pill fp" title="Firepower">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h5.4L9.6 21.5 19 10.2h-5.6z"/></svg>
+          <b id="hud-fp">1</b>
+        </div>
+        <div id="buff-bar"></div>
+      </div>
+
+      <div id="boss-bar" class="hidden">
+        <span class="boss-tag">BOSS</span>
+        <div class="boss-track"><i id="boss-fill"></i></div>
+      </div>
+    </div>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn hidden" type="button" aria-label="Pause" title="Pause (P)">
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.4"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.4"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="touch-hint" class="hidden">DRAG TO MOVE · AUTO-FIRE</div>
+
+    <!-- ============ START ============ -->
+    <section id="screen-start" class="screen">
+      <div class="screen-inner">
+        <div class="logo" aria-label="GATE RUSH">
+          <span class="logo-gate">GATE</span><span class="logo-rush">RUSH</span>
+        </div>
+        <p class="subtitle">S Q U A D &nbsp;·&nbsp; S H O O T E R</p>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic">◀ ▶</div>
+            <b>MOVE</b>
+            <span>Drag or arrows</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic">✦ ✦</div>
+            <b>AUTO-FIRE</b>
+            <span>Bullets boost gates</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic">＋</div>
+            <b>GROW</b>
+            <span>Blue up · red down</span>
+          </div>
+        </div>
+
+        <div class="best-line">
+          <span>BEST STAGE</span> <strong id="start-best">–</strong>
+          <span class="sep">·</span>
+          <span class="coin-mini"><i></i><strong id="start-coins">0</strong></span>
+        </div>
+
+        <button id="btn-play" class="btn btn-primary" type="button">PLAY</button>
+        <button id="btn-shop" class="btn btn-ghost" type="button">UPGRADES</button>
+        <p class="keys-hint">Enter start · P pause · M mute</p>
+      </div>
+      <nav class="site-links" aria-label="More from MoaTool">
+        <a href="https://phj1212ky.github.io/" target="_blank" rel="noopener">모아툴 홈</a>
+        <a href="https://phj1212ky.github.io/games/neon-merge/" target="_blank" rel="noopener">NEON MERGE</a>
+      </nav>
+    </section>
+
+    <!-- ============ PAUSE ============ -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading">PAUSED</h2>
+        <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+        <button id="btn-restart-pause" class="btn btn-ghost" type="button">RESTART</button>
+        <button id="btn-quit" class="btn btn-text" type="button">QUIT TO MENU</button>
+      </div>
+    </section>
+
+    <!-- ============ STAGE CLEAR ============ -->
+    <section id="screen-clear" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <div class="badge gold">STAGE CLEAR</div>
+        <h2 class="heading small">STAGE <span id="clear-stage">1</span> CLEARED</h2>
+        <div class="result">
+          <div class="result-col"><span>KILLS</span><strong id="clear-kills">0</strong></div>
+          <div class="result-col"><span>COINS EARNED</span><strong id="clear-coins">0</strong></div>
+          <div class="result-col"><span>BONUS</span><strong id="clear-bonus">0</strong></div>
+        </div>
+        <button id="btn-next" class="btn btn-primary" type="button">NEXT STAGE</button>
+        <button id="btn-clear-shop" class="btn btn-ghost" type="button">UPGRADES</button>
+        <button id="btn-clear-menu" class="btn btn-text" type="button">MENU</button>
+      </div>
+      <nav class="site-links" aria-label="More from MoaTool">
+        <a href="https://phj1212ky.github.io/" target="_blank" rel="noopener">모아툴 홈</a>
+        <a href="https://phj1212ky.github.io/games/neon-merge/" target="_blank" rel="noopener">NEON MERGE</a>
+      </nav>
+    </section>
+
+    <!-- ============ GAME OVER ============ -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <div id="over-badge" class="badge hidden">NEW BEST STAGE!</div>
+        <h2 class="heading danger">GAME OVER</h2>
+        <div class="result">
+          <div class="result-col"><span>STAGE</span><strong id="over-stage">1</strong></div>
+          <div class="result-col"><span>KILLS</span><strong id="over-kills">0</strong></div>
+          <div class="result-col"><span>COINS EARNED</span><strong id="over-coins">0</strong></div>
+        </div>
+        <p id="over-best" class="over-note">BEST STAGE 1</p>
+        <button id="btn-retry" class="btn btn-primary" type="button">RETRY</button>
+        <button id="btn-over-shop" class="btn btn-ghost" type="button">UPGRADES</button>
+        <button id="btn-over-menu" class="btn btn-text" type="button">MENU</button>
+      </div>
+      <nav class="site-links" aria-label="More from MoaTool">
+        <a href="https://phj1212ky.github.io/" target="_blank" rel="noopener">모아툴 홈</a>
+        <a href="https://phj1212ky.github.io/games/neon-merge/" target="_blank" rel="noopener">NEON MERGE</a>
+      </nav>
+    </section>
+
+    <!-- ============ UPGRADE SHOP ============ -->
+    <section id="screen-shop" class="screen hidden" aria-live="polite">
+      <div class="screen-inner shop">
+        <h2 class="heading small">UPGRADES</h2>
+        <div class="coin-balance">COINS <strong id="shop-coins">0</strong></div>
+        <div id="shop-list" class="shop-list"></div>
+        <button id="btn-shop-close" class="btn btn-primary" type="button">BACK</button>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">GATE RUSH needs JavaScript enabled to run.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
