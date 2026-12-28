@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 전월세 전환율 법정 상한 계산과 전세대출 이자 비교 기준 | 모아툴</title>
+  <meta name="description" content="2026년 11월 26일 기준금리 3.25%로 법정 전월세 전환율 상한은 연 5.25%(기준금리+2%p)입니다. 전세→월세·월세→전세 환산 공식과 계산 예시, 상한이 적용되는 경우, 전세대출 이자와 월세를 같은 기준으로 비교하는 방법과 세액공제 함정까지 정리합니다.">
+  <meta name="keywords" content="전월세 전환율, 전월세 전환율 계산, 전월세 전환율 상한, 2026 전월세 전환율, 법정 전환율 5.25%, 전세 월세 전환 계산, 월세 전세 환산, 전세대출 이자 비교, 주택임대차보호법 제7조의2, 반전세">
+  <link rel="canonical" href="https://phj1212ky.github.io/guides/rent-conversion-rate-guide/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2026 전월세 전환율 법정 상한 계산과 전세대출 이자 비교 기준 | 모아툴">
+  <meta property="og:description" content="법정 전환율 상한 5.25%와 전세↔월세 환산, 전세대출 이자와 월세 비교 기준을 정리했습니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/guides/rent-conversion-rate-guide/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-guide-rent-conversion.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 전월세 전환율 법정 상한 계산과 전세대출 이자 비교 기준 | 모아툴">
+  <meta name="twitter:description" content="법정 전환율 상한 5.25%와 전세↔월세 환산, 전세대출 이자와 월세 비교 기준을 정리했습니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-guide-rent-conversion.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://phj1212ky.github.io/guides/rent-conversion-rate-guide/#article",
+      "headline": "2026 전월세 전환율 법정 상한 계산과 전세대출 이자 비교 기준",
+      "description": "2026년 11월 26일 기준금리 3.25%로 법정 전월세 전환율 상한은 연 5.25%(기준금리+2%p)입니다. 전세→월세·월세→전세 환산 공식과 계산 예시, 상한이 적용되는 경우, 전세대출 이자와 월세를 같은 기준으로 비교하는 방법과 세액공제 함정까지 정리합니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "name": "모아툴",
+        "url": "https://phj1212ky.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "모아툴",
+        "url": "https://phj1212ky.github.io/"
+      },
+      "mainEntityOfPage": "https://phj1212ky.github.io/guides/rent-conversion-rate-guide/",
+      "isPartOf": {
+        "@id": "https://phj1212ky.github.io/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "모아툴",
+          "item": "https://phj1212ky.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2026 전월세 전환율 법정 상한 계산과 전세대출 이자 비교 기준",
+          "item": "https://phj1212ky.github.io/guides/rent-conversion-rate-guide/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전월세 전환율은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전환율(%) = 월세 × 12 ÷ (전세금 − 월세보증금) × 100입니다. 전세 2억 원을 보증금 1억 원·월세 40만 원으로 바꾸면 480만 원 ÷ 1억 원 = 연 4.8%입니다. 전세금과 보증금을 알고 월세 상한을 구할 때는 월세 = (전세금 − 보증금) × 전환율(%) ÷ 12로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 12월 법정 전환율 상한은 몇 %인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주택임대차보호법 제7조의2는 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율을 상한으로 정합니다. 한국은행 기준금리가 2026년 11월 26일 연 3.25%로 오르면서 법정 상한 전환율은 연 5.25%입니다. 기준금리가 바뀌면 상한도 함께 바뀝니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "법정 전환율 상한은 모든 임대차 계약에 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 상한은 존속 중인 계약에서 보증금을 월세로 전환하거나 갱신하며 전환하는 경우에 적용됩니다. 새 세입자와 처음 맺는 신규 계약에는 적용되지 않지만 시세를 가늠하는 기준으로는 쓸 수 있습니다. 상한을 넘는 약정은 임차인에게 불리한 부분이 효력이 없고 이미 낸 초과분은 반환을 청구할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전세대출 이자와 월세 중 어느 쪽이 유리한지 어떻게 비교하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전환 대상 금액을 전세자금대출로 빌렸다고 가정한 월 이자 = 전환 대상 금액 × 대출 금리(%) ÷ 12가 월세보다 작으면 이자만 보면 전세대출이 유리합니다. 다만 전세대출 보증료·기회비용과 월세 세액공제(15~17%), 전세대출 원리금 소득공제를 함께 반영해야 실제 부담이 나옵니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="../../">홈</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-finance"><span aria-hidden="true">💰</span> 세금·금융<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-finance">
+              <ul>
+                <li><a href="../../tools/vat-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>부가세 계산기</a></li>
+                <li><a href="../../tools/loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>대출 이자 계산기</a></li>
+                <li><a href="../../tools/savings-calculator/"><span class="nav-panel-ico" aria-hidden="true">💰</span>예금·적금 만기 이자 계산기</a></li>
+                <li><a href="../../tools/freelancer-tax-calculator/"><span class="nav-panel-ico" aria-hidden="true">💻</span>프리랜서 3.3% 원천징수 계산기</a></li>
+                <li><a href="../../tools/installment-calculator/"><span class="nav-panel-ico" aria-hidden="true">💳</span>신용카드 할부·수수료 계산기</a></li>
+                <li><a href="../../tools/car-tax-calculator/"><span class="nav-panel-ico" aria-hidden="true">🚗</span>자동차 취득세·부대비용 계산기</a></li>
+                <li><a href="../../tools/stock-return-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>주식·코인 물타기 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=finance#tools">세금·금융 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-career"><span aria-hidden="true">💼</span> 직장·커리어<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-career">
+              <ul>
+                <li><a href="../../tools/salary-calculator/"><span class="nav-panel-ico" aria-hidden="true">💼</span>연봉·월급 실수령액 계산기</a></li>
+                <li><a href="../../tools/severance-calculator/"><span class="nav-panel-ico" aria-hidden="true">📄</span>퇴직금 계산기</a></li>
+                <li><a href="../../tools/unemployment-calculator/"><span class="nav-panel-ico" aria-hidden="true">🛟</span>실업급여 계산기</a></li>
+                <li><a href="../../tools/annual-leave-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏖️</span>연차·연차수당 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=career#tools">직장·커리어 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-shipping"><span aria-hidden="true">📦</span> 쇼핑·직구<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-shipping">
+              <ul>
+                <li><a href="../../tools/customs-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>해외직구 관부가세 계산기</a></li>
+                <li><a href="../../tools/fee-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>판매 수수료·순수익 계산기</a></li>
+                <li><a href="../../tools/shipping-weight-calculator/"><span class="nav-panel-ico" aria-hidden="true">📦</span>배대지 부피무게·해외배송비 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=shipping#tools">쇼핑·직구 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-life"><span aria-hidden="true">🏠</span> 생활·부동산<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-life">
+              <ul>
+                <li><a href="../../tools/real-estate-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏠</span>부동산 중개보수(복비)·취득세 계산기</a></li>
+                <li><a href="../../tools/rent-conversion-calculator/"><span class="nav-panel-ico" aria-hidden="true">🔄</span>전월세 전환율 계산기</a></li>
+                <li><a href="../../tools/unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>평수·단위 변환기</a></li>
+                <li><a href="../../tools/date-age-calculator/"><span class="nav-panel-ico" aria-hidden="true">📅</span>D-Day·날짜·만 나이 계산기</a></li>
+                <li><a href="../../tools/bmi-calorie-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI·기초대사량·칼로리 계산기</a></li>
+                <li><a href="../../tools/percent-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>퍼센트·할인율 계산기</a></li>
+                <li><a href="../../tools/char-counter/"><span class="nav-panel-ico" aria-hidden="true">🔤</span>글자수 세기·바이트 계산기</a></li>
+                <li><a href="../../tools/image-converter/"><span class="nav-panel-ico" aria-hidden="true">🖼️</span>이미지 용량 줄이기·변환기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=life#tools">생활·부동산 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li><a href="../../#guides">가이드</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">가이드: 전월세 전환율 5.25%·전세대출 비교</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>2026 전월세 전환율 법정 상한 계산과 전세대출 이자 비교 기준</h1>
+      <p class="tool-lead">전월세 전환율은 <strong>월세 × 12 ÷ (전세금 − 월세보증금) × 100</strong>으로 계산합니다. 법정 상한은 <strong>연 10%와 한국은행 기준금리 + 2%p 중 낮은 비율</strong>로, 2026년 11월 26일 기준금리가 3.25%로 오르며 <strong>연 5.25%</strong>가 됐습니다. 전세→월세·월세→전세 환산 예시, 상한이 적용되는 경우와 적용되지 않는 경우, 전세대출 이자와 월세를 같은 기준으로 비교하는 방법을 정리했습니다.</p>
+      <div class="tool-meta">
+        <span>기준 확인: 2026년 12월</span>
+        <span>주택임대차보호법 제7조·제7조의2·제10조 · 한국은행 기준금리 (2026-11-26)</span>
+        <span>읽는 시간 약 9분</span>
+      </div>
+    </header>
+
+    <section class="section mt-0">
+      <div class="prose">
+        <div class="guide-cta">
+          <span>
+            <span class="guide-cta-title">우리 집 전세 ↔ 월세 전환 상한과 전세대출 이자를 바로 비교해 보세요</span>
+            <span class="guide-cta-desc">전세금·월세 보증금·전환율·전세대출 금리를 넣으면 적정 월세, 적정 전세금, 전세대출 월 이자와 차이가 즉시 계산됩니다.</span>
+          </span>
+          <a class="btn btn-primary" href="../../tools/rent-conversion-calculator/">전월세 전환율 계산기 열기</a>
+        </div>
+
+        <h2>한눈에 보기 — 2026년 전월세 전환율 핵심 숫자</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">2026년 12월 기준</th><th scope="col">비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>법정 상한 전환율</td><td><strong>연 5.25%</strong></td><td>min(연 10%, 기준금리 3.25% + 2%p) · 주택임대차보호법 제7조의2</td></tr>
+              <tr><td>한국은행 기준금리</td><td>연 3.25%</td><td>2026년 11월 26일 결정</td></tr>
+              <tr><td>1억 원 전환 시 월세 상한</td><td class="num">437,500원</td><td>줄어드는 보증금 1억 원 × 5.25% ÷ 12</td></tr>
+              <tr><td>전세대출 금리 평균</td><td>약 4.9~5.0%</td><td>2026년 12월 은행권 전세자금대출 공시 금리 평균</td></tr>
+              <tr><td>갱신 시 증액 상한</td><td>약정액의 1/20 (5%)</td><td>차임·보증금 증액, 주택임대차보호법 제7조 제2항</td></tr>
+              <tr><td>월세 세액공제</td><td>월세의 15~17%</td><td>총급여 5,500만 원 이하 17% · 8,000만 원 이하 15%, 연 1,000만 원 한도(2026년분)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>전월세 전환율 계산 공식 — 3가지 방향</h2>
+        <p>전월세 전환율은 보증금을 줄이는 대신 월세로 바꿀 때 적용하는 연 비율, 즉 <strong>1년치 월세를 줄어든 보증금으로 나눈 값</strong>입니다.</p>
+        <ol class="steps">
+          <li><strong>전환율(%)</strong> = 월세 × 12 ÷ (전세금 − 월세 보증금) × 100</li>
+          <li><strong>전세 → 월세</strong> = (전세금 − 월세 보증금) × 전환율(%) ÷ 100 ÷ 12 → 적정 월세</li>
+          <li><strong>월세 → 전세</strong> = 월세 보증금 + 월세 × 12 ÷ (전환율(%) ÷ 100) → 적정 전세금(환산 보증금)</li>
+        </ol>
+        <h3>전세 → 월세 계산 예시</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">전세금</th><th scope="col">월세 보증금</th><th scope="col">전환 대상</th><th scope="col">법정 상한 5.25% 월세</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">2억 원</td><td class="num">5,000만 원</td><td class="num">1억 5,000만 원</td><td class="num">656,250원</td></tr>
+              <tr class="total"><td class="num">3억 원</td><td class="num">1억 원</td><td class="num">2억 원</td><td class="num">875,000원</td></tr>
+              <tr><td class="num">3억 원</td><td class="num">2억 원</td><td class="num">1억 원</td><td class="num">437,500원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>월세 → 전세 환산 예시</h3>
+        <p>보증금 1,000만 원·월세 50만 원인 월세 계약을 전환율 5%로 환산하면, 전환 대상 금액 = 50만 × 12 ÷ 5% = 1억 2,000만 원이고 여기에 보증금 1,000만 원을 더해 <strong>적정 전세금 1억 3,000만 원</strong>이 됩니다.</p>
+        <h3>보증금별 월세 상한 표 (보증금 없이 전액 월세로 전환)</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">줄어드는 보증금</th><th scope="col">전환율 4%</th><th scope="col">법정 상한 5.25%</th><th scope="col">전환율 6%</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">1억 원</td><td class="num">333,333원</td><td class="num">437,500원</td><td class="num">500,000원</td></tr>
+              <tr><td class="num">2억 원</td><td class="num">666,667원</td><td class="num">875,000원</td><td class="num">1,000,000원</td></tr>
+              <tr><td class="num">3억 원</td><td class="num">1,000,000원</td><td class="num">1,312,500원</td><td class="num">1,500,000원</td></tr>
+              <tr><td class="num">5억 원</td><td class="num">1,666,667원</td><td class="num">2,187,500원</td><td class="num">2,500,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">전환율은 월세 × 12 ÷ (전세금 − 보증금) × 100으로 거꾸로 구할 수도 있습니다. 전세 2억 원을 보증금 1억 원·월세 40만 원으로 바꾼다면 480만 ÷ 1억 = 연 4.8%입니다.</p>
+
+        <h2>2026년 법정 상한이 정해지는 방식</h2>
+        <p>주택임대차보호법 제7조의2와 같은 법 시행령 제9조는 보증금 전부 또는 일부를 월세로 전환할 때 <strong>연 10%(1할)</strong>과 <strong>한국은행 기준금리 + 연 2%p</strong> 중 낮은 비율을 넘지 못하게 합니다. 기준금리가 바뀌면 상한도 함께 바뀝니다.</p>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">기준금리 적용일</th><th scope="col">한국은행 기준금리</th><th scope="col">법정 상한 전환율</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2025-05-29</td><td class="num">연 2.50%</td><td class="num">연 4.50%</td></tr>
+              <tr><td>2026-07-16</td><td class="num">연 2.75%</td><td class="num">연 4.75%</td></tr>
+              <tr><td>2026-08-27</td><td class="num">연 3.00%</td><td class="num">연 5.00%</td></tr>
+              <tr class="total"><td>2026-11-26</td><td class="num">연 3.25%</td><td class="num">연 5.25%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>상한이 적용되는 경우와 적용되지 않는 경우</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">상황</th><th scope="col">법정 상한 적용</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>계약 기간 중 보증금을 월세로 전환</td><td><strong>적용</strong></td><td>임대인 혼자 바꿀 수 없고, 세입자 동의가 있어도 상한 초과 불가</td></tr>
+              <tr><td>계약갱신요구권을 쓰며 일부를 월세로 전환</td><td><strong>적용</strong></td><td>전환율 상한 + 차임·보증금 증액 5% 상한을 함께 따짐</td></tr>
+              <tr><td>새 세입자와 처음 맺는 신규 월세 계약</td><td>미적용</td><td>월세는 당사자가 정함 — 시세 기준으로만 참고</td></tr>
+              <tr><td>상가 건물</td><td>미적용</td><td>상가건물임대차보호법을 따름</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>상한을 넘는 약정은 <strong>임차인에게 불리한 부분만 효력이 없고</strong>(같은 법 제10조), 이미 낸 초과분은 반환을 청구할 수 있습니다(제10조의2). 갱신하며 전환할 때는 전환율과 별개로 차임·보증금 증액 상한(약정액의 1/20, 제7조 제2항)도 함께 따져야 합니다.</p>
+
+        <h2>전세대출 이자 vs 월세 — 같은 기준으로 비교하기</h2>
+        <h3>단순 이자 비교 공식</h3>
+        <p>전환 대상 금액을 전세자금대출로 빌렸다고 가정하면 <strong>월 이자 = 전환 대상 금액 × 대출 금리(%) ÷ 100 ÷ 12</strong>입니다. 이 금액이 월세보다 작으면 이자 부담만 놓고 보면 전세대출이 유리하고, 월세가 더 작으면 월세가 유리합니다.</p>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr><th scope="col">전세대출 금리</th><th scope="col">대출 2억 원 연 이자</th><th scope="col">월세(전환율 5.25%) 연액</th><th scope="col">덜 드는 쪽</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">연 3%</td><td class="num">6,000,000원</td><td class="num">10,500,000원</td><td>전세 (450만 원 차이)</td></tr>
+              <tr><td class="num">연 4%</td><td class="num">8,000,000원</td><td class="num">10,500,000원</td><td>전세 (250만 원 차이)</td></tr>
+              <tr><td class="num">연 5%</td><td class="num">10,000,000원</td><td class="num">10,500,000원</td><td>전세 (50만 원 차이)</td></tr>
+              <tr><td class="num">연 5.25%</td><td class="num">10,500,000원</td><td class="num">10,500,000원</td><td>같음</td></tr>
+              <tr class="total"><td class="num">연 6%</td><td class="num">12,000,000원</td><td class="num">10,500,000원</td><td>월세 (150만 원 차이)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>예를 들어 전환 대상 2억 원을 금리 5%로 빌리면 월 이자는 <strong>833,333원</strong>이고, 법정 상한 5.25%의 월세는 <strong>875,000원</strong>으로 이자만 보면 전세대출이 월 41,667원 적습니다.</p>
+        <h3>비교할 때 꼭 넣어야 할 비용과 혜택</h3>
+        <ul>
+          <li><strong>전세대출 부대비용</strong>: 전세보증금 반환보증 보증료(연 0.1~0.2% 수준), 인지세, 근저당 설정비. 대출 한도(LTV·DSR, HUG·HF·SGI 보증 한도)와 우대 금리도 확인하세요.</li>
+          <li><strong>자기자금 기회비용</strong>: 전세로 묶이는 내 돈을 예금에 넣었을 때 받을 이자도 비용으로 봐야 합니다. 전세 월비용 = 대출 이자 + 자기자금 기회비용, 월세 월비용 = 월세 + 월세보증금 기회비용.</li>
+          <li><strong>월세 세액공제</strong>: 무주택 세대주이고 총급여 요건을 충족하면 월세의 15~17%(총급여 5,500만 원 이하 17%, 5,500만~8,000만 원 15%, 2026년분 연 1,000만 원 한도)를 돌려받습니다. 2027년분부터 한도를 1,400만 원으로 늘리는 개정안이 2026년 12월 국회를 통과했지만, 조건 충족 시 이 공제로 월세 실부담이 낮아져 전세대출과의 우열이 뒤집힐 수 있습니다.</li>
+          <li><strong>전세대출 원리금 소득공제</strong>: 요건을 충족하면 원리금 상환액의 40%를 연 400만 원 한도로 소득공제받을 수 있습니다.</li>
+          <li><strong>보증금 반환 위험</strong>: 전세는 보증금을 돌려받지 못할 위험이 있습니다. 계약 전 등기부등본·국세·지방세 완납증명 확인과 전세보증보험 가입을 권합니다.</li>
+        </ul>
+        <p>전세대출의 원금 상환 방식까지 비교하려면 <a href="../../tools/loan-calculator/">대출 이자 계산기</a>를, 이사·갱신 때 중개보수와 취득세는 <a href="../../tools/real-estate-calculator/">부동산 중개보수·취득세 계산기</a>를 함께 확인해 보세요. 관련 내용은 <a href="../real-estate-fee-tax/">부동산 복비·생애최초 취득세 가이드</a>에 정리해 두었습니다.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>전월세 전환율은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>전환율(%) = 월세 × 12 ÷ (전세금 − 월세보증금) × 100입니다. 전세 2억 원을 보증금 1억 원·월세 40만 원으로 바꾸면 480만 원 ÷ 1억 원 = 연 4.8%입니다. 전세금과 보증금을 알고 월세 상한을 구할 때는 월세 = (전세금 − 보증금) × 전환율(%) ÷ 12로 계산합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>2026년 12월 법정 전환율 상한은 몇 %인가요?</summary>
+            <div class="faq-answer">
+              <p>주택임대차보호법 제7조의2는 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율을 상한으로 정합니다. 한국은행 기준금리가 2026년 11월 26일 연 3.25%로 오르면서 법정 상한 전환율은 연 5.25%입니다. 기준금리가 바뀌면 상한도 함께 바뀝니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>법정 전환율 상한은 모든 임대차 계약에 적용되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 상한은 존속 중인 계약에서 보증금을 월세로 전환하거나 갱신하며 전환하는 경우에 적용됩니다. 새 세입자와 처음 맺는 신규 계약에는 적용되지 않지만 시세를 가늠하는 기준으로는 쓸 수 있습니다. 상한을 넘는 약정은 임차인에게 불리한 부분이 효력이 없고 이미 낸 초과분은 반환을 청구할 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>전세대출 이자와 월세 중 어느 쪽이 유리한지 어떻게 비교하나요?</summary>
+            <div class="faq-answer">
+              <p>전환 대상 금액을 전세자금대출로 빌렸다고 가정한 월 이자 = 전환 대상 금액 × 대출 금리(%) ÷ 12가 월세보다 작으면 이자만 보면 전세대출이 유리합니다. 다만 전세대출 보증료·기회비용과 월세 세액공제(15~17%), 전세대출 원리금 소득공제를 함께 반영해야 실제 부담이 나옵니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="guide-cta">
+          <span>
+            <span class="guide-cta-title">우리 집 전세 ↔ 월세 전환 상한과 전세대출 이자를 바로 비교해 보세요</span>
+            <span class="guide-cta-desc">전세금·월세 보증금·전환율·전세대출 금리를 넣으면 적정 월세, 적정 전세금, 전세대출 월 이자와 차이가 즉시 계산됩니다.</span>
+          </span>
+          <a class="btn btn-primary" href="../../tools/rent-conversion-calculator/">전월세 전환율 계산기 열기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 가이드 하단 ===== -->
+    <aside class="ad-slot" data-ad-slot="bottom" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구와 가이드</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../../tools/rent-conversion-calculator/">
+          <strong>전월세 전환율 계산기</strong>
+          <span>전세 ↔ 월세 환산 · 법정 상한 5.25% · 전세대출 이자 비교</span>
+        </a>
+        <a class="related-card" href="../../tools/real-estate-calculator/">
+          <strong>부동산 중개보수(복비)·취득세 계산기</strong>
+          <span>매매·전세·월세 복비 상한과 취득세·생애최초 감면</span>
+        </a>
+        <a class="related-card" href="../../tools/loan-calculator/">
+          <strong>대출 이자 계산기</strong>
+          <span>전세자금대출·신용대출 월 상환액과 총 이자</span>
+        </a>
+        <a class="related-card" href="../real-estate-fee-tax/">
+          <strong>가이드: 부동산 복비·생애최초 취득세 감면</strong>
+          <span>중개보수 상한요율과 월세 거래금액 환산, 생애최초 감면 요건</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 글은 주택임대차보호법 제7조·제7조의2·제10조·제10조의2, 같은 법 시행령 제9조, 한국은행 기준금리(2026년 11월 26일 결정), 2026년 12월 은행권 전세자금대출 공시 금리를 2026년 12월에 정리한 참고 자료이며 법률·세무 자문이 아닙니다. 실제 계약의 전환율·월세는 당사자 협의와 시장 상황에 따라 달라지며, 다툼이 있으면 주택임대차분쟁조정위원회 등 전문 기관에 상담하세요.
+    </aside>
+    <!-- ===== 제휴(파트너) 카드 자리 ===== -->
+    <aside class="partner-slot" data-partner-slot="guides" hidden aria-label="제휴 안내"></aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../../tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../../tools/salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../../tools/severance-calculator/">퇴직금 계산기</a></li>
+          <li><a href="../../tools/unemployment-calculator/">실업급여 계산기</a></li>
+          <li><a href="../../tools/annual-leave-calculator/">연차 개수·미사용 연차수당 계산기</a></li>
+          <li><a href="../../tools/real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="../../tools/rent-conversion-calculator/">전월세 전환율 계산기</a></li>
+          <li><a href="../../tools/car-tax-calculator/">자동차 취득세·부대비용 계산기</a></li>
+          <li><a href="../../tools/stock-return-calculator/">주식·코인 물타기 평단가·수익률 계산기</a></li>
+          <li><a href="../../tools/bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="../../tools/vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../../tools/loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../../tools/savings-calculator/">예금·적금 만기 이자 계산기</a></li>
+          <li><a href="../../tools/freelancer-tax-calculator/">프리랜서 3.3% 원천징수 계산기</a></li>
+          <li><a href="../../tools/installment-calculator/">신용카드 할부·수수료 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../../tools/shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../../tools/unit-converter/">평수·단위 변환기</a></li>
+          <li><a href="../../tools/date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../../tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="가이드 링크">
+        <h2>가이드</h2>
+        <ul>
+          <li><a href="../../guides/salary-tax-deduction/">2026 연봉 실수령액·4대보험·식대 절세</a></li>
+          <li><a href="../../guides/severance-pay-tax/">퇴직금 계산 공식·퇴직소득세·IRP 이연</a></li>
+          <li><a href="../../guides/unemployment-benefit-guide/">실업급여 수급 조건·자진퇴사 예외·신청 절차</a></li>
+          <li><a href="../../guides/savings-deposit-tax/">예금 vs 적금 이자·세금 절세</a></li>
+          <li><a href="../../guides/real-estate-fee-tax/">부동산 복비·생애최초 취득세 감면</a></li>
+          <li><a href="../../guides/pyeong-sqm-guide/">아파트 전용면적·평수 환산표</a></li>
+          <li><a href="../../guides/bmi-calorie-diet/">한국인 BMI 정상 범위·감량 칼로리</a></li>
+          <li><a href="../../guides/customs-duty-150-vs-200/">해외직구 관부가세 $150 vs $200</a></li>
+          <li><a href="../../guides/shipping-volume-weight/">배대지 부피무게 5000 vs 6000</a></li>
+          <li><a href="../../guides/resell-fee-comparison/">판매 채널 수수료 비교 2026</a></li>
+          <li><a href="../../guides/smartstore-product-name/">스마트스토어 상품명 50자 SEO</a></li>
+          <li><a href="../../guides/resume-char-count/">자소서·SNS 글자수·바이트 기준</a></li>
+          <li><a href="../../guides/freelancer-33-refund-guide/">프리랜서 3.3% 원천징수 환급·단순경비율</a></li>
+          <li><a href="../../guides/card-installment-fee-guide/">신용카드 할부 수수료·무이자·중도상환</a></li>
+          <li><a href="../../guides/rent-conversion-rate-guide/">전월세 전환율 5.25%·전세대출 비교</a></li>
+          <li><a href="../../guides/car-acquisition-tax-guide/">자동차 취득세 감면·공채 할인</a></li>
+          <li><a href="../../guides/stock-averaging-down-guide/">주식·코인 물타기 평단가·손익분기</a></li>
+          <li><a href="../../guides/annual-leave-allowance-guide/">연차 발생 기준·미사용 연차수당</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
