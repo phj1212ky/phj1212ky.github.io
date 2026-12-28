@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>평수·단위 변환기 — 평↔㎡·kg↔lb·cm↔inch·℃↔℉ 즉시 변환 | 모아툴</title>
+  <meta name="description" content="평수(평)와 제곱미터(㎡), 무게(kg·lb·g·oz), 길이(cm·inch·m·ft), 온도(℃·℉)를 입력하는 즉시 변환합니다. 59㎡·84㎡·114㎡ 국민평형 빠른 버튼으로 84제곱미터 몇평인지 바로 확인하세요.">
+  <meta name="keywords" content="평수 계산기, 평수 변환기, 84제곱미터 몇평, 1평 몇제곱미터, ㎡ 평 변환, 단위 변환기, 파운드 kg 변환, 인치 cm 변환, 화씨 섭씨 변환, 아파트 평수">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/unit-converter/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="평수·단위 변환기 (평↔㎡·kg↔lb·cm↔inch·℃↔℉) | 모아툴">
+  <meta property="og:description" content="84㎡는 25.41평, 59㎡는 17.85평, 114㎡는 34.49평. 평↔㎡와 kg↔lb·g·oz, cm↔inch·m·ft, ℃↔℉를 브라우저에서 바로 변환합니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/unit-converter/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-unitconverter.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="평수·단위 변환기 (평↔㎡·kg↔lb·cm↔inch·℃↔℉) | 모아툴">
+  <meta name="twitter:description" content="84㎡는 25.41평. 평↔㎡·kg↔lb·cm↔inch·℃↔℉ 단위 변환을 회원가입 없이 바로.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-unitconverter.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/unit-converter/#app",
+        "name": "평수·단위 변환기",
+        "url": "https://phj1212ky.github.io/tools/unit-converter/",
+        "description": "평(평수)과 제곱미터(㎡) 면적 변환, kg·lb·g·oz 무게 변환, cm·inch·m·ft 길이 변환, 섭씨·화씨 온도 변환을 브라우저에서 실시간으로 계산하는 무료 단위 변환기입니다.",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "평 ↔ ㎡(제곱미터) 면적 즉시 변환",
+          "59㎡·84㎡·114㎡ 국민평형 빠른 변환 버튼",
+          "무게 kg ↔ lb ↔ g ↔ oz 변환",
+          "길이 cm ↔ inch ↔ m ↔ ft 변환",
+          "온도 ℃ ↔ ℉ 변환"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "평수·단위 변환기", "item": "https://phj1212ky.github.io/tools/unit-converter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "84제곱미터(84㎡)는 몇 평인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "84㎡ × 0.3025 = 25.41평입니다. 같은 방식으로 59㎡는 17.85평, 114㎡는 34.49평입니다. 이 값은 전용면적을 평으로 환산한 것이고, 아파트에서 흔히 부르는 34평형은 공급면적(전용면적 + 공용면적) 기준입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1평은 몇 제곱미터인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1평 = 400/121㎡ = 약 3.305785㎡입니다. 반대로 1㎡ = 0.3025평입니다. 34평형 아파트의 공급면적은 약 112.4㎡이고, 전용면적 84㎡는 25.41평입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전용면적 84㎡와 34평형은 무엇이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "84㎡는 세대 안에서 실제로 쓰는 전용면적이고, 34평형은 전용면적에 계단·복도·엘리베이터 같은 공용면적을 더한 공급면적을 평으로 환산한 표현입니다. 공급면적 112㎡ 내외를 34평형이라고 부르지만 단지마다 전용률이 달라 정확한 공급면적은 다를 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1파운드(lb)는 몇 kg이고 1온스(oz)는 몇 g인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1파운드(lb) = 0.45359237kg이고, 1kg = 2.204623lb입니다. 1온스(oz) = 28.349523g이고 1파운드는 16온스입니다. 해외직구 무게 표기(lb·oz)를 kg·g으로 바꿀 때 이 값을 씁니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1인치는 몇 cm이고 1피트는 몇 m인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1인치(inch) = 2.54cm, 1피트(ft) = 12인치 = 30.48cm = 0.3048m입니다. 반대로 1m = 3.28084ft입니다. 예를 들어 170cm는 66.93인치, 5피트 7인치(67인치)는 약 170.18cm입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "섭씨(℃)와 화씨(℉)는 어떻게 변환하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "화씨 = 섭씨 × 9/5 + 32, 섭씨 = (화씨 − 32) × 5/9입니다. 36.5℃는 97.7℉, 100℃는 212℉, 물의 어는점은 0℃(32℉)이고 −40℃와 −40℉는 같은 온도입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "평수를 암산으로 빠르게 바꾸는 방법이 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "㎡를 평으로 바꿀 때는 ㎡ × 0.3으로 어림하고, 평을 ㎡로 바꿀 때는 평 × 3.3으로 어림하면 빠릅니다. 예를 들어 84㎡ × 0.3 = 25.2평(정확한 값 25.41평), 25평 × 3.3 = 82.5㎡(정확한 값 82.64㎡)입니다. 정확한 계약·세금 계산에는 위 변환기의 값을 쓰세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 값은 브라우저 안에서만 변환하며 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/unitconverter.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../customs-calculator/">관부가세</a></li>
+          <li><a href="../fee-calculator/">수수료</a></li>
+          <li><a href="../percent-calculator/">퍼센트</a></li>
+          <li><a href="../vat-calculator/">부가세</a></li>
+          <li><a href="../loan-calculator/">대출이자</a></li>
+          <li><a href="../savings-calculator/">예적금</a></li>
+          <li><a href="../salary-calculator/">연봉</a></li>
+          <li><a href="../shipping-weight-calculator/">부피무게</a></li>
+          <li><a href="../char-counter/">글자수</a></li>
+          <li><a href="../image-converter/">이미지</a></li>
+          <li><a href="../real-estate-calculator/">복비</a></li>
+          <li><a href="../bmi-calorie-calculator/">BMI</a></li>
+          <li><a href="../date-age-calculator/">날짜</a></li>
+          <li><a href="./" aria-current="page">단위변환</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">평수·단위 변환기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>평수·단위 변환기</h1>
+      <p class="tool-lead">부동산 <strong>평 ↔ ㎡(제곱미터)</strong> 변환을 기본으로, <strong>무게(kg ↔ lb ↔ g ↔ oz)</strong>, <strong>길이(cm ↔ inch ↔ m ↔ ft)</strong>, <strong>온도(℃ ↔ ℉)</strong>를 입력하는 즉시 변환합니다. 59㎡·84㎡·114㎡ 국민평형과 자주 쓰는 평수는 빠른 버튼 한 번으로 확인할 수 있습니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>평↔㎡ · kg↔lb↔g↔oz · cm↔inch↔m↔ft · ℃↔℉</span>
+        <span>브라우저에서만 변환 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="평수·단위 변환기">
+      <form class="calc-form" id="unit-form" novalidate>
+        <h2>변환할 단위 입력</h2>
+
+        <div class="field">
+          <span class="field-label" id="unit-cat-label">변환 종류</span>
+          <div class="choices" role="radiogroup" aria-labelledby="unit-cat-label">
+            <label class="choice">
+              <input type="radio" name="unit-cat" value="area" checked>
+              평수·면적 (평 ↔ ㎡)
+            </label>
+            <label class="choice">
+              <input type="radio" name="unit-cat" value="weight">
+              무게 (kg ↔ lb ↔ g ↔ oz)
+            </label>
+            <label class="choice">
+              <input type="radio" name="unit-cat" value="length">
+              길이 (cm ↔ inch ↔ m ↔ ft)
+            </label>
+            <label class="choice">
+              <input type="radio" name="unit-cat" value="temp">
+              온도 (℃ ↔ ℉)
+            </label>
+          </div>
+          <span class="hint">종류를 바꾸면 값과 단위가 그 종류의 기본값으로 바뀝니다.</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="unit-value" id="unit-value-label">평수·면적 값</label>
+            <input class="input" type="number" id="unit-value" name="unit-value" inputmode="decimal" step="any" min="0" value="84" autocomplete="off">
+            <span class="hint" id="unit-value-hint">면적을 숫자로 입력하세요. 예: 84 (㎡) · 25 (평)</span>
+          </div>
+          <div class="field">
+            <label for="unit-from">변환 전 단위</label>
+            <select class="input" id="unit-from" name="unit-from">
+              <option value="sqm" selected>제곱미터 (㎡)</option>
+              <option value="pyeong">평</option>
+            </select>
+            <span class="hint">현재 입력한 값의 단위</span>
+          </div>
+          <div class="field">
+            <label for="unit-to">변환 후 단위</label>
+            <select class="input" id="unit-to" name="unit-to">
+              <option value="sqm">제곱미터 (㎡)</option>
+              <option value="pyeong" selected>평</option>
+            </select>
+            <span class="hint">결과로 보고 싶은 단위</span>
+          </div>
+        </div>
+
+        <div class="field" id="unit-quick-field">
+          <span class="field-label" id="unit-quick-label">빠른 선택 — 국민평형·자주 쓰는 평수</span>
+          <div class="btn-row" id="unit-quick-area" role="group" aria-labelledby="unit-quick-label"></div>
+          <span class="hint">59㎡·84㎡·114㎡ 같은 국민평형을 누르면 ㎡ → 평으로 바로 변환합니다.</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">변환하기</button>
+          <button type="button" class="btn btn-ghost" id="unit-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="unit-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="unit-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="변환 결과">
+        <h2>변환 결과</h2>
+        <div id="unit-result">
+          <p class="muted">값과 단위를 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>변환 종류</strong>에서 ① 평수·면적, ② 무게, ③ 길이, ④ 온도 중 하나를 고릅니다.</li>
+          <li><strong>값</strong>을 숫자로 입력하고 <strong>변환 전 단위</strong>와 <strong>변환 후 단위</strong>를 선택합니다. 입력하는 즉시 결과가 바뀝니다.</li>
+          <li><strong>평수·면적</strong>에서는 59㎡·84㎡·114㎡·1평·10평·25평·34평 <strong>빠른 선택</strong> 버튼을 누르면 ㎡ ↔ 평이 바로 변환됩니다.</li>
+          <li>결과 카드에는 선택한 단위의 변환 결과와 함께 그 종류의 <strong>모든 단위(㎡·평 / kg·lb·g·oz / cm·m·inch·ft / ℃·℉)</strong>가 한 번에 표시됩니다.</li>
+          <li><strong>예시 넣기</strong>는 현재 종류의 기본값을 채우고, <strong>초기화</strong>는 평수·면적의 기본값(84㎡ → 25.41평)으로 되돌립니다.</li>
+          <li><strong>결과 복사</strong>를 누르면 변환 결과 요약을 클립보드에 복사합니다.</li>
+        </ol>
+
+        <h2>국민평형 평수 환산표 — 59㎡·84㎡·114㎡는 몇 평?</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">전용면적 (㎡)</th>
+                <th scope="col">평 (㎡ × 0.3025)</th>
+                <th scope="col">흔히 부르는 평형 (공급면적 기준)</th>
+                <th scope="col">공급면적 예시 (전용률 75%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>59㎡</td><td class="num">17.85평</td><td>24평형 내외</td><td class="num">약 79㎡ (23.8평)</td></tr>
+              <tr><td>74㎡</td><td class="num">22.39평</td><td>30평형 내외</td><td class="num">약 99㎡ (29.9평)</td></tr>
+              <tr><td>84㎡</td><td class="num">25.41평</td><td>34평형 내외</td><td class="num">약 112㎡ (33.9평)</td></tr>
+              <tr><td>101㎡</td><td class="num">30.55평</td><td>40평형 내외</td><td class="num">약 135㎡ (40.8평)</td></tr>
+              <tr><td>114㎡</td><td class="num">34.49평</td><td>45평형 내외</td><td class="num">약 152㎡ (46.0평)</td></tr>
+              <tr><td>134㎡</td><td class="num">40.54평</td><td>50평형 내외</td><td class="num">약 179㎡ (54.1평)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">전용면적 ㎡를 평으로 바꾼 값은 ㎡ × 0.3025로 계산합니다. '평형'은 전용면적에 공용면적을 더한 공급면적을 평으로 환산해 부르는 말이라 단지마다 다르며, 위 공급면적 예시는 전용률 75%를 가정한 어림값입니다. 전용면적·공급면적의 차이는 <a href="../../guides/pyeong-sqm-guide/">아파트 전용면적·공급면적과 평수 환산표</a>에서 자세히 다룹니다.</p>
+
+        <h2>평 ↔ ㎡ 변환 기준</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">공식</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>평 → ㎡</td><td>평 × 400/121 (약 3.305785)</td><td class="num">1평 = 3.31㎡ · 25평 = 82.64㎡ · 34평 = 112.4㎡</td></tr>
+              <tr><td>㎡ → 평</td><td>㎡ × 121/400 (= 0.3025)</td><td class="num">59㎡ = 17.85평 · 84㎡ = 25.41평 · 114㎡ = 34.49평</td></tr>
+              <tr><td>어림 계산</td><td>㎡ × 0.3 / 평 × 3.3</td><td class="num">84㎡ × 0.3 = 25.2평 (정확히는 25.41평)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>무게·길이·온도 변환 기준표</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">종류</th>
+                <th scope="col">단위</th>
+                <th scope="col">기준 환산</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="2">무게</td><td>kg ↔ lb</td><td>1 lb = 0.45359237 kg · 1 kg = 2.204623 lb</td><td class="num">70 kg = 154.324 lb · 150 lb = 68.039 kg</td></tr>
+              <tr><td>g ↔ oz</td><td>1 oz = 28.349523 g · 1 lb = 16 oz</td><td class="num">100 g = 3.527 oz · 8 oz = 226.796 g</td></tr>
+              <tr><td rowspan="2">길이</td><td>cm ↔ inch</td><td>1 inch = 2.54 cm</td><td class="num">170 cm = 66.9291 inch · 10 inch = 25.4 cm</td></tr>
+              <tr><td>m ↔ ft</td><td>1 ft = 0.3048 m · 1 m = 3.28084 ft</td><td class="num">1.8 m = 5.9055 ft · 6 ft = 1.8288 m</td></tr>
+              <tr><td>온도</td><td>℃ ↔ ℉</td><td>℉ = ℃ × 9/5 + 32 · ℃ = (℉ − 32) × 5/9</td><td class="num">36.5℃ = 97.7℉ · 100℃ = 212℉ · −40℃ = −40℉</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>이럴 때 쓰면 좋아요</h3>
+        <ul>
+          <li><strong>아파트·분양 공고</strong>를 볼 때 “84제곱미터 몇평?” “59㎡ 몇 평?”을 빠르게 확인합니다.</li>
+          <li><strong>해외직구·배대지</strong>에서 lb(파운드)·oz(온스)로 적힌 무게를 kg·g으로 바꿔 부피무게와 배송비를 계산합니다.</li>
+          <li><strong>해외 사이즈·가구·화면 크기</strong>를 inch·ft에서 cm·m로 바꿉니다(예: 32인치 = 81.28cm).</li>
+          <li><strong>해외 날씨·요리 온도</strong>를 화씨에서 섭씨로, 섭씨에서 화씨로 바꿉니다(예: 350℉ = 176.7℃).</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>84제곱미터(84㎡)는 몇 평인가요?</summary>
+            <div class="faq-answer">
+              <p>84㎡ × 0.3025 = 25.41평입니다. 같은 방식으로 59㎡는 17.85평, 114㎡는 34.49평입니다. 이 값은 전용면적을 평으로 환산한 것이고, 아파트에서 흔히 부르는 34평형은 공급면적(전용면적 + 공용면적) 기준입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>1평은 몇 제곱미터인가요?</summary>
+            <div class="faq-answer">
+              <p>1평 = 400/121㎡ = 약 3.305785㎡입니다. 반대로 1㎡ = 0.3025평입니다. 34평형 아파트의 공급면적은 약 112.4㎡이고, 전용면적 84㎡는 25.41평입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>전용면적 84㎡와 34평형은 무엇이 다른가요?</summary>
+            <div class="faq-answer">
+              <p>84㎡는 세대 안에서 실제로 쓰는 전용면적이고, 34평형은 전용면적에 계단·복도·엘리베이터 같은 공용면적을 더한 공급면적을 평으로 환산한 표현입니다. 공급면적 112㎡ 내외를 34평형이라고 부르지만 단지마다 전용률이 달라 정확한 공급면적은 다를 수 있습니다. 자세한 내용은 <a href="../../guides/pyeong-sqm-guide/">평수 환산표 가이드</a>를 참고하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>1파운드(lb)는 몇 kg이고 1온스(oz)는 몇 g인가요?</summary>
+            <div class="faq-answer">
+              <p>1파운드(lb) = 0.45359237kg이고, 1kg = 2.204623lb입니다. 1온스(oz) = 28.349523g이고 1파운드는 16온스입니다. 해외직구 무게 표기(lb·oz)를 kg·g으로 바꿀 때 이 값을 씁니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>1인치는 몇 cm이고 1피트는 몇 m인가요?</summary>
+            <div class="faq-answer">
+              <p>1인치(inch) = 2.54cm, 1피트(ft) = 12인치 = 30.48cm = 0.3048m입니다. 반대로 1m = 3.28084ft입니다. 예를 들어 170cm는 66.93인치, 5피트 7인치(67인치)는 약 170.18cm입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>섭씨(℃)와 화씨(℉)는 어떻게 변환하나요?</summary>
+            <div class="faq-answer">
+              <p>화씨 = 섭씨 × 9/5 + 32, 섭씨 = (화씨 − 32) × 5/9입니다. 36.5℃는 97.7℉, 100℃는 212℉, 물의 어는점은 0℃(32℉)이고 −40℃와 −40℉는 같은 온도입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>평수를 암산으로 빠르게 바꾸는 방법이 있나요?</summary>
+            <div class="faq-answer">
+              <p>㎡를 평으로 바꿀 때는 ㎡ × 0.3으로 어림하고, 평을 ㎡로 바꿀 때는 평 × 3.3으로 어림하면 빠릅니다. 예를 들어 84㎡ × 0.3 = 25.2평(정확한 값 25.41평), 25평 × 3.3 = 82.5㎡(정확한 값 82.64㎡)입니다. 정확한 계약·세금 계산에는 위 변환기의 값을 쓰세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 값이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 값은 브라우저 안에서만 변환하며 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구와 가이드</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../../guides/pyeong-sqm-guide/">
+          <strong>가이드: 아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표</strong>
+          <span>전용면적·공급면적·계약면적 차이와 ㎡↔평 환산표</span>
+        </a>
+        <a class="related-card" href="../real-estate-calculator/">
+          <strong>부동산 중개보수(복비)·취득세 계산기</strong>
+          <span>매매·전세·월세 복비 상한과 취득세·농어촌특별세 계산</span>
+        </a>
+        <a class="related-card" href="../shipping-weight-calculator/">
+          <strong>배대지 부피무게·해외배송비 계산기</strong>
+          <span>lb↔kg·inch↔cm 변환과 부피무게(÷5000·÷6000) 비교</span>
+        </a>
+        <a class="related-card" href="../customs-calculator/">
+          <strong>해외직구 관부가세 계산기</strong>
+          <span>면세 한도 $150·$200 초과 여부와 관세·부가세 계산</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 변환기는 1평 = 400/121㎡, 1lb = 0.45359237kg, 1inch = 2.54cm 같은 국제 표준 환산값을 적용한 참고용 도구입니다. 부동산 계약·세금·통관 신고에는 계약서와 공식 고시의 면적·중량을 기준으로 삼고, 단지별 전용률에 따라 실제 공급면적이 다를 수 있습니다.
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../savings-calculator/">예금·적금 만기 이자 계산기</a></li>
+          <li><a href="../salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../image-converter/">이미지 용량 줄이기·변환기</a></li>
+          <li><a href="../real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="../bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="../date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
+          <li><a href="./">평수·단위 변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

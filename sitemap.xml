@@ -85,6 +85,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://phj1212ky.github.io/tools/unit-converter/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://phj1212ky.github.io/guides/customs-duty-150-vs-200/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -122,6 +128,24 @@
   </url>
   <url>
     <loc>https://phj1212ky.github.io/guides/shipping-volume-weight/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/savings-deposit-tax/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/bmi-calorie-diet/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/pyeong-sqm-guide/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

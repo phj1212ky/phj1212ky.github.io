@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표 (2026) | 모아툴</title>
+  <meta name="description" content="아파트 전용면적·공급면적·계약면적의 차이와 1평 = 3.305785㎡ 기준, 59㎡·74㎡·84㎡·101㎡·114㎡·134㎡ 평수 환산표, 흔히 부르는 24·34·45평형과의 관계, ㎡→평 빠른 계산법을 2026년 기준으로 정리합니다.">
+  <meta name="keywords" content="아파트 평수, 전용면적 공급면적 차이, 84㎡ 몇평, 59㎡ 몇평, 평수 환산표, 1평 몇제곱미터, 면적 평 변환, 계약면적, 전용률">
+  <link rel="canonical" href="https://phj1212ky.github.io/guides/pyeong-sqm-guide/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표 (2026) | 모아툴">
+  <meta property="og:description" content="84㎡는 25.41평, 59㎡는 17.85평, 114㎡는 34.49평. 전용면적·공급면적 차이와 ㎡↔평 환산표를 정리했습니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/guides/pyeong-sqm-guide/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-guide-pyeong.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표 (2026) | 모아툴">
+  <meta name="twitter:description" content="84㎡ 몇평? 25.41평입니다. 59㎡·84㎡·114㎡ 환산표와 전용면적·공급면적 차이를 정리했습니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-guide-pyeong.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://phj1212ky.github.io/guides/pyeong-sqm-guide/#article",
+        "headline": "아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표 (2026)",
+        "description": "아파트 전용면적·공급면적·계약면적의 차이와 1평 = 3.305785㎡ 기준, 59㎡·74㎡·84㎡·101㎡·114㎡·134㎡ 평수 환산표, 흔히 부르는 24·34·45평형과의 관계, ㎡→평 빠른 계산법을 2026년 기준으로 정리합니다.",
+        "inLanguage": "ko-KR",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "author": { "@type": "Organization", "name": "모아툴", "url": "https://phj1212ky.github.io/" },
+        "publisher": { "@type": "Organization", "name": "모아툴", "url": "https://phj1212ky.github.io/" },
+        "mainEntityOfPage": "https://phj1212ky.github.io/guides/pyeong-sqm-guide/",
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표 (2026)", "item": "https://phj1212ky.github.io/guides/pyeong-sqm-guide/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "84㎡는 몇 평인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "84㎡ × 0.3025 = 25.41평입니다. 59㎡는 17.85평, 74㎡는 22.39평, 101㎡는 30.55평, 114㎡는 34.49평, 134㎡는 40.54평입니다. 이 값은 전용면적 84㎡를 평으로 환산한 것이고, 흔히 부르는 34평형은 공급면적 112㎡ 내외를 평으로 환산한 표현입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "1평은 몇 제곱미터인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1평 = 400/121㎡ = 약 3.305785㎡입니다. 반대로 1㎡ = 0.3025평입니다. 34평형 아파트의 공급면적은 34 × 3.305785 = 약 112.4㎡이고, 전용면적 84㎡는 25.41평입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전용면적과 공급면적은 무엇이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "전용면적은 현관문 안에서 실제로 사용하는 면적(거실·침실·주방·화장실 등)이고, 공급면적은 전용면적에 계단·복도·엘리베이터 같은 주거공용면적을 더한 면적입니다. 아파트 광고의 '34평형'은 공급면적 112㎡ 내외를 평으로 환산해 부르는 말이고, 분양 공고에 적힌 '84㎡'는 전용면적입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "계약면적과 전용률은 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "계약면적은 공급면적에 지하주차장·관리사무소·커뮤니티 시설 같은 기타공용면적을 더한 면적입니다. 전용률은 전용면적 ÷ 공급면적 × 100(%)으로, 아파트는 보통 70~80%, 오피스텔은 50~60% 수준입니다. 전용 84㎡·전용률 75%면 공급면적은 112㎡, 즉 33.9평(34평형 내외)입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "30평형, 34평형은 몇 제곱미터인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "평형은 공급면적을 평으로 환산한 값이라 평 × 3.305785로 계산하면 됩니다. 24평형은 약 79.3㎡, 30평형은 약 99.2㎡, 34평형은 약 112.4㎡, 45평형은 약 148.8㎡입니다. 단지마다 전용률이 달라 같은 평형이라도 공급면적이 조금씩 다릅니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "㎡를 평으로 암산하는 빠른 방법이 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "㎡ × 0.3025가 정확한 공식이고, 암산할 때는 ㎡ × 0.3(또는 ㎡ ÷ 3.3)으로 어림합니다. 84㎡ × 0.3 = 25.2평(정확히 25.41평), 59㎡ × 0.3 = 17.7평(정확히 17.85평)입니다. 계약·세금 계산에는 정확한 값을 쓰세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "취득세 농어촌특별세 85㎡ 기준은 어떤 면적인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "농어촌특별세와 각종 면적 기준은 전용면적을 기준으로 합니다. 전용면적 85㎡ 이하 주택은 농어촌특별세가 비과세이고, 85㎡를 넘으면 취득세율에 따라 0.2~1.0%가 붙습니다. 전용면적 84㎡는 85㎡ 이하라 비과세, 전용면적 101㎡는 과세 대상입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 값은 브라우저 안에서만 변환하며 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../../tools/customs-calculator/">관부가세</a></li>
+          <li><a href="../../tools/fee-calculator/">수수료</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트</a></li>
+          <li><a href="../../tools/vat-calculator/">부가세</a></li>
+          <li><a href="../../tools/loan-calculator/">대출이자</a></li>
+          <li><a href="../../tools/savings-calculator/">예적금</a></li>
+          <li><a href="../../tools/salary-calculator/">연봉</a></li>
+          <li><a href="../../tools/shipping-weight-calculator/">부피무게</a></li>
+          <li><a href="../../tools/char-counter/">글자수</a></li>
+          <li><a href="../../tools/image-converter/">이미지</a></li>
+          <li><a href="../../tools/real-estate-calculator/">복비</a></li>
+          <li><a href="../../tools/bmi-calorie-calculator/">BMI</a></li>
+          <li><a href="../../tools/date-age-calculator/">날짜</a></li>
+          <li><a href="../../tools/unit-converter/">단위변환</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">가이드: 전용면적·공급면적과 평수 환산표</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표</h1>
+      <p class="tool-lead">분양 공고의 <strong>84㎡</strong>는 몇 평이고, 흔히 부르는 <strong>34평형</strong>과는 무엇이 다를까요. <strong>전용면적·공급면적·계약면적</strong>의 차이와 <strong>1평 = 3.305785㎡</strong> 기준, 59㎡·74㎡·84㎡·101㎡·114㎡·134㎡ 평수 환산표, ㎡→평 빠른 계산법을 2026년 기준으로 정리했습니다.</p>
+      <div class="tool-meta">
+        <span>기준 확인: 2026년 12월</span>
+        <span>1평 = 400/121㎡ · 주택법·공동주택관리법 면적 표시</span>
+        <span>읽는 시간 약 7분</span>
+      </div>
+    </header>
+
+    <section class="section mt-0">
+      <div class="prose">
+        <div class="guide-cta">
+          <span>
+            <span class="guide-cta-title">평수와 ㎡를 바로 변환해 보세요</span>
+            <span class="guide-cta-desc">값과 단위를 넣으면 평 ↔ ㎡가 즉시 바뀌고, 59㎡·84㎡·114㎡ 국민평형은 빠른 버튼 한 번으로 확인할 수 있습니다.</span>
+          </span>
+          <a class="btn btn-primary" href="../../tools/unit-converter/">평수·단위 변환기 열기</a>
+        </div>
+
+        <h2>한눈에 보기 — ㎡ ↔ 평 핵심 숫자</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">기준</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1평</td><td>400/121㎡ = 약 3.305785㎡</td><td class="num">25평 = 82.64㎡ · 34평 = 112.4㎡</td></tr>
+              <tr><td>1㎡</td><td>0.3025평</td><td class="num">59㎡ = 17.85평 · 84㎡ = 25.41평 · 114㎡ = 34.49평</td></tr>
+              <tr><td>전용면적</td><td>현관문 안 실제 사용 면적</td><td class="num">분양 공고의 ‘84㎡’는 전용면적</td></tr>
+              <tr><td>공급면적</td><td>전용면적 + 주거공용면적</td><td class="num">전용 84㎡·전용률 75% → 공급 약 112㎡ (33.9평)</td></tr>
+              <tr><td>전용률</td><td>전용면적 ÷ 공급면적 × 100</td><td class="num">아파트 보통 70~80%, 오피스텔 50~60%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>전용면적·공급면적·계약면적 — 무엇이 다른가요?</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">포함하는 면적</th>
+                <th scope="col">어디에 쓰나요</th>
+                <th scope="col">예 (전용 84㎡·전용률 75%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>전용면적</strong></td>
+                <td>현관문 안 실제 사용 면적 — 거실·침실·주방·화장실·벽체 일부</td>
+                <td>분양 공고·등기·재산세·농어촌특별세 등 법적 면적 표시</td>
+                <td class="num">84㎡ (25.41평)</td>
+              </tr>
+              <tr>
+                <td><strong>공급면적</strong></td>
+                <td>전용면적 + 주거공용면적(계단·복도·엘리베이터·현관홀)</td>
+                <td>흔히 말하는 ‘평형’(24평형·34평형)의 기준</td>
+                <td class="num">약 112㎡ (33.9평 → 34평형)</td>
+              </tr>
+              <tr>
+                <td><strong>계약면적</strong></td>
+                <td>공급면적 + 기타공용면적(지하주차장·관리사무소·커뮤니티 시설)</td>
+                <td>분양 계약서·분양가 산정 기준</td>
+                <td class="num">단지마다 다름 (보통 130~150㎡)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>전용률 = 전용면적 ÷ 공급면적 × 100</strong>입니다. 전용률이 높을수록 같은 공급면적에서 실사용 면적이 넓습니다. 아파트는 보통 70~80%, 오피스텔은 50~60% 수준입니다.</li>
+          <li>2007년 이후 분양 공고·모델하우스·광고에서는 <strong>전용면적</strong>을 ㎡로 표시하는 것이 원칙입니다. 그래서 공고의 ‘84㎡’는 전용면적이고, 중개 현장에서 부르는 ‘34평형’은 공급면적 기준 관행입니다.</li>
+          <li>같은 84㎡라도 단지·평면에 따라 전용률이 달라 공급면적은 105~120㎡ 범위에서 달라집니다. 계약 전에는 반드시 등기부·건축물대장의 전용면적과 공급면적을 함께 확인하세요.</li>
+        </ul>
+
+        <h2>평수 환산표 — 59㎡·74㎡·84㎡·101㎡·114㎡·134㎡</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">전용면적 (㎡)</th>
+                <th scope="col">평 (㎡ × 0.3025)</th>
+                <th scope="col">흔히 부르는 평형 (공급면적 기준)</th>
+                <th scope="col">공급면적 예시 (전용률 75%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>59㎡</td><td class="num">17.85평</td><td>24평형 내외</td><td class="num">약 78.7㎡ (23.8평)</td></tr>
+              <tr><td>74㎡</td><td class="num">22.39평</td><td>30평형 내외</td><td class="num">약 98.7㎡ (29.8평)</td></tr>
+              <tr><td>84㎡</td><td class="num"><strong>25.41평</strong></td><td><strong>34평형 내외</strong></td><td class="num">약 112㎡ (33.9평)</td></tr>
+              <tr><td>101㎡</td><td class="num">30.55평</td><td>40평형 내외</td><td class="num">약 134.7㎡ (40.7평)</td></tr>
+              <tr><td>114㎡</td><td class="num">34.49평</td><td>45평형 내외</td><td class="num">약 152㎡ (46.0평)</td></tr>
+              <tr><td>134㎡</td><td class="num">40.54평</td><td>50평형 내외</td><td class="num">약 178.7㎡ (54.0평)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">㎡ → 평은 ㎡ × 121 ÷ 400(= 0.3025)으로 계산해 소수 둘째 자리까지 반올림했습니다. 공급면적 예시는 전용률 75%를 가정한 어림값이며, ‘평형’ 표기는 단지마다 다릅니다.</p>
+
+        <h3>평형(공급면적) → ㎡ 환산표</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">평형 (공급면적)</th>
+                <th scope="col">공급면적 (㎡)</th>
+                <th scope="col">전용면적 예시 (전용률 75%)</th>
+                <th scope="col">전용면적 평수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>18평형</td><td class="num">59.5㎡</td><td class="num">약 44.6㎡</td><td class="num">13.5평</td></tr>
+              <tr><td>24평형</td><td class="num">79.3㎡</td><td class="num">약 59.5㎡</td><td class="num">18.0평</td></tr>
+              <tr><td>25평형</td><td class="num">82.6㎡</td><td class="num">약 62.0㎡</td><td class="num">18.8평</td></tr>
+              <tr><td>34평형</td><td class="num">112.4㎡</td><td class="num">약 84.3㎡</td><td class="num">25.5평</td></tr>
+              <tr><td>45평형</td><td class="num">148.8㎡</td><td class="num">약 111.6㎡</td><td class="num">33.8평</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">평형 × 400/121 = 공급면적(㎡), 공급면적 × 75% = 전용면적 예시. 34평형의 공급면적 112.4㎡의 전용면적 75%는 약 84.3㎡로, 분양 공고의 ‘84㎡’와 비슷합니다.</p>
+
+        <h2>㎡ → 평 빠르게 계산하는 3가지 방법</h2>
+        <ol class="steps">
+          <li><strong>정확한 공식</strong>: ㎡ × 0.3025 = 평. 84 × 0.3025 = 25.41평.</li>
+          <li><strong>÷ 3.3 어림</strong>: ㎡ ÷ 3.3 = 평. 84 ÷ 3.3 = 25.45평으로 정확한 값과 0.04평 차이입니다.</li>
+          <li><strong>× 0.3 어림</strong>: ㎡ × 0.3 = 평. 84 × 0.3 = 25.2평. 59㎡는 17.7평(정확히 17.85평), 114㎡는 34.2평(정확히 34.49평)입니다.</li>
+        </ol>
+        <p>평에서 ㎡로 바꿀 때는 <strong>평 × 3.305785</strong>가 정확한 식이고, 암산은 <strong>평 × 3.3</strong>으로 하면 됩니다. 25평 × 3.3 = 82.5㎡(정확히 82.64㎡)입니다.</p>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">㎡</th>
+                <th scope="col">× 0.3 (어림)</th>
+                <th scope="col">÷ 3.3 (어림)</th>
+                <th scope="col">× 0.3025 (정확)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>59㎡</td><td class="num">17.7평</td><td class="num">17.88평</td><td class="num"><strong>17.85평</strong></td></tr>
+              <tr><td>84㎡</td><td class="num">25.2평</td><td class="num">25.45평</td><td class="num"><strong>25.41평</strong></td></tr>
+              <tr><td>114㎡</td><td class="num">34.2평</td><td class="num">34.55평</td><td class="num"><strong>34.49평</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>면적 기준이 헷갈릴 때 — 세금·규제와 면적</h2>
+        <ul>
+          <li><strong>농어촌특별세</strong>: 주택 취득세에서 전용면적 <strong>85㎡ 초과</strong>면 0.2%(다주택 중과 시 0.6~1.0%)가 붙습니다. 전용면적 84㎡는 85㎡ 이하로 비과세, 전용면적 101㎡는 과세 대상입니다.</li>
+          <li><strong>취득세·재산세·종부세</strong> 등 세금의 면적 기준은 전용면적을 씁니다. 세율과 감면은 <a href="../real-estate-fee-tax/">부동산 복비·생애최초 취득세 가이드</a>에서 확인하세요.</li>
+          <li><strong>청약·대출 규제</strong>의 면적 기준도 전용면적이며, 85㎡ 이하·60㎡ 이하 같은 구간이 자주 쓰입니다.</li>
+          <li>중개보수(복비)는 면적이 아니라 <a href="../../tools/real-estate-calculator/">거래금액 기준 상한요율</a>로 계산합니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>84㎡는 몇 평인가요?</summary>
+            <div class="faq-answer">
+              <p>84㎡ × 0.3025 = 25.41평입니다. 59㎡는 17.85평, 74㎡는 22.39평, 101㎡는 30.55평, 114㎡는 34.49평, 134㎡는 40.54평입니다. 이 값은 전용면적 84㎡를 평으로 환산한 것이고, 흔히 부르는 34평형은 공급면적 112㎡ 내외를 평으로 환산한 표현입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>1평은 몇 제곱미터인가요?</summary>
+            <div class="faq-answer">
+              <p>1평 = 400/121㎡ = 약 3.305785㎡입니다. 반대로 1㎡ = 0.3025평입니다. 34평형 아파트의 공급면적은 34 × 3.305785 = 약 112.4㎡이고, 전용면적 84㎡는 25.41평입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>전용면적과 공급면적은 무엇이 다른가요?</summary>
+            <div class="faq-answer">
+              <p>전용면적은 현관문 안에서 실제로 사용하는 면적(거실·침실·주방·화장실 등)이고, 공급면적은 전용면적에 계단·복도·엘리베이터 같은 주거공용면적을 더한 면적입니다. 아파트 광고의 '34평형'은 공급면적 112㎡ 내외를 평으로 환산해 부르는 말이고, 분양 공고에 적힌 '84㎡'는 전용면적입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>계약면적과 전용률은 무엇인가요?</summary>
+            <div class="faq-answer">
+              <p>계약면적은 공급면적에 지하주차장·관리사무소·커뮤니티 시설 같은 기타공용면적을 더한 면적입니다. 전용률은 전용면적 ÷ 공급면적 × 100(%)으로, 아파트는 보통 70~80%, 오피스텔은 50~60% 수준입니다. 전용 84㎡·전용률 75%면 공급면적은 112㎡, 즉 33.9평(34평형 내외)입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>30평형, 34평형은 몇 제곱미터인가요?</summary>
+            <div class="faq-answer">
+              <p>평형은 공급면적을 평으로 환산한 값이라 평 × 3.305785로 계산하면 됩니다. 24평형은 약 79.3㎡, 30평형은 약 99.2㎡, 34평형은 약 112.4㎡, 45평형은 약 148.8㎡입니다. 단지마다 전용률이 달라 같은 평형이라도 공급면적이 조금씩 다릅니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>㎡를 평으로 암산하는 빠른 방법이 있나요?</summary>
+            <div class="faq-answer">
+              <p>㎡ × 0.3025가 정확한 공식이고, 암산할 때는 ㎡ × 0.3(또는 ㎡ ÷ 3.3)으로 어림합니다. 84㎡ × 0.3 = 25.2평(정확히 25.41평), 59㎡ × 0.3 = 17.7평(정확히 17.85평)입니다. 계약·세금 계산에는 정확한 값을 쓰세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>취득세 농어촌특별세 85㎡ 기준은 어떤 면적인가요?</summary>
+            <div class="faq-answer">
+              <p>농어촌특별세와 각종 면적 기준은 전용면적을 기준으로 합니다. 전용면적 85㎡ 이하 주택은 농어촌특별세가 비과세이고, 85㎡를 넘으면 취득세율에 따라 0.2~1.0%가 붙습니다. 전용면적 84㎡는 85㎡ 이하라 비과세, 전용면적 101㎡는 과세 대상입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 값이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 값은 브라우저 안에서만 변환하며 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="guide-cta">
+          <span>
+            <span class="guide-cta-title">㎡ ↔ 평, 무게·길이·온도까지 한 번에 변환해 보세요</span>
+            <span class="guide-cta-desc">59㎡·84㎡·114㎡ 국민평형 빠른 버튼과 kg↔lb, cm↔inch, ℃↔℉ 변환을 지원합니다.</span>
+          </span>
+          <a class="btn btn-primary" href="../../tools/unit-converter/">평수·단위 변환기 열기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 가이드 하단 ===== -->
+    <aside class="ad-slot" data-ad-slot="bottom" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구와 가이드</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../../tools/unit-converter/">
+          <strong>평수·단위 변환기</strong>
+          <span>평↔㎡, kg↔lb, cm↔inch, ℃↔℉ 즉시 변환과 국민평형 빠른 버튼</span>
+        </a>
+        <a class="related-card" href="../../tools/real-estate-calculator/">
+          <strong>부동산 중개보수(복비)·취득세 계산기</strong>
+          <span>매매·전세·월세 복비 상한과 취득세·농어촌특별세 계산</span>
+        </a>
+        <a class="related-card" href="../real-estate-fee-tax/">
+          <strong>가이드: 부동산 복비 상한요율·생애최초 취득세 감면</strong>
+          <span>중개보수 상한요율과 취득세 1~3%·생애최초 감면 요건</span>
+        </a>
+        <a class="related-card" href="../../tools/loan-calculator/">
+          <strong>대출 이자 계산기</strong>
+          <span>주택담보대출·전세자금대출 월 상환액과 총 이자</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 글은 1평 = 400/121㎡ 기준과 주택법·공동주택관리법의 면적 표시 관행을 2026년 12월에 정리한 참고 자료이며 법률·세무 자문이 아닙니다. 실제 전용면적·공급면적·계약면적은 건축물대장·등기부등본·분양 계약서와 단지별 전용률에 따라 다르므로 계약 전 공식 서류로 확인하세요.
+    </aside>
+    <!-- ===== 제휴(파트너) 카드 자리 ===== -->
+    <aside class="partner-slot" data-partner-slot="guides" hidden aria-label="제휴 안내"></aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../../tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../../tools/vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../../tools/loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../../tools/savings-calculator/">예금·적금 만기 이자 계산기</a></li>
+          <li><a href="../../tools/salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../../tools/shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../../tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
+          <li><a href="../../tools/real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="../../tools/bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="../../tools/date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
+          <li><a href="../../tools/unit-converter/">평수·단위 변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
