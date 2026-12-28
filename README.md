@@ -3,12 +3,12 @@
 검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
 빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
 
-- 상태: 도구 11종 (2026-12-28 갱신), 자동 검증 **PASS 1162 / FAIL 0**
+- 상태: 도구 12종 (2026-12-28 갱신), 자동 검증 **PASS 1353 / FAIL 0**
 - 사이트 주소: `https://moatool.example` (예시 도메인 — **배포 전 `scripts/configure.py`로 바꿔야 합니다**)
 
 ---
 
-## 1. 들어 있는 도구 (11종)
+## 1. 들어 있는 도구 (12종)
 
 | 도구 | 주소 | 핵심 기능 | 기준 확인 |
 |---|---|---|---|
@@ -23,10 +23,13 @@
 | 이미지 용량 줄이기·포맷 변환기 | `/tools/image-converter/` | JPG·PNG·WebP 변환, 최대 가로/세로 조정(비율 유지), 품질 조절, JPG 배경색 합성, 여러 장 일괄 변환, 개별 다운로드, ZIP 전체 다운로드 — **100% 브라우저 Canvas 처리, 서버 업로드 없음** | 브라우저 표준 기능 |
 | 부동산 중개보수(복비)·취득세 계산기 | `/tools/real-estate-calculator/` | 주택·오피스텔·그 외 물건의 매매·전세·월세 법정 중개보수 상한요율·한도액(월세는 보증금+월세×100, 5천만 원 미만은 ×70), 부가세 별도·포함 금액, 주택 매매 취득세(1~3% 누진·다주택 중과 8%·12%)·지방교육세·농어촌특별세(85㎡ 초과)·생애최초 감면(200만 원 한도), 오피스텔·상가 4.6% | 공인중개사법 시행규칙 제20조·별표 1·2 (2021.10 시행), 지방세법 제11조·제13조의2·제151조, 농어촌특별세법 제5조, 지방세특례제한법 제36조의3 (2026-12) |
 | BMI·기초대사량·일일 권장 칼로리 계산기 | `/tools/bmi-calorie-calculator/` | 성별·나이·키·몸무게·활동량(5단계)으로 아시아-태평양 기준 BMI·비만도 판정(저체중·정상·과체중·비만 1~3단계), 정상 체중 범위, Mifflin-St Jeor 기초대사량(BMR), 활동 계수(1.2~1.9) TDEE, 감량(−500)·유지·증량(+500) 칼로리, 목표별 단백질·탄수·지방 그램 | WHO 아시아-태평양 기준·대한비만학회 2021, Mifflin-St Jeor 공식 (2026-12) |
+| D-Day·날짜·만 나이 계산기 | `/tools/date-age-calculator/` | ① 기준일·목표일 D-Day와 100일·200일·1,000일·1주년·2주년·10주년·전역일(18/21개월) 날짜, N일·N개월·N주년 빠른 계산 ② 두 날짜 사이 일수(시작일 포함)·차이·주수·영업일(월~금)·주말·공휴일 제외 영업일 ③ 생년월일로 만 나이(세·개월·일)·연 나이·띠(12지)·다음 생일 D-Day·태어난 날부터 일수 | 그레고리력 윤년·월별 일수 규칙, 소득세법상 만 나이 기준 (2026-12) |
 
-정보성 가이드 4편도 함께 들어 있습니다: `/guides/customs-duty-150-vs-200/`(관부가세 $150 vs $200),
+정보성 가이드 7편도 함께 들어 있습니다: `/guides/customs-duty-150-vs-200/`(관부가세 $150 vs $200),
 `/guides/smartstore-product-name/`(스마트스토어 상품명 50자 SEO), `/guides/resell-fee-comparison/`(판매 채널 수수료 비교 2026),
-`/guides/resume-char-count/`(자소서·SNS 글자수·바이트 기준). 각 가이드는 관련 도구 CTA·표·FAQ·JSON-LD(`Article`+`FAQPage`+`BreadcrumbList`)를 포함합니다.
+`/guides/resume-char-count/`(자소서·SNS 글자수·바이트 기준), `/guides/salary-tax-deduction/`(2026 연봉 실수령액·4대보험·식대 절세),
+`/guides/real-estate-fee-tax/`(부동산 복비 상한요율·생애최초 취득세 감면), `/guides/shipping-volume-weight/`(배대지 부피무게 5000 vs 6000).
+각 가이드는 관련 도구 CTA·표·FAQ·JSON-LD(`Article`+`FAQPage`+`BreadcrumbList`)를 포함합니다.
 
 그 밖에 홈(`/`), 소개(`/about/`), 개인정보처리방침(`/privacy/`), 이용약관(`/terms/`), 404(`/404.html`),
 `sitemap.xml`, `robots.txt`, `ads.txt.example`, OG 이미지(1200×630), favicon이 포함되어 있습니다.
@@ -34,7 +37,7 @@
 ## 2. SEO·수익화 요소
 
 - 페이지마다: `<title>`, meta description, canonical, Open Graph·Twitter 카드, `theme-color`, favicon, `lang="ko"`
-- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 11종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 4편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
+- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 12종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 7편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
 - 각 도구 페이지에 사용 방법, 계산식·원리, 표, FAQ(6~8문항), 관련 도구, 면책 안내를 넣어 AdSense 콘텐츠 요건을 충족하도록 작성
 - AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 승인 전에는 점선 안내 박스만 보이고 **광고 스크립트·외부 요청은 0건**
 - `assets/js/ads.js` + `assets/js/site-config.js`: `adsEnabled: true` 와 게시자 ID·슬롯 ID를 넣으면 해당 자리에 `<ins class="adsbygoogle">`가 자동 삽입
@@ -58,12 +61,16 @@ webtool-hub/
 │  ├─ char-counter/index.html
 │  ├─ image-converter/index.html
 │  ├─ real-estate-calculator/index.html
-│  └─ bmi-calorie-calculator/index.html
-├─ guides/                          # 정보성 가이드 4편 (각 index.html)
+│  ├─ bmi-calorie-calculator/index.html
+│  └─ date-age-calculator/index.html
+├─ guides/                          # 정보성 가이드 7편 (각 index.html)
 │  ├─ customs-duty-150-vs-200/
 │  ├─ smartstore-product-name/
 │  ├─ resell-fee-comparison/
-│  └─ resume-char-count/
+│  ├─ resume-char-count/
+│  ├─ salary-tax-deduction/
+│  ├─ real-estate-fee-tax/
+│  └─ shipping-volume-weight/
 ├─ assets/
 │  ├─ css/style.css                 # 공통 스타일 (외부 폰트·프레임워크 없음)
 │  ├─ js/
@@ -80,7 +87,8 @@ webtool-hub/
 │  │  ├─ charcounter.js             # 글자수·바이트 로직 + 제한 프리셋 + 화면
 │  │  ├─ image.js                   # 이미지 변환·ZIP 생성 + 화면
 │  │  ├─ realestate.js              # 중개보수 상한요율·취득세·지방교육세·농특세·생애최초 + 화면
-│  │  └─ bmi.js                     # BMI 판정·Mifflin-St Jeor BMR·TDEE·목표 칼로리·매크로 + 화면
+│  │  ├─ bmi.js                     # BMI 판정·Mifflin-St Jeor BMR·TDEE·목표 칼로리·매크로 + 화면
+│  │  └─ datecalc.js                # D-Day·기념일·날짜 차이·영업일·만 나이·띠·다음 생일 + 화면
 │  └─ img/                          # apple-touch-icon.png, favicon-32.png, og/*.png
 ├─ favicon.svg
 ├─ robots.txt · sitemap.xml · ads.txt.example · .nojekyll
@@ -186,6 +194,7 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 | 부피계수·단위 환산 | `assets/js/shippingweight.js` · `tools/shipping-weight-calculator/index.html` | `DIVISOR_5000`·`DIVISOR_6000`, `LB_TO_KG`, `INCH_TO_CM`, `compute` / 계산식 표·FAQ·JSON-LD |
 | 중개보수 상한요율·취득세율 | `assets/js/realestate.js` · `tools/real-estate-calculator/index.html` | `BROKERAGE`(주택 매매·임대차 구간별 요율·한도, 오피스텔 0.5/0.4, 그 외 0.9), `ACQ`(6억·9억·12억, 생애최초 200만), `standardHouseRate` / 상한요율 표·취득세 표·FAQ·JSON-LD |
 | BMI 경계·활동 계수·매크로 | `assets/js/bmi.js` · `tools/bmi-calorie-calculator/index.html` | `ACTIVITY`(1.2~1.9), `bmiBand`(18.5·23·25·30·35), `bmrMifflin`, `PROTEIN_PER_KG`(1.5), `FAT_CALORIE_RATIO`(0.25), `LOSE_DEFICIT`·`GAIN_SURPLUS`(500), `MIN_CALORIES` / BMI 판정표·계산식 표·FAQ·JSON-LD |
+| 날짜 계산·띠 기준 | `assets/js/datecalc.js` · `tools/date-age-calculator/index.html` | `ZODIAC`(12지), `addMonths`/`addYears`(말일 보정), `countWeekdaysInclusive`, `computeDday`/`computeDiff`/`computeAge` / 계산식 표·기념일 표·FAQ·JSON-LD |
 | 가이드의 기준·표 | `guides/*/index.html` | 본문 표와 FAQ·JSON-LD (도구 페이지 기준과 함께 갱신) |
 | 글자수 제한 프리셋 | `assets/js/charcounter.js` | `PRESETS` 배열(제한 값·세는 기준·안내 문구), `LIMIT_MODES` |
 | 글자수 페이지의 `<select>` 옵션 | `tools/char-counter/index.html` | `<select id="limit-preset">` (id와 표시 이름을 `PRESETS`와 일치시킬 것) |
@@ -212,6 +221,7 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 - 공인중개사법 시행규칙 제20조·별표 1(주택 중개보수 상한요율, 2021.10.19 시행)·별표 2(오피스텔 0.5%·0.4%, 그 외 0.9% 이내 협의) <https://www.law.go.kr/>
 - 지방세법 제11조(주택 유상취득 1~3% 누진)·제13조의2(다주택 중과 8%·12%)·제151조(지방교육세) · 농어촌특별세법 제5조(85㎡ 초과 0.2%·0.6%·1.0%) · 지방세특례제한법 제36조의3(생애최초 감면, 2028-12-31까지) · 행정안전부 위택스·지방세 안내 (2026-12)
 - WHO 서태평양지부 아시아-태평양 BMI 기준(18.5·23·25·30) · 대한비만학회 2021 비만 진료지침(25~30 1단계·30~35 2단계·35 이상 3단계) · Mifflin-St Jeor(1990) 기초대사량 공식
+- 그레고리력 윤년 규칙(4의 배수, 100의 배수 제외, 400의 배수 포함) · 1년 = 365/366일 · 월별 일수(2월 28/29일 등) · 12지 순환(양력 출생 연도 기준)
 
 ## 9. 자동 검증
 
@@ -221,9 +231,9 @@ python -m playwright install chromium
 python3 tests/verify_site.py
 ```
 
-검증 항목(총 1162개 체크):
+검증 항목(총 1353개 체크):
 
-1. **정적 페이지 19개**(홈·도구 11·가이드 4·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
+1. **정적 페이지 24개**(홈·도구 12·가이드 7·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
 2. **관부가세 계산기** — 문서 예시(250+20, 1400원, 13% → 91,854원 / 469,854원), $150·$200 경계(면세/과세), 미국 $200.01, 목록통관 불가($150 기준), 건강기능식품 자동 기준, 한미 FTA(관세 0%·부가세 42,000원), 서적(부가세 면제), IT 0%, 직접 입력 20%(448,000원), 200만원 초과 경고, 오류 처리, 초기화, 순수 함수 288케이스 독립 구현 대조
 3. **판매 수수료 계산기** — 기본 프리셋(수수료 6,630·정산 93,370·순이익 30,370·마진 30.4%·목표가 85,900), 배송비 포함, 번개장터 일반 6%, 크림 Level 1 20만원 → 정산 184,050원, eBay 14.7%, 직접 수정→‘직접 입력’ 전환, 목표 마진 95% 계산 불가, 음수 마진, 오류, 초기화, 프리셋·옵션 일치, 순수 함수 360케이스 대조
 4. **퍼센트·할인율 계산기** — 기본 할인가(59,000원 30% → 41,300원), 추가 할인, X%·증감률·비율 역산·목표 마진 판매가 5모드 전환, 오류 처리, 예시 넣기·초기화, 모드 옵션 일치, 순수 함수 124케이스 독립 구현 대조
@@ -233,10 +243,12 @@ python3 tests/verify_site.py
 4-4. **배대지 부피무게·해외배송비 계산기** — 40×30×20 cm·1.2 kg → ÷5000 4.8 kg(청구 5 kg·75,000원)·÷6000 4.0 kg(청구 4 kg·60,000원), 실무게 우세(5 kg), 단가·기본료·올림 단위, inch·lb 입력(20×10×8 inch·5 lb), 오류 6종, lb↔kg·inch↔cm 변환 패널, 순수 함수 7케이스 독립 구현 대조
 4-5. **부동산 중개보수(복비)·취득세 계산기** — 주택 매매 6억 원 0.4% = 2,400,000원(부가세 포함 2,640,000원), 4,900만 원 한도 25만 원, 구간 경계(2억·9억·15억), 전세 8,500만 원 한도 30만 원, 월세 거래금액 환산(500만·35만 → 2,950만 ×70 → 147,500원 / 1,000만·50만 → 6,000만 ×100 → 240,000원), 오피스텔(0.4%·0.5%·취득세 4.6%)·주택 외 0.9% 협의, 다주택 중과(조정 2주택 8% 8억 → 72,000,000원·12% 1.0% 농특세), 누진세율(7억 1.6667% → 11,666,900원), 생애최초 감면(5억 → 3,500,000원·1.5억 전액 면제·7억 85㎡ 초과 농특세 40만 추가·13억 감면 없음), 오류·예시·초기화, 순수 함수 중개보수 90케이스·취득세 208케이스 독립 구현 대조
 4-6. **BMI·기초대사량·일일 권장 칼로리 계산기** — 남 30세 170cm·65kg 보통 활동 → BMI 22.5(정상)·BMR 1,568 kcal·TDEE 2,430 kcal·감량 1,930·증량 2,930 kcal·단백질 98g·탄수 357g·지방 68g, BMI 경계(18.5·23·25·30·35) 판정, 여성 BMR 1,402 kcal, 활동 계수 5단계(1.2~1.9), 여성 감량 하한 1,200 kcal, 오류 4종, 예시·초기화, 순수 함수 1,296케이스 독립 구현 대조
+4-7. **D-Day·날짜·만 나이 계산기** — 2026-01-01 → 2027-01-01 D-365·52주 1일, 100일 후 2026-04-11(토)·1주년 2027-01-01(금)·전역일 18개월 2027-07-01(목), D-DAY·D+N·과거 날짜, 두 날짜 사이 365일(시작일 포함)·영업일 261일·주말 104일·공휴일 14일 제외 247일, 반대 순서 날짜 자동 교정, 생년월일로 만 나이(2000-01-01생 2026-12-28 기준 만 26세 11개월 27일)·연 나이·용띠·다음 생일 D-4, 2월 29일생 평년 2월 28일 처리, 오류·예시·초기화·오늘 버튼, 순수 함수 126케이스 독립 구현 대조
+4-8. **가이드 3편 추가** — 연봉 실수령액·4대보험·식대 절세, 부동산 복비·생애최초 취득세 감면, 배대지 부피무게 5000 vs 6000 (정적 페이지 점검·JSON-LD·상호 링크·HTML5 파싱)
 5. **글자수·바이트 계산기** — 문서 예시(25자/21자/39B/53B), 프리셋 전환(스마트스토어 50자 → 60자 초과 배지·진행 막대), 직접 입력 전환·세는 기준 변경, 1,000바이트·X 가중치 프리셋, 예시 넣기·초기화, 자주 쓴 단어, 줄바꿈·공백 처리, 제한 값 오류, 프리셋·옵션 일치, 순수 함수 24케이스 + 제한 평가 25케이스 독립 구현 대조
 6. **이미지 변환기** — PNG(투명) 1200×800·JPG 2000×1500 업로드 → WebP 70%·가로 1000px 변환(1000×667 / 1000×750, 용량 감소), 개별 다운로드 파일을 Pillow로 다시 열어 형식·크기 확인, ZIP 다운로드(무결성·파일명·내용), JPG 전환 시 투명 영역 배경색(#ff0000) 합성·원본 크기 복원, PNG 전환(품질 슬라이더 비활성), ZIP 중복 파일명 `(2)` 처리, 비이미지 파일 오류 표시, 개별 제거·목록 비우기, `buildZip`·`targetSize` 단위 확인
 7. **모바일(390px)** — 메뉴 버튼 표시/토글/Escape 닫기, 가로 스크롤 없음
-8. **HTML5 파싱** — html5lib 파싱 오류 0 (가이드 4편 포함)
+8. **HTML5 파싱** — html5lib 파싱 오류 0 (가이드 7편 포함)
 
 > `adsEnabled: true`(AdSense 승인 후) 상태에서 검증 스크립트를 돌리면 외부 광고 스크립트 요청이 발생해 “외부 요청 0건” 검사는 결과가 달라집니다. 구조 검증은 승인 전 상태(기본값)에서 돌리는 것을 기준으로 했습니다.
 
