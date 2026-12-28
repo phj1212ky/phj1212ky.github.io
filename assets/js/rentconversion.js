@@ -184,6 +184,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -242,6 +243,24 @@
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 공개된 전환율 공식과 기준금리(' +
       fmtPercent(BASE_RATE, 2) + ', 2026-11-26 기준)를 적용한 <strong>참고용 추정치</strong>입니다. 시장 전환율은 지역·주택 유형·시점에 따라 다르고, 전세대출 이자 비교는 원금 상환·대출 한도·보증료를 반영하지 않은 단순 비교입니다.</div>';
 
+    window.MOA_RESULT_DATA = function () {
+      var isMonthly = r.mode === 'to-monthly';
+      var mainValue = isMonthly ? r.monthly : r.jeonse;
+      var mainLabel = isMonthly ? '적정 월세' : '적정 전세금';
+      return {
+        toolId: 'rent-conversion-calculator',
+        title: '전월세 전환율 계산기',
+        subtitle: (isMonthly ? '전세 ' + fmtWon(r.jeonse) + ' · 보증금 ' + fmtWon(r.deposit) : '보증금 ' + fmtWon(r.deposit) + ' · 월세 ' + fmtWon(r.monthly)) + ' · 전환율 ' + fmtPercent(r.rate, 2),
+        main: { label: mainLabel, value: fmtWon(mainValue), note: isMonthly ? '연 월세 ' + fmtWon(r.annualRent) : '월세 ' + fmtWon(r.monthly) + ' · 보증금 ' + fmtWon(r.deposit) },
+        items: [
+          { label: '전월세 전환율', value: fmtPercent(r.rate, 2) + (r.overLegal ? ' (법정 상한 초과)' : '') },
+          { label: '전세대출 월 이자', value: fmtWon(r.loanMonthlyInterest) },
+          { label: '월세 − 대출이자', value: (r.diff > 0 ? '+' : (r.diff < 0 ? '−' : '')) + fmtWon(Math.abs(r.diff)) },
+          { label: mainLabel, value: fmtWon(mainValue), emphasis: true }
+        ],
+        footnote: r.overLegal ? '법정 상한 초과 · 주택임대차보호법상 상한을 확인하세요' : '참고용 추정치 · 전환율은 지역·시점에 따라 다릅니다'
+      };
+    };
     box.innerHTML = html;
   }
 

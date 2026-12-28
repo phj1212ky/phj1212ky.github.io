@@ -162,6 +162,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -194,6 +195,20 @@
     html += scheduleTableHtml(r);
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 매월 결제일에 1개월 단위로 정규 청구되는 할부(원금 균등 분할 + 매월 초 잔여원금에 월수수료율 적용)를 가정한 <strong>참고용 추정치</strong>입니다. 실제 청구액은 카드사 결제일·첫 청구일의 일할 계산, 카드사별 수수료 계산 방식, 부분 무이자(슬림 할부) 여부에 따라 달라질 수 있습니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'installment-calculator',
+        title: '신용카드 할부·수수료 계산기',
+        subtitle: fmtWon(r.amount) + ' · ' + r.months + '개월 · ' + (r.free ? '무이자' : '연 ' + fmtPercent(r.rate, 2)),
+        main: { label: '월 납부액', value: fmtWon(r.firstPayment), note: '평균 ' + fmtWon(r.avgPayment) + ' · 총 상환액 ' + fmtWon(r.total) },
+        items: [
+          { label: '총 할부 수수료', value: fmtWon(r.totalFee) },
+          { label: '총 상환액', value: fmtWon(r.total) },
+          { label: '월 납부액 (평균)', value: fmtWon(r.avgPayment), emphasis: true }
+        ],
+        footnote: '참고용 추정치 · 실제 청구액은 카드사 결제일에 따라 달라질 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

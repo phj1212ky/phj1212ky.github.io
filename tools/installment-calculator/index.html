@@ -12,6 +12,7 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/result-card.css">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="모아툴">
@@ -141,6 +142,7 @@
   <script src="../../assets/js/ads.js" defer></script>
   <script src="../../assets/js/common.js" defer></script>
   <script src="../../assets/js/installment.js" defer></script>
+  <script src="../../assets/js/result-card.js" defer></script>
   <script src="../../assets/js/nextstep.js" defer></script>
   <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
@@ -308,6 +310,10 @@
         <h2>계산 결과</h2>
         <div id="inst-result">
           <p class="muted">결제 금액과 할부 조건을 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+        <div class="btn-row result-card-actions">
+          <button type="button" class="btn btn-ghost" data-result-card-btn="share" data-result-card-label="결과 이미지 공유">결과 이미지 공유</button>
+          <button type="button" class="btn btn-ghost" data-result-card-btn="download" data-result-card-label="카드로 저장">카드로 저장</button>
         </div>
         <!-- ===== 다음 단계 추천: 결과 직후 내부 순환 (nextstep.js·CSS) ===== -->
         <aside class="next-step" aria-label="다음 단계 추천">

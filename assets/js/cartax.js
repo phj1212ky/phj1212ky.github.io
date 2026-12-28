@@ -208,6 +208,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -253,6 +254,20 @@
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 공채 매입률은 <strong>' +
       escapeHtml(r.regionLabel) + ' · ' + escapeHtml(SIZE_LABELS[r.size]) + '</strong> 기준의 대표값이며, 공채 할인율은 시장 시세에 따라 매일 달라집니다. 취득세 감면·중과·공채 면제는 등록 지역 조례와 차량 조건(승차정원·사용 용도 등)에 따라 달라질 수 있으니 등록 전 관할 지자체·등록 대행처 안내를 확인하세요. 중고차는 과세표준(취득가액·시가표준액)이 신차와 다를 수 있습니다.</div>';
 
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'car-tax-calculator',
+        title: '자동차 취등록세·부대비용 계산기',
+        subtitle: '차량가액 ' + fmtWon(r.price) + ' · ' + TYPES[r.type].label + ' · ' + r.regionLabel,
+        main: { label: '총 예상 구매 비용', value: fmtWon(r.grand), note: '부대비용 합계 ' + fmtWon(r.totalFee) },
+        items: [
+          { label: '취득세', value: fmtWon(r.tax), emphasis: true },
+          { label: '공채 할인', value: fmtWon(r.bondCost) },
+          { label: '등록 부대비용', value: fmtWon(r.fee) }
+        ],
+        footnote: '참고용 추정치 · 공채 할인율·감면은 지자체 안내를 확인하세요'
+      };
+    };
     box.innerHTML = html;
   }
 

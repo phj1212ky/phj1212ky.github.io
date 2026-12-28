@@ -1,0 +1,56 @@
+/* MoaResultCard — 결과 카드 버튼·미리보기 보조 스타일 (선택)
+   모아툴 assets/css/style.css 와 함께 쓰면 버튼은 기존 .btn.btn-ghost 를 그대로 쓰고,
+   여기서는 미리보기 박스와 공유 버튼 줄만 정의합니다. 외부 요청 없음. */
+
+.result-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.result-card-actions .btn[data-result-card-state="busy"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.result-card-actions .btn[data-result-card-state="shared"],
+.result-card-actions .btn[data-result-card-state="downloaded"],
+.result-card-actions .btn[data-result-card-state="copy-text"] {
+  border-color: #137a4b;
+  color: #137a4b;
+}
+
+.result-card-actions .btn[data-result-card-state="error"] {
+  border-color: #be3226;
+  color: #be3226;
+}
+
+.result-card-preview {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid #e1e8f2;
+  border-radius: 16px;
+  background: #f8fafd;
+  text-align: center;
+}
+
+.result-card-preview canvas {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.12);
+}
+
+.result-card-preview figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #5f6f84;
+}
+
+.result-card-preview[hidden] {
+  display: none;
+}

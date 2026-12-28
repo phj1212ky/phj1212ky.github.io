@@ -168,6 +168,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -223,6 +224,21 @@
     html += '<div class="note-box" id="out-note">배대지·특송사마다 부피계수(÷5000·÷6000 등), 올림 단위, 요금표가 다릅니다. 여기서는 입력한 단가와 올림 단위로 계산한 참고용 예상액이므로 실제 청구액은 이용하는 배대지 요금표로 확인하세요. 배대지에 따라 실무게와 부피무게 중 큰 값에 부피계수를 적용하거나 0.5 kg·1 kg 단위로 올림합니다.</div>';
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</div>';
 
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'shipping-weight-calculator',
+        title: '배대지 부피무게·해외배송비 계산기',
+        subtitle: fmtCm(r.lCm) + '×' + fmtCm(r.wCm) + '×' + fmtCm(r.hCm) + ' cm · 단가 ' + fmtWon(r.rate) + '/kg',
+        main: { label: '적용 무게', value: fmtKm(r.applied5000), note: '예상 배송비 ' + fmtWon(r.cost5000) + ' (÷5000 기준)' },
+        items: [
+          { label: '실무게', value: fmtKm3(r.actualKg) },
+          { label: '부피무게(÷5000)', value: fmtKm3(r.vol5000) },
+          { label: '부피무게(÷6000)', value: fmtKm3(r.vol6000) },
+          { label: '예상 배송비', value: fmtWon(r.cost5000), emphasis: true }
+        ],
+        footnote: '참고용 추정치 · 배대지 요금표에 따라 달라질 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

@@ -169,6 +169,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -272,6 +273,66 @@
         break;
     }
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 금액은 원 단위로 반올림해 표시합니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      var d;
+      if (r.mode === 'supply') {
+        d = {
+          subtitle: '공급가액 ' + fmtWon(r.supply) + ' · 부가세 10%',
+          main: { label: '부가세', value: fmtWon(r.vat), note: '합계 ' + fmtWon(r.total) },
+          items: [
+            { label: '공급가액', value: fmtWon(r.supply) },
+            { label: '부가세', value: fmtWon(r.vat) },
+            { label: '합계 (부가세 포함)', value: fmtWon(r.total), emphasis: true }
+          ]
+        };
+      } else if (r.mode === 'total') {
+        d = {
+          subtitle: '부가세 포함 ' + fmtWon(r.total) + ' 역산',
+          main: { label: '공급가액', value: fmtWon(r.supply), note: '부가세 ' + fmtWon(r.vat) },
+          items: [
+            { label: '공급가액', value: fmtWon(r.supply), emphasis: true },
+            { label: '부가세', value: fmtWon(r.vat) },
+            { label: '합계', value: fmtWon(r.total) }
+          ]
+        };
+      } else if (r.mode === 'vat') {
+        d = {
+          subtitle: '부가세액 ' + fmtWon(r.vat) + ' 역산',
+          main: { label: '공급가액', value: fmtWon(r.supply), note: '합계 ' + fmtWon(r.total) },
+          items: [
+            { label: '공급가액', value: fmtWon(r.supply), emphasis: true },
+            { label: '부가세', value: fmtWon(r.vat) },
+            { label: '합계', value: fmtWon(r.total) }
+          ]
+        };
+      } else if (r.mode === 'general') {
+        d = {
+          subtitle: '매출 공급가액 ' + fmtWon(r.salesSupply) + ' · 매입 공급가액 ' + fmtWon(r.purchaseSupply),
+          main: { label: r.refund ? '환급 예상세액' : '납부 예상세액', value: fmtWon(Math.abs(r.payable)), note: '매출세액 ' + fmtWon(r.salesTax) + ' − 매입세액 ' + fmtWon(r.purchaseTax) },
+          items: [
+            { label: '공급가액 (매출)', value: fmtWon(r.salesSupply) },
+            { label: '매출세액', value: fmtWon(r.salesTax) },
+            { label: '매입세액', value: fmtWon(r.purchaseTax) },
+            { label: r.refund ? '환급세액' : '납부세액', value: fmtWon(Math.abs(r.payable)), emphasis: true }
+          ]
+        };
+      } else {
+        d = {
+          subtitle: '공급대가 ' + fmtWon(r.supplyTotal) + ' · 부가가치율 ' + fmtPct(r.valueRate) + (r.exempt ? ' · 납부의무 면제' : ''),
+          main: { label: '납부 예상세액', value: fmtWon(r.payable), note: r.exempt ? '공급대가 4,800만 원 미만 면제' : '매출세액 ' + fmtWon(r.salesTax) + ' − 매입 공제 ' + fmtWon(r.deduction) },
+          items: [
+            { label: '공급대가', value: fmtWon(r.supplyTotal) },
+            { label: '매출세액', value: fmtWon(r.salesTax) },
+            { label: '매입 공제', value: fmtWon(r.deduction) },
+            { label: '납부세액', value: fmtWon(r.payable), emphasis: true }
+          ]
+        };
+      }
+      d.toolId = 'vat-calculator';
+      d.title = '부가세 계산기';
+      d.footnote = '참고용 추정치 · 실제 신고 세액과 다를 수 있습니다';
+      return d;
+    };
     box.innerHTML = html;
   }
 

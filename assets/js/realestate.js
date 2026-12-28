@@ -370,6 +370,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -430,6 +431,33 @@
     }
 
     html += '<div class="note-box" id="out-note">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 실제 중개보수·세액은 계약 조건과 관할 지자체 판정에 따라 달라질 수 있습니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      var items;
+      if (r.acquisition) {
+        var a = r.acquisition;
+        items = [
+          { label: '취득세', value: fmtWon(a.acquisitionTax) },
+          { label: '지방교육세', value: fmtWon(a.educationTax) },
+          { label: '농어촌특별세', value: fmtWon(a.ruralTax) },
+          { label: '취득세 합계', value: fmtWon(a.total) },
+          { label: '중개보수 (VAT 별도)', value: fmtWon(b.fee), emphasis: true }
+        ];
+      } else {
+        items = [
+          { label: '거래금액', value: fmtWon(b.amount) },
+          { label: '부가세 (10%)', value: fmtWon(b.vat) },
+          { label: '중개보수 (VAT 별도)', value: fmtWon(b.fee), emphasis: true }
+        ];
+      }
+      return {
+        toolId: 'real-estate-calculator',
+        title: '부동산 중개보수·취득세 계산기',
+        subtitle: PROPERTY_NAMES[b.propertyType] + ' ' + DEAL_NAMES[b.dealType] + ' · ' + dealAmountText(b) + ' · 상한요율 ' + fmtPct(b.rate),
+        main: { label: '법정 상한 중개보수', value: fmtWon(b.fee), note: '부가세 포함 ' + fmtWon(b.totalWithVat) },
+        items: items,
+        footnote: '참고용 추정치 · 실제 보수·세액은 계약 조건과 지자체 판정에 따릅니다'
+      };
+    };
     box.innerHTML = html;
   }
 

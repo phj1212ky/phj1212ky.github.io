@@ -324,6 +324,7 @@
       var box = el.result;
       if (!box) return;
       if (r.error) {
+        window.MOA_RESULT_DATA = null;
         box.innerHTML = '<div class="result-badge error">입력 확인</div><p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
         return;
       }
@@ -377,6 +378,21 @@
 
       html += '<div class="note-box" id="out-note">수수료율은 선택한 채널의 부가세 포함 실제 차감률을 기준으로 한 추정치입니다. 광고비·반품·교환 비용, 소득세·부가세 신고는 별도로 반영하세요.</div>';
 
+      window.MOA_RESULT_DATA = function () {
+        return {
+          toolId: 'fee-calculator',
+          title: '마켓 판매 수수료·순수익 계산기',
+          subtitle: '판매가 ' + fmtWon(r.price) + ' · 수수료율 ' + fmtRate(r.productRate) + '% · 원가 ' + fmtWon(r.cost),
+          main: { label: '순이익', value: fmtWon(r.profit), note: '마진율 ' + fmtPct(r.marginPct) + ' · 정산금 ' + fmtWon(r.settlement) },
+          items: [
+            { label: '판매 수수료', value: fmtWon(r.productFee) },
+            { label: '배송비', value: fmtWon(r.shipping) },
+            { label: '마진율', value: fmtPct(r.marginPct) },
+            { label: '순이익', value: fmtWon(r.profit), emphasis: true }
+          ],
+          footnote: '참고용 추정치 · 광고비·반품 비용·세금은 별도입니다'
+        };
+      };
       box.innerHTML = html;
     }
 

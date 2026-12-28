@@ -614,10 +614,63 @@
     function render(r) {
       var box = document.getElementById('date-result');
       if (!box) return;
-      if (r.mode === 'dday') renderDday(box, r);
-      else if (r.mode === 'diff') renderDiff(box, r);
-      else if (r.mode === 'age') renderAge(box, r);
-      else if (r.error) renderError(box, r.error);
+      if (r.mode === 'dday') {
+        window.MOA_RESULT_DATA = function () {
+          return {
+            toolId: 'date-age-calculator',
+            title: 'D-Day·날짜·만 나이 계산기',
+            subtitle: fmtLong(r.start) + ' → ' + fmtLong(r.target),
+            main: { label: 'D-Day', value: r.ddayLabel, note: r.summary },
+            items: [
+              { label: '기준일', value: fmtLong(r.start) },
+              { label: '목표일', value: fmtLong(r.target) + ' (' + weekdayFull(r.target) + ')' },
+              { label: '남은 일수', value: fmtNum(r.absDiff) + '일' },
+              { label: '주·일', value: r.weeks + '주 ' + r.remDays + '일', emphasis: true }
+            ],
+            footnote: '기준일을 0일로 계산 · 브라우저에서만 계산됩니다'
+          };
+        };
+        renderDday(box, r);
+      } else if (r.mode === 'diff') {
+        window.MOA_RESULT_DATA = function () {
+          return {
+            toolId: 'date-age-calculator',
+            title: 'D-Day·날짜·만 나이 계산기',
+            subtitle: fmtLong(r.first) + ' ~ ' + fmtLong(r.last),
+            main: { label: '총 일수 (시작일 포함)', value: fmtNum(r.inclusiveDays) + '일', note: '주·일 ' + r.weeks + '주 ' + r.remDays + '일' },
+            items: [
+              { label: '영업일 (월~금)', value: fmtNum(r.weekdays) + '일' },
+              { label: '주말 (토·일)', value: fmtNum(r.weekendDays) + '일' },
+              { label: '공휴일 제외 영업일', value: fmtNum(r.workdays) + '일', emphasis: true },
+              { label: '시작일 제외 차이', value: fmtNum(r.exclusiveDays) + '일' }
+            ],
+            footnote: '시작일 포함 기준 · 공휴일은 직접 입력한 수만큼 제외'
+          };
+        };
+        renderDiff(box, r);
+      } else if (r.mode === 'age') {
+        window.MOA_RESULT_DATA = function () {
+          return {
+            toolId: 'date-age-calculator',
+            title: 'D-Day·날짜·만 나이 계산기',
+            subtitle: fmtLong(r.birth) + ' 출생 · ' + fmtLong(r.base) + ' 기준',
+            main: { label: '만 나이', value: '만 ' + r.ageYears + '세', note: r.ageDetail },
+            items: [
+              { label: '연 나이', value: r.yearAge + '세' },
+              { label: '띠', value: r.zodiac.name },
+              { label: '다음 생일', value: r.nextBirthday.long + ' (' + r.nextBirthday.ddayLabel + ')' },
+              { label: '태어난 날부터', value: fmtNum(r.daysAliveInclusive) + '일째', emphasis: true }
+            ],
+            footnote: '만 나이는 기준일 현재 지난 생일 수로 계산'
+          };
+        };
+        renderAge(box, r);
+      } else if (r.error) {
+        window.MOA_RESULT_DATA = null;
+        renderError(box, r.error);
+      } else {
+        window.MOA_RESULT_DATA = null;
+      }
     }
 
     function calculate() {

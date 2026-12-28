@@ -190,6 +190,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -229,6 +230,21 @@
     html += '</tbody></table></div>';
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 실제 만기 수령액은 이자 지급 방식(월 이자 지급·만기 일시 지급), 우대금리, 중도해지, 원 단위 반올림과 상품 약관에 따라 달라질 수 있습니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'savings-calculator',
+        title: '예금·적금 만기 이자 계산기',
+        subtitle: modeName(r.mode) + ' ' + fmtWon(r.amount) + ' · ' + r.months + '개월 · 연 ' + fmtPct(r.ratePct) + ' · ' + interestName(r.interestType) + ' · ' + taxName(r.taxType),
+        main: { label: '만기 수령액', value: fmtWon(r.maturityAmount), note: '세후 이자 ' + fmtWon(r.netInterest) },
+        items: [
+          { label: '납입 원금', value: fmtWon(r.principal) },
+          { label: '세전 이자', value: fmtWon(r.preTaxInterest) },
+          { label: '이자소득세', value: fmtWon(r.tax) },
+          { label: '세후 이자', value: fmtWon(r.netInterest), emphasis: true }
+        ],
+        footnote: '참고용 추정치 · 실제 만기 수령액은 상품 약관에 따라 달라질 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

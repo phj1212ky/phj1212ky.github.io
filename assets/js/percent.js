@@ -166,6 +166,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -249,6 +250,65 @@
         break;
     }
     html += '<div class="note-box" id="out-note">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 금액은 원 단위로 반올림해 표시합니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      var d;
+      if (r.mode === 'discount') {
+        d = {
+          subtitle: '정가 ' + fmtWon(r.price) + ' · ' + fmtPct(r.rate) + ' 할인' + (r.extra > 0 ? ' · 추가 ' + fmtWon(r.extra) : ''),
+          main: { label: '할인가', value: fmtWon(r.finalPrice), note: '실질 할인율 ' + fmtPct(r.effectiveRate) },
+          items: [
+            { label: '정가', value: fmtWon(r.price) },
+            { label: '할인액', value: fmtWon(r.discountAmt) },
+            { label: '할인가', value: fmtWon(r.finalPrice), emphasis: true }
+          ]
+        };
+      } else if (r.mode === 'percent-of') {
+        d = {
+          subtitle: fmtWon(r.total) + '의 ' + fmtPct(r.rate),
+          main: { label: fmtWon(r.total) + '의 ' + fmtPct(r.rate), value: fmtWon(r.result), note: '나머지 ' + fmtWon(r.rest) },
+          items: [
+            { label: '전체', value: fmtWon(r.total) },
+            { label: '비율', value: fmtPct(r.rate) },
+            { label: '결과', value: fmtWon(r.result), emphasis: true }
+          ]
+        };
+      } else if (r.mode === 'change') {
+        d = {
+          subtitle: fmtWon(r.before) + ' → ' + fmtWon(r.after) + ' · ' + r.direction,
+          main: { label: '증감률', value: fmtPct(r.ratePct), note: fmtWon(r.before) + ' → ' + fmtWon(r.after) },
+          items: [
+            { label: '이전 값', value: fmtWon(r.before) },
+            { label: '이후 값', value: fmtWon(r.after) },
+            { label: '증감량', value: (r.diff > 0 ? '+' : '') + fmtWon(r.diff) },
+            { label: '증감률', value: fmtPct(r.ratePct), emphasis: true }
+          ]
+        };
+      } else if (r.mode === 'reverse') {
+        d = {
+          subtitle: '부분 ' + fmtWon(r.part) + ' = 전체의 ' + fmtPct(r.rate),
+          main: { label: '전체 값', value: fmtWon(r.whole), note: '나머지 ' + fmtWon(r.remainder) },
+          items: [
+            { label: '부분', value: fmtWon(r.part) },
+            { label: '비율', value: fmtPct(r.rate) },
+            { label: '전체', value: fmtWon(r.whole), emphasis: true }
+          ]
+        };
+      } else {
+        d = {
+          subtitle: '원가 ' + fmtWon(r.cost) + ' · 목표 마진 ' + fmtPct(r.marginPct),
+          main: { label: '목표 판매가', value: fmtWon(r.price), note: '마진액 ' + fmtWon(r.marginAmt) },
+          items: [
+            { label: '원가', value: fmtWon(r.cost) },
+            { label: '마진액', value: fmtWon(r.marginAmt) },
+            { label: '목표 판매가', value: fmtWon(r.price), emphasis: true }
+          ]
+        };
+      }
+      d.toolId = 'percent-calculator';
+      d.title = '퍼센트·할인율 계산기';
+      d.footnote = '참고용 추정치 · 금액은 원 단위 반올림';
+      return d;
+    };
     box.innerHTML = html;
   }
 

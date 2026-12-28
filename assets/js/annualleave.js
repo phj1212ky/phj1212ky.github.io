@@ -267,6 +267,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -321,6 +322,21 @@
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 근로기준법 제60조(시행 2026-12-10)와 고용노동부 통상임금 해석을 적용한 <strong>참고용 추정치</strong>입니다. 상시 5인 이상 사업장·1주 소정근로 15시간 이상 근로자에게 적용되며(5인 미만은 2027년 확대 논의 중), 회계연도 기준·사용촉진 조치·단시간 근로자 비례·취업규칙에 따라 실제와 다를 수 있습니다.</div>';
 
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'annual-leave-calculator',
+        title: '연차·미사용 연차수당 계산기',
+        subtitle: tenureText(r) + (r.mode === 'hire' ? ' · 입사 ' + r.hireDate + ' · 기준일 ' + r.baseDate : '') + ' · 월 통상임금 ' + fmtWon(r.monthlyWage),
+        main: { label: '미사용 연차수당', value: fmtWon(r.allowance), note: '잔여 ' + fmtDays(r.remainingDays) + ' × 1일 통상임금 ' + fmtWon(r.dailyWage) },
+        items: [
+          { label: '발생 연차', value: fmtDays(r.totalDays) },
+          { label: '사용 연차', value: fmtDays(r.usedDays) },
+          { label: '잔여 연차', value: fmtDays(r.remainingDays), emphasis: true },
+          { label: '1일 통상임금', value: fmtWon(r.dailyWage) }
+        ],
+        footnote: '2026년 근로기준법 기준 참고용 추정치 (세전)'
+      };
+    };
     box.innerHTML = html;
   }
 

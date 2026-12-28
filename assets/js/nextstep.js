@@ -291,4 +291,13 @@
   } else {
     start();
   }
+  // ---------- 결과 카드(PNG 공유·저장) 버튼 자동 연결 (result-card.js) ----------
+  function initResultCards() {
+    if (window.MoaResultCard) window.MoaResultCard.autoBind();
+  }
+  if (document.readyState === 'complete') {
+    initResultCards();
+  } else {
+    document.addEventListener('DOMContentLoaded', initResultCards);
+  }
 })();

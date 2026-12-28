@@ -282,6 +282,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -327,6 +328,21 @@
     html += '</tbody></table></div>';
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 퇴직소득세는 근속연수·환산급여 공제와 기본세율을 적용한 <strong>간이 계산</strong>이며, 실제 원천징수세액은 회사(퇴직연금 사업자)의 정산과 중간정산·휴직기간 제외 등에 따라 달라질 수 있습니다. 1년 미만 재직·주 15시간 미만 근로자는 퇴직금 지급 대상이 아닙니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'severance-calculator',
+        title: '퇴직금 계산기',
+        subtitle: dateLabel(r.start) + ' ~ ' + dateLabel(r.end) + ' · 재직 ' + fmtNum(r.workDays) + '일',
+        main: { label: '세후 퇴직금', value: fmtWon(r.net), note: '세전 퇴직금 ' + fmtWon(r.severance) },
+        items: [
+          { label: '1일 평균임금', value: fmtWon(r.dailyAvg) },
+          { label: '세전 퇴직금', value: fmtWon(r.severance) },
+          { label: '퇴직소득세+지방소득세', value: fmtWon(r.totalTax) },
+          { label: '실수령액', value: fmtWon(r.net), emphasis: true }
+        ],
+        footnote: '간이 계산 · 실제 원천징수세액과 다를 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

@@ -535,6 +535,25 @@
 
     html += '<div class="note-box" id="out-note">입력한 글은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 줄바꿈은 1자로 세며, 이모지 조합 등 일부 문자는 화면에 보이는 글자와 다르게 세어질 수 있습니다.</div>';
 
+    if (stats.charsWithSpace > 0) {
+      window.MOA_RESULT_DATA = function () {
+        return {
+          toolId: 'char-counter',
+          title: '글자수·바이트 계산기',
+          subtitle: '제한 기준 ' + mode.name + (lim.error ? '' : ' · ' + fmtNum(lim.used) + unit + ' / ' + fmtNum(lim.limit) + unit),
+          main: { label: '글자수(공백 제외)', value: fmtNum(stats.charsNoSpace) + '자', note: '공백 포함 ' + fmtNum(stats.charsWithSpace) + '자' },
+          items: [
+            { label: '공백 포함', value: fmtNum(stats.charsWithSpace) + '자' },
+            { label: 'UTF-8 바이트', value: fmtNum(stats.bytesUtf8) + 'B' },
+            { label: '한글 2바이트', value: fmtNum(stats.bytesEucKr) + 'B' },
+            { label: '단어 수', value: fmtNum(stats.words) + '개' }
+          ],
+          footnote: '브라우저에서만 계산 · 입력한 글은 서버로 전송되지 않습니다'
+        };
+      };
+    } else {
+      window.MOA_RESULT_DATA = null;
+    }
     box.innerHTML = html;
   }
 

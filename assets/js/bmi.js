@@ -169,6 +169,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -210,6 +211,21 @@
       '<strong>단백질</strong> = 몸무게 × 1.5 = ' + r.macros.maintain.protein + ' g · <strong>지방</strong> = 목표 칼로리 × 25% ÷ 9 · <strong>탄수화물</strong> = 나머지 ÷ 4</div>';
 
     html += '<div class="note-box" id="out-note">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. BMI는 근육량이 많은 사람을 과체중으로, 허리둘레가 큰 사람을 정상으로 볼 수 있어 허리둘레·체지방률과 함께 보는 것이 좋습니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'bmi-calorie-calculator',
+        title: 'BMI·기초대사량·칼로리 계산기',
+        subtitle: (r.gender === 'female' ? '여성' : '남성') + ' ' + fmtNum(r.age) + '세 · ' + fmtNum(r.heightCm) + 'cm · ' + fmtNum(r.weightKg) + 'kg · ' + r.activityName,
+        main: { label: 'BMI', value: r.bmi.toFixed(1), note: r.band.label + ' · 정상 체중 ' + fmtNum(r.healthyMin) + '~' + fmtNum(r.healthyMax) + ' kg' },
+        items: [
+          { label: '정상 체중 범위', value: fmtNum(r.healthyMin) + '~' + fmtNum(r.healthyMax) + ' kg' },
+          { label: '기초대사량 (BMR)', value: fmtKcal(r.bmr) },
+          { label: '일일 유지 칼로리 (TDEE)', value: fmtKcal(r.tdee), emphasis: true },
+          { label: '권장 단백질', value: r.macros.maintain.protein + ' g' }
+        ],
+        footnote: '참고용 추정치 · BMI는 아시아-태평양 기준'
+      };
+    };
     box.innerHTML = html;
   }
 

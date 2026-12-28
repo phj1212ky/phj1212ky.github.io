@@ -152,6 +152,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -196,6 +197,21 @@
     html += '</tbody></table></div>';
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 2026년 1월 1일 이후 이직자(1일 소정근로시간 8시간) 기준의 참고용 추정치입니다. 실제 수급자격은 이직 사유(비자발적 퇴사·자진퇴사 예외), 피보험단위기간 180일 충족 여부, 이직확인서의 임금 내역을 관할 고용센터가 심사해 정합니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'unemployment-calculator',
+        title: '실업급여(구직급여) 계산기',
+        subtitle: '만 ' + r.age + '세 · 고용보험 ' + r.insuredName + ' · 월평균 ' + fmtWon(r.monthlyPay),
+        main: { label: '1일 구직급여', value: fmtWon(r.daily), note: '예상 총 수령액 ' + fmtWon(r.total) },
+        items: [
+          { label: '소정급여일수', value: r.duration + '일' },
+          { label: '1일 상한/하한 적용', value: r.ruleLabel },
+          { label: '30일 환산', value: fmtWon(r.monthly30) },
+          { label: '예상 총 수령액', value: fmtWon(r.total), emphasis: true }
+        ],
+        footnote: '2026년 기준 참고용 추정치 · 실제 수급자격은 고용센터 심사로 결정됩니다'
+      };
+    };
     box.innerHTML = html;
   }
 

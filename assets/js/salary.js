@@ -237,6 +237,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -297,6 +298,20 @@
     html += '<div class="note-box" id="out-note">이 계산기는 간이세액표를 단순화한 근사치입니다. 연말정산의 의료비·보험료·연금계좌·월세 세액공제, 출산·입양 공제, 표준세액공제 등은 반영하지 않았습니다. 실제 급여명세서·연말정산 결과와 다를 수 있으니 정확한 금액은 국세청 홈택스·근로소득 간이세액표와 회사 급여 담당에게 확인하세요.</div>';
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</div>';
 
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'salary-calculator',
+        title: '연봉·월급 실수령액 계산기',
+        subtitle: '연봉 ' + fmtWon(r.annualGross) + ' · 월 비과세 ' + fmtWon(r.nonTaxable) + ' · 부양가족 ' + r.dependents + '명',
+        main: { label: '월 실수령액', value: fmtWon(r.monthlyNet), note: '연 실수령액 ' + fmtWon(r.annualNet) },
+        items: [
+          { label: '월 급여(세전)', value: fmtWon(r.monthlyGross) },
+          { label: '4대보험 합계', value: fmtWon(r.insuranceTotal) },
+          { label: '소득세+지방소득세', value: fmtWon(r.incomeTax + r.localTax), emphasis: true }
+        ],
+        footnote: '2026년 기준 간이세액표 근사 · 실제 급여명세서와 다를 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

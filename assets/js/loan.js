@@ -223,6 +223,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -279,6 +280,24 @@
     html += '<h3 class="schedule-title">상환 스케줄 <span class="muted small">(원 단위 반올림 표시)</span></h3>';
     html += scheduleTableHtml(sched.rows);
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 실제 금융기관의 상환액은 이자 계산 일수·반올림·수수료에 따라 몇 원에서 수십 원 차이가 날 수 있습니다.</div>';
+    var mainLabel = r.method === 'equal-payment' ? '월 상환액'
+      : (r.method === 'equal-principal' ? '첫 달 상환액' : '매월 이자');
+    var mainValue = r.method === 'equal-payment' ? r.monthlyPayment
+      : (r.method === 'equal-principal' ? r.firstPayment : r.monthlyInterest);
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'loan-calculator',
+        title: '대출 이자 계산기',
+        subtitle: fmtWon(r.principal) + ' · 연 ' + fmtPct(r.ratePct) + ' · ' + r.months + '개월 · ' + methodName(r.method),
+        main: { label: mainLabel, value: fmtWon(mainValue), note: '총 상환액 ' + fmtWon(r.totalPayment) },
+        items: [
+          { label: '대출 원금', value: fmtWon(r.principal) },
+          { label: '총 이자', value: fmtWon(r.totalInterest) },
+          { label: '총 상환액', value: fmtWon(r.totalPayment), emphasis: true }
+        ],
+        footnote: '참고용 추정치 · 실제 금융기관 상환액과 차이가 날 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

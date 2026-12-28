@@ -225,6 +225,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -279,6 +280,20 @@
     html += '</tbody></table></div>';
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 사업소득 외 다른 소득이 없고, 업종별 단순경비율·기본공제·국민연금·건강보험료만 반영한 <strong>참고용 추정치</strong>입니다. 실제 종합소득세는 노란우산공제·연금저축·의료비·신용카드 등 추가 공제와 다른 소득에 따라 달라지므로, 5월 신고 전 국세청 홈택스·세무 전문가로 확인하세요.</div>';
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'freelancer-tax-calculator',
+        title: '프리랜서 3.3% 원천징수 계산기',
+        subtitle: '세전 ' + fmtWon(r.gross) + ' · 연간 총수입 ' + fmtWon(r.annual) + ' · 경비율 ' + fmtPct(r.expenseRate),
+        main: { label: '실수령액', value: fmtWon(r.net), note: '원천징수 3.3% ' + fmtWon(r.totalWithheld) },
+        items: [
+          { label: '원천징수(3.3%)', value: fmtWon(r.totalWithheld) },
+          { label: '실수령액', value: fmtWon(r.net), emphasis: true },
+          { label: '연간 종합소득세', value: settlementText(r) }
+        ],
+        footnote: '참고용 추정치 · 실제 종합소득세는 추가 공제에 따라 달라질 수 있습니다'
+      };
+    };
     box.innerHTML = html;
   }
 

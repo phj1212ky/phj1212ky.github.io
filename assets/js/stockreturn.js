@@ -232,6 +232,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -283,6 +284,21 @@
 
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 공개된 세율과 입력한 수수료율을 적용한 <strong>참고용 추정치</strong>이며, 실제 정산 금액은 증권사·거래소 안내가 우선합니다. 해외주식 양도소득세(연 250만 원 초과분 22%)와 가상자산 소득 과세(2027년 시행 예정)는 이 계산에 포함되지 않았습니다.</div>';
 
+    window.MOA_RESULT_DATA = function () {
+      return {
+        toolId: 'stock-return-calculator',
+        title: '주식 물타기 평단가 계산기',
+        subtitle: fmtWon(r.avgPrice) + ' × ' + fmtQty(r.qty) + ' + ' + fmtWon(r.addPrice) + ' × ' + fmtQty(r.addQty) + ' · 목표가 ' + fmtWon(r.targetPrice),
+        main: { label: '새 평균단가', value: fmtWon(r.finalAvg), note: '기존 평단 대비 ' + fmtSignedWon(r.avgChange) + ' (' + fmtSignedPercent(r.avgChangeRate) + ')' },
+        items: [
+          { label: '기존 평단', value: fmtWon(r.avgPrice) },
+          { label: '총 보유 수량', value: fmtQty(r.totalQty) },
+          { label: '목표가 수익률', value: fmtSignedPercent(r.returnRate) },
+          { label: '예상 순수익', value: fmtSignedWon(r.netProfit), emphasis: true }
+        ],
+        footnote: '참고용 추정치 · 매수·매도 수수료와 증권거래세 반영'
+      };
+    };
     box.innerHTML = html;
   }
 

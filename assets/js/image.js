@@ -263,6 +263,7 @@
       if (el.emptyState) el.emptyState.classList.toggle('is-hidden', hasItems);
 
       if (!done.length) {
+        window.MOA_RESULT_DATA = null;
         el.summaryBar.classList.add('is-hidden');
         return;
       }
@@ -274,6 +275,25 @@
       });
       var pct = before > 0 ? (1 - after / before) * 100 : 0;
       var pctText = (pct >= 0 ? '−' : '+') + Math.abs(pct).toFixed(1) + '%';
+      window.MOA_RESULT_DATA = function () {
+        var first = done[0].result;
+        var resType = first.type || '';
+        var fmtLabel = resType === 'image/jpeg' ? 'JPG' : (resType === 'image/webp' ? 'WebP' : (resType === 'image/png' ? 'PNG' : '이미지'));
+        var q = el.quality.value;
+        return {
+          toolId: 'image-converter',
+          title: '이미지 용량 줄이기·포맷 변환기',
+          subtitle: done.length + '장 · ' + fmtLabel + (fmtLabel === 'PNG' ? '' : ' · 품질 ' + q + '%'),
+          main: { label: '변환 후 용량', value: formatBytes(after), note: formatBytes(before) + ' → ' + formatBytes(after) + ' (' + pctText + ')' },
+          items: [
+            { label: '원본 용량', value: formatBytes(before) },
+            { label: '감소율', value: pctText },
+            { label: '변환 이미지', value: done.length + '장' },
+            { label: '해상도', value: first.width + '×' + first.height }
+          ],
+          footnote: '브라우저에서 변환 · 원본 파일은 서버로 전송되지 않습니다'
+        };
+      };
       el.summaryText.innerHTML = '';
       var strong1 = document.createElement('strong');
       strong1.className = 'big';

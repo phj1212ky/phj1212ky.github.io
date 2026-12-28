@@ -200,6 +200,7 @@
       if (!box) return;
 
       if (result.error) {
+        window.MOA_RESULT_DATA = null;
         box.innerHTML =
           '<div class="result-badge error">입력 확인</div>' +
           '<p class="mt-0 mb-0">' + escapeHtml(result.error) + '</p>';
@@ -265,6 +266,39 @@
         html += '<div class="note-box" id="out-note">환율·HS 품목분류·원산지에 따라 실제 세액이 달라질 수 있습니다. 징수 최저한·끝수 처리·특송 통관수수료·개별소비세 등은 반영하지 않은 참고용 추정치이며, 최종 세액은 관세청 ‘해외직구물품 예상세액 조회’에서 확인하세요.</div>';
       }
 
+      window.MOA_RESULT_DATA = function () {
+        var d;
+        if (!result.dutiable) {
+          d = {
+            subtitle: fmtUsd(result.goodsUsd) + ' · 면세 한도 ' + fmtUsd(result.threshold) + ' · 환율 ' + fmtNum(result.exchangeRate, 0) + '원',
+            main: { label: '예상 관부가세 합계', value: '0원', note: '면세 — 관부가세 없음' },
+            items: [
+              { label: '물품가액', value: fmtWon(result.goodsKrw) },
+              { label: '배송비', value: fmtWon(result.shippingKrw + result.insuranceKrw) },
+              { label: '관세', value: '0원' },
+              { label: '부가세', value: '0원' },
+              { label: '총 납부 세금', value: '0원', emphasis: true }
+            ],
+            footnote: '면세 한도 이내 · 같은 날 같은 판매자 합산과세될 수 있습니다'
+          };
+        } else {
+          d = {
+            subtitle: '물품가 ' + fmtUsd(result.goodsUsd) + ' · 배송비 ' + fmtUsd(result.shippingUsd + result.insuranceUsd) + ' · 관세율 ' + fmtNum(result.dutyRate, 1) + '%',
+            main: { label: '총 예상 비용', value: fmtWon(result.totalSpendKrw), note: '관부가세 ' + fmtWon(result.totalTax) },
+            items: [
+              { label: '물품가액', value: fmtWon(result.goodsKrw) },
+              { label: '배송비', value: fmtWon(result.shippingKrw + result.insuranceKrw) },
+              { label: '관세', value: fmtWon(result.duty) },
+              { label: '부가세', value: fmtWon(result.vat) },
+              { label: '총 납부 세금', value: fmtWon(result.totalTax), emphasis: true }
+            ],
+            footnote: '참고용 추정치 · 실제 세액은 관세청 예상세액 조회로 확인하세요'
+          };
+        }
+        d.toolId = 'customs-calculator';
+        d.title = '해외직구 관부가세 계산기';
+        return d;
+      };
       box.innerHTML = html;
     }
 

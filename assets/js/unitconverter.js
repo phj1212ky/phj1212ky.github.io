@@ -317,6 +317,7 @@
     if (!box) return;
 
     if (r.error) {
+      window.MOA_RESULT_DATA = null;
       box.innerHTML = '<div class="result-badge error" id="result-badge">입력 확인</div>' +
         '<p class="mt-0 mb-0">' + escapeHtml(r.error) + '</p>';
       return;
@@ -340,6 +341,25 @@
 
     html += '<div class="calc-formula" id="out-formula">' + r.formula + '<br><span class="muted">' + escapeHtml(r.note) + '</span></div>';
     html += '<div class="note-box" id="out-note">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 변환됩니다. 1평 = 400/121㎡(약 3.305785㎡)를 기준으로 하며, 부동산에서 쓰는 평형(공급면적 기준)과 전용면적 평수는 다를 수 있습니다.</div>';
+    window.MOA_RESULT_DATA = function () {
+      var items = [];
+      var hasEmphasis = false;
+      for (var i = 0; i < r.all.length && i < 4; i++) {
+        var u = r.all[i];
+        var em = u.id === r.to;
+        if (em) hasEmphasis = true;
+        items.push({ label: u.name + ' (' + u.symbol + ')', value: u.formatted, emphasis: em });
+      }
+      if (items.length && !hasEmphasis) items[0].emphasis = true;
+      return {
+        toolId: 'unit-converter',
+        title: '평수·단위 변환기',
+        subtitle: r.categoryName + ' · ' + r.fromSymbol + ' → ' + r.toSymbol,
+        main: { label: r.categoryName + ' 변환', value: r.toText, note: r.fromText + ' → ' + r.toText },
+        items: items,
+        footnote: '참고용 환산값 · 부동산 평형은 공급면적 기준'
+      };
+    };
     box.innerHTML = html;
   }
 
