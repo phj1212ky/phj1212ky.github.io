@@ -3,12 +3,12 @@
 검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
 빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
 
-- 상태: 도구 7종 (2026-12-28 갱신), 자동 검증 **PASS 781 / FAIL 0**
+- 상태: 도구 9종 (2026-12-28 갱신), 자동 검증 **PASS 934 / FAIL 0**
 - 사이트 주소: `https://moatool.example` (예시 도메인 — **배포 전 `scripts/configure.py`로 바꿔야 합니다**)
 
 ---
 
-## 1. 들어 있는 도구 (7종)
+## 1. 들어 있는 도구 (9종)
 
 | 도구 | 주소 | 핵심 기능 | 기준 확인 |
 |---|---|---|---|
@@ -17,6 +17,8 @@
 | 퍼센트·할인율 계산기 | `/tools/percent-calculator/` | 할인가 계산(정가·할인율·추가 할인 → 할인액·최종가·실질 할인율), 전체의 X%, 증감률(이전→이후), 비율 역산(부분·비율→전체), 목표 마진 판매가(원가·마진율→판매가) 5가지 모드 | 표시된 계산식 (2026-12) |
 | 부가세 계산기 | `/tools/vat-calculator/` | 공급가액 → 부가세 10%·합계, 부가세 포함 금액 → 공급가액·부가세 역산, 부가세액 → 공급가액·합계, 일반과세자 신고 납부세액(매출세액−매입세액), 간이과세자 납부세액(공급대가 × 업종별 부가가치율 15~40% × 10% − 매입 공급대가 × 0.5%, 4,800만 원 미만 납부의무 면제) | 국세청 부가가치세 신고 안내·부가가치세법 제30·61·63·69조, 시행령 제111조 (2026-12) |
 | 대출 이자 계산기 | `/tools/loan-calculator/` | 원리금균등·원금균등·만기일시 상환의 월 상환액(첫 달·마지막 달), 총 이자, 총 상환액, 회차별 상환 스케줄(원금·이자·남은 원금), 기간 년/개월 선택 | 표준 상환 공식 (2026-12) |
+| 연봉·월급 실수령액 계산기 | `/tools/salary-calculator/` | 연봉/월급 입력, 월 비과세액(식대 20만 원), 공제대상 가족 수(1~11명)·20세 이하 자녀 수, 국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%·근로소득세(간이세액표 근사)·지방소득세 10% 항목별 공제액과 월 실수령액 즉시 계산, 주요 연봉 구간표(3,000만~1억 2,000만 원) | 국민연금공단·건강보험공단·4대보험 정보연계센터·국세청, 소득세법 (2026-12, 2026년 요율) |
+| 배대지 부피무게·해외배송비 계산기 | `/tools/shipping-weight-calculator/` | 가로×세로×높이(cm)·실무게(kg)로 부피무게 ÷5000·÷6000 두 기준 동시 비교, 적용 무게(max)·판정, 올림 단위별 청구 무게·예상 해외배송비(기본료+청구 무게×kg당 단가), cm·inch/kg·lb 입력 단위와 lb↔kg·inch↔cm 변환 패널 | 국제상용파운드·국제인치 정의, 특송·배대지 부피계수 안내 (2026-12) |
 | 글자수 세기·바이트 계산기 | `/tools/char-counter/` | 공백 포함·제외 글자수, 한글 2바이트(EUC-KR 추정)·UTF-8 바이트, 단어·줄·문장 수, 200자 원고지 매수, 예상 읽기 시간, X(트위터) 가중치, 자주 쓴 단어, 제한 프리셋 21종(자소서 500~2,000자·1,000/2,000바이트·문자 SMS/LMS·스마트스토어 상품명 50자·유튜브·인스타·X·Threads·링크드인·핀터레스트·직접 입력) + 남은 글자·초과 판정 | 네이버 쇼핑 SEO 가이드·X·YouTube·Meta 공개 문서 (2026-12) |
 | 이미지 용량 줄이기·포맷 변환기 | `/tools/image-converter/` | JPG·PNG·WebP 변환, 최대 가로/세로 조정(비율 유지), 품질 조절, JPG 배경색 합성, 여러 장 일괄 변환, 개별 다운로드, ZIP 전체 다운로드 — **100% 브라우저 Canvas 처리, 서버 업로드 없음** | 브라우저 표준 기능 |
 
@@ -30,7 +32,7 @@
 ## 2. SEO·수익화 요소
 
 - 페이지마다: `<title>`, meta description, canonical, Open Graph·Twitter 카드, `theme-color`, favicon, `lang="ko"`
-- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 5종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 4편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
+- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 9종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 4편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
 - 각 도구 페이지에 사용 방법, 계산식·원리, 표, FAQ(6~8문항), 관련 도구, 면책 안내를 넣어 AdSense 콘텐츠 요건을 충족하도록 작성
 - AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 승인 전에는 점선 안내 박스만 보이고 **광고 스크립트·외부 요청은 0건**
 - `assets/js/ads.js` + `assets/js/site-config.js`: `adsEnabled: true` 와 게시자 ID·슬롯 ID를 넣으면 해당 자리에 `<ins class="adsbygoogle">`가 자동 삽입
@@ -49,6 +51,8 @@ webtool-hub/
 │  ├─ percent-calculator/index.html
 │  ├─ vat-calculator/index.html
 │  ├─ loan-calculator/index.html
+│  ├─ salary-calculator/index.html
+│  ├─ shipping-weight-calculator/index.html
 │  ├─ char-counter/index.html
 │  └─ image-converter/index.html
 ├─ guides/                          # 정보성 가이드 4편 (각 index.html)
@@ -67,6 +71,8 @@ webtool-hub/
 │  │  ├─ percent.js                 # 퍼센트·할인율 5가지 모드 계산 로직 + 화면
 │  │  ├─ vat.js                     # 부가세(10%)·신고 납부세액·간이과세 계산 로직 + 화면
 │  │  ├─ loan.js                    # 대출 상환(원리금균등·원금균등·만기일시) 계산·스케줄 + 화면
+│  │  ├─ salary.js                  # 연봉·월급 실수령액(4대보험·근로소득세) 계산 + 화면
+│  │  ├─ shippingweight.js          # 배대지 부피무게(÷5000·÷6000)·해외배송비·단위 변환 + 화면
 │  │  ├─ charcounter.js             # 글자수·바이트 로직 + 제한 프리셋 + 화면
 │  │  └─ image.js                   # 이미지 변환·ZIP 생성 + 화면
 │  └─ img/                          # apple-touch-icon.png, favicon-32.png, og/*.png
@@ -170,6 +176,8 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 | 부가세율·간이과세 부가가치율·면제 기준 | `assets/js/vat.js` | `VAT_RATE`(10)·`VALUE_RATES`(15~40)·`SIMPLIFIED_EXEMPTION`(48,000,000)·`SIMPLIFIED_PURCHASE_RATE`(0.5) |
 | 부가세 신고 일정·기준 표·FAQ·JSON-LD | `tools/vat-calculator/index.html` | '부가세 기준 요약' 표, FAQ, `application/ld+json` |
 | 대출 계산식·상환 방식 | `assets/js/loan.js` · `tools/loan-calculator/index.html` | `equalPayment`·`equalPrincipal`·`bullet`·`schedule` / 계산식 표·FAQ·JSON-LD |
+| 실수령액 요율·세액공제·기준표 | `assets/js/salary.js` · `tools/salary-calculator/index.html` | `RATES`(4.75·3.595·13.14·0.9), `PENSION_MIN`·`PENSION_MAX`, `BRACKETS`, `earnedCreditLimit`, `childMonthlyCredit` / 연봉 구간표·FAQ·JSON-LD |
+| 부피계수·단위 환산 | `assets/js/shippingweight.js` · `tools/shipping-weight-calculator/index.html` | `DIVISOR_5000`·`DIVISOR_6000`, `LB_TO_KG`, `INCH_TO_CM`, `compute` / 계산식 표·FAQ·JSON-LD |
 | 가이드의 기준·표 | `guides/*/index.html` | 본문 표와 FAQ·JSON-LD (도구 페이지 기준과 함께 갱신) |
 | 글자수 제한 프리셋 | `assets/js/charcounter.js` | `PRESETS` 배열(제한 값·세는 기준·안내 문구), `LIMIT_MODES` |
 | 글자수 페이지의 `<select>` 옵션 | `tools/char-counter/index.html` | `<select id="limit-preset">` (id와 표시 이름을 `PRESETS`와 일치시킬 것) |
@@ -189,6 +197,10 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 - 네이버 쇼핑 안전거래센터 — 쇼핑 상품검색 SEO 가이드(상품명 50자 이내 권장) <https://safety.shopping.naver.com/operation/usage/store/seoguide>
 - X 개발자 문서(twitter-text 가중치: 한글 2·링크 23, 280 한도) · YouTube 고객센터(제목 100자·설명 5,000자) · Meta 개발자 문서(인스타그램 캡션 2,200자)
 - 인크루트 글자수세기 안내(EUC-KR 한글 2바이트 기준) <https://lab.incruit.com/tools/text>
+- 국민연금공단 4대보험 안내(2026년 국민연금 9.5%·근로자 4.75%, 기준소득월액 41만~659만 원) <https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=MN24001131>
+- 국민건강보험공단 2026년도 보험료율 인상 안내(건강보험 7.19%·근로자 3.595%, 장기요양 0.9448%) <https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do> · 4대사회보험 정보연계센터 모의계산 <https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do>
+- 국세청 2026년 연말정산 신고안내(근로소득세액공제 55%·30%, 한도 74·66·50·20만 원, 자녀세액공제 25·55·95만 원) · 소득세법 제12조·제47조·제50조·제55조·제59조·제59조의2, 시행령 별표2
+- 국제상용파운드 1 lb = 0.45359237 kg · 국제인치 1 inch = 2.54 cm 정의
 
 ## 9. 자동 검증
 
@@ -198,14 +210,16 @@ python -m playwright install chromium
 python3 tests/verify_site.py
 ```
 
-검증 항목(총 781개 체크):
+검증 항목(총 934개 체크):
 
-1. **정적 페이지 14개**(홈·도구 5·가이드 4·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
+1. **정적 페이지 17개**(홈·도구 9·가이드 4·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
 2. **관부가세 계산기** — 문서 예시(250+20, 1400원, 13% → 91,854원 / 469,854원), $150·$200 경계(면세/과세), 미국 $200.01, 목록통관 불가($150 기준), 건강기능식품 자동 기준, 한미 FTA(관세 0%·부가세 42,000원), 서적(부가세 면제), IT 0%, 직접 입력 20%(448,000원), 200만원 초과 경고, 오류 처리, 초기화, 순수 함수 288케이스 독립 구현 대조
 3. **판매 수수료 계산기** — 기본 프리셋(수수료 6,630·정산 93,370·순이익 30,370·마진 30.4%·목표가 85,900), 배송비 포함, 번개장터 일반 6%, 크림 Level 1 20만원 → 정산 184,050원, eBay 14.7%, 직접 수정→‘직접 입력’ 전환, 목표 마진 95% 계산 불가, 음수 마진, 오류, 초기화, 프리셋·옵션 일치, 순수 함수 360케이스 대조
 4. **퍼센트·할인율 계산기** — 기본 할인가(59,000원 30% → 41,300원), 추가 할인, X%·증감률·비율 역산·목표 마진 판매가 5모드 전환, 오류 처리, 예시 넣기·초기화, 모드 옵션 일치, 순수 함수 124케이스 독립 구현 대조
 4-1. **부가세 계산기** — 공급가액 1,000,000원 → 부가세 100,000원·합계 1,100,000원, 합계 33,000원 → 공급가액 30,000원, 일반과세자 납부세액 1,800,000원·환급세액 전환, 간이과세자(소매업 15%) 850,000원·부가가치율 40% 전환·공급대가 4,000만 원 면제, 오류·예시·초기화·옵션 일치, 순수 함수 187케이스 독립 구현 대조
 4-2. **대출 이자 계산기** — 1억 원·연 4.5%·30년 원리금균등 월 506,685원·총 이자 82,406,712원, 원금균등(첫 달 652,778원·총 이자 67,687,500원), 만기일시(월 375,000원·총 이자 135,000,000원), 상환 스케줄 360회차·전체 보기 토글, 금리 0%·기간 단위(년/개월), 오류·예시·초기화, 순수 함수 135케이스 대조·스케줄 정합성(원금·이자 합계, 마지막 잔액 0)
+4-3. **연봉·월급 실수령액 계산기** — 연봉 4,000만 원·식대 20만 원·가족 1명 → 월 실수령액 2,884,982원(국민연금 148,830원·건강보험 112,640원·장기요양 14,800원·고용보험 28,200원·근로소득세 130,801원·지방소득세 13,080원), 월급 모드 330만 원, 비과세 0·가족 3·자녀 2, 가족 수 < 자녀 수 오류, 오류 5종, 예시·초기화, 연봉 구간표 일치, 순수 함수 10케이스 독립 구현 대조
+4-4. **배대지 부피무게·해외배송비 계산기** — 40×30×20 cm·1.2 kg → ÷5000 4.8 kg(청구 5 kg·75,000원)·÷6000 4.0 kg(청구 4 kg·60,000원), 실무게 우세(5 kg), 단가·기본료·올림 단위, inch·lb 입력(20×10×8 inch·5 lb), 오류 6종, lb↔kg·inch↔cm 변환 패널, 순수 함수 7케이스 독립 구현 대조
 5. **글자수·바이트 계산기** — 문서 예시(25자/21자/39B/53B), 프리셋 전환(스마트스토어 50자 → 60자 초과 배지·진행 막대), 직접 입력 전환·세는 기준 변경, 1,000바이트·X 가중치 프리셋, 예시 넣기·초기화, 자주 쓴 단어, 줄바꿈·공백 처리, 제한 값 오류, 프리셋·옵션 일치, 순수 함수 24케이스 + 제한 평가 25케이스 독립 구현 대조
 6. **이미지 변환기** — PNG(투명) 1200×800·JPG 2000×1500 업로드 → WebP 70%·가로 1000px 변환(1000×667 / 1000×750, 용량 감소), 개별 다운로드 파일을 Pillow로 다시 열어 형식·크기 확인, ZIP 다운로드(무결성·파일명·내용), JPG 전환 시 투명 영역 배경색(#ff0000) 합성·원본 크기 복원, PNG 전환(품질 슬라이더 비활성), ZIP 중복 파일명 `(2)` 처리, 비이미지 파일 오류 표시, 개별 제거·목록 비우기, `buildZip`·`targetSize` 단위 확인
 7. **모바일(390px)** — 메뉴 버튼 표시/토글/Escape 닫기, 가로 스크롤 없음

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>배대지 부피무게·해외배송비 계산기 (÷5000·÷6000, lb↔kg 변환) | 모아툴</title>
+  <meta name="description" content="가로×세로×높이(cm)와 실무게(kg)를 넣으면 항공 특송 부피무게(÷5000)와 일부 특송·배대지 기준(÷6000)을 동시에 비교해 적용 무게와 예상 해외배송비를 계산합니다. lb↔kg·inch↔cm 변환도 무료로.">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/shipping-weight-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="배대지 부피무게·해외배송비 계산기 | 모아툴">
+  <meta property="og:description" content="부피무게 ÷5000·÷6000 동시 비교, 실무게와 부피무게 중 적용 무게 판정, 예상 해외배송비와 lb↔kg·inch↔cm 변환을 한 화면에서.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/shipping-weight-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-shipping.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="배대지 부피무게·해외배송비 계산기 | 모아툴">
+  <meta name="twitter:description" content="가로×세로×높이 ÷5000·÷6000 부피무게와 실무게를 비교해 적용 무게와 예상 배송비를 즉시 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-shipping.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/shipping-weight-calculator/#app",
+        "name": "배대지 부피무게·해외배송비 계산기",
+        "url": "https://phj1212ky.github.io/tools/shipping-weight-calculator/",
+        "description": "가로·세로·높이(cm)와 실무게(kg)를 입력하면 항공 특송 부피무게(÷5000)와 일부 특송·배대지 기준(÷6000)을 동시에 비교하고, 실무게와 부피무게 중 큰 값을 적용 무게로 판정해 예상 해외배송비를 계산하는 무료 계산기입니다.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "부피무게 ÷5000·÷6000 두 기준 동시 비교",
+          "실무게와 부피무게 중 큰 값(적용 무게) 자동 판정",
+          "청구 무게 올림 단위(0.1·0.5·1 kg) 반영 예상 배송비 계산",
+          "cm·inch, kg·lb 입력 단위 변환",
+          "lb↔kg, inch↔cm 단위 변환 계산"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "배대지 부피무게·해외배송비 계산기", "item": "https://phj1212ky.github.io/tools/shipping-weight-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "부피무게(체적중량)는 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "부피무게(kg) = 가로(cm) × 세로(cm) × 높이(cm) ÷ 부피계수입니다. 부피계수는 항공 특송에서 주로 ÷5000을 쓰고, 일부 특송사·배대지는 ÷6000을 쓰기도 합니다. 예를 들어 40×30×20 cm 상자의 부피는 24,000 cm³로 ÷5000이면 4.8 kg, ÷6000이면 4.0 kg입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "실무게와 부피무게 중 무엇으로 배송비를 내나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "일반적으로 둘 중 큰 값을 적용 무게로 봅니다. 실무게가 1.2 kg이고 부피무게가 4.8 kg이면 부피무게 4.8 kg이 적용 무게가 됩니다. 반대로 실무게가 5 kg이면 실무게 5 kg이 적용 무게입니다. 이 계산기는 두 값을 비교해 어느 쪽이 적용되는지 자동으로 판정합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "÷5000과 ÷6000은 무엇이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "같은 상자라도 부피계수가 클수록 부피무게가 작아집니다. 24,000 cm³ 기준으로 ÷5000은 4.8 kg, ÷6000은 4.0 kg입니다. ÷6000 기준을 쓰는 배대지·특송사를 이용하면 부피가 큰 가벼운 짐의 배송비가 더 낮게 나올 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "배송비는 어떻게 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "예상 배송비 = 기본료 + 청구 무게 × kg당 단가입니다. 배대지는 보통 0.5 kg 또는 1 kg 단위로 올림해 청구하므로, 계산기에서 올림 단위를 고르면 적용 무게를 그 단위로 올린 청구 무게로 배송비를 계산합니다. 실제 요금은 배대지 요금표에 따라 다릅니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "인치(inch)와 파운드(lb)로 입력해도 계산되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 길이 단위를 inch, 무게 단위를 lb로 고르면 cm·kg으로 환산해 같은 방식으로 계산합니다. 1 inch는 2.54 cm, 1 lb는 0.45359237 kg입니다. 페이지 아래 단위 변환 패널에서는 lb↔kg, inch↔cm를 바로 변환할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "해외직구·구매대행 셀러가 부피무게를 줄이는 방법은 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "가장 큰 효과는 상자 크기를 줄이는 것입니다. 부피는 가로×세로×높이에 비례하므로 한 변이라도 몇 cm 줄이면 부피무게가 크게 낮아집니다. 여유 공간을 줄여 재포장을 요청하거나, 카드·소형 물품은 작은 박스로 합배송하고, 실무게보다 부피무게가 커지지 않도록 완충재를 과하게 넣지 않는 것이 좋습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 치수와 무게가 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/shippingweight.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../salary-calculator/">연봉 실수령액 계산기</a></li>
+          <li><a href="./" aria-current="page">부피무게 계산기</a></li>
+          <li><a href="../char-counter/">글자수 계산기</a></li>
+          <li><a href="../image-converter/">이미지 변환기</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">배대지 부피무게·해외배송비 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>배대지 부피무게·해외배송비 계산기</h1>
+      <p class="tool-lead">가로×세로×높이(cm)와 실무게(kg)를 넣으면 항공 특송 부피무게(<strong>÷5000</strong>)와 일부 특송·배대지 기준(<strong>÷6000</strong>)을 동시에 비교하고, 실무게와 부피무게 중 큰 값인 <strong>적용 무게</strong>를 자동 판정합니다. kg당 단가와 올림 단위를 넣으면 예상 해외배송비까지 계산합니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>부피무게 ÷5000 · ÷6000 · 적용 무게 판정 · lb↔kg 변환</span>
+        <span>브라우저에서만 계산 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="배대지 부피무게·해외배송비 계산기">
+      <form class="calc-form" id="ship-form" novalidate>
+        <h2>상자 치수·무게 입력</h2>
+
+        <div class="field">
+          <label for="ship-dim-unit">길이 단위</label>
+          <select class="input" id="ship-dim-unit" name="ship-dim-unit">
+            <option value="cm" selected>cm (센티미터)</option>
+            <option value="inch">inch (인치 · 1 inch = 2.54 cm)</option>
+          </select>
+          <span class="hint">가로·세로·높이를 입력할 때의 단위입니다. 결과는 cm로도 환산해 보여 줍니다.</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="ship-length">가로</label>
+            <input class="input" type="number" id="ship-length" name="ship-length" inputmode="decimal" min="0" step="0.1" value="40" autocomplete="off">
+            <span class="hint">예: 40 cm</span>
+          </div>
+          <div class="field">
+            <label for="ship-width">세로</label>
+            <input class="input" type="number" id="ship-width" name="ship-width" inputmode="decimal" min="0" step="0.1" value="30" autocomplete="off">
+            <span class="hint">예: 30 cm</span>
+          </div>
+          <div class="field">
+            <label for="ship-height">높이</label>
+            <input class="input" type="number" id="ship-height" name="ship-height" inputmode="decimal" min="0" step="0.1" value="20" autocomplete="off">
+            <span class="hint">예: 20 cm</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ship-weight-unit">무게 단위</label>
+          <select class="input" id="ship-weight-unit" name="ship-weight-unit">
+            <option value="kg" selected>kg (킬로그램)</option>
+            <option value="lb">lb (파운드 · 1 lb = 0.45359237 kg)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ship-weight">실무게 (실제 무게)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="ship-weight" name="ship-weight" inputmode="decimal" min="0" step="0.01" value="1.2" autocomplete="off">
+            <span class="unit" id="ship-weight-unit-label">kg</span>
+          </div>
+          <span class="hint">저울로 잰 실제 무게. 예: 1.2 kg</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="ship-rate">kg당 배송 단가 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="ship-rate" name="ship-rate" inputmode="numeric" min="0" step="100" value="15000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">이용하는 배대지·특송사 요금표의 kg당 단가. 예: 15,000원/kg</span>
+          </div>
+          <div class="field">
+            <label for="ship-base-fee">기본료 (원)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="ship-base-fee" name="ship-base-fee" inputmode="numeric" min="0" step="100" value="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">건당 기본료가 있으면 입력. 없으면 0</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ship-step">청구 무게 올림 단위</label>
+          <select class="input" id="ship-step" name="ship-step">
+            <option value="0.5" selected>0.5 kg 단위로 올림 (배대지에서 흔함)</option>
+            <option value="0.1">0.1 kg 단위로 올림</option>
+            <option value="1">1 kg 단위로 올림</option>
+            <option value="0">올림 없음 (계산값 그대로)</option>
+          </select>
+          <span class="hint">적용 무게를 이 단위로 올린 뒤 배송비를 계산합니다.</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="ship-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="ship-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="ship-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="ship-result">
+          <p class="muted">치수와 실무게를 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="conv-title">
+      <div class="panel">
+        <h2 id="conv-title">단위 변환 — lb ↔ kg, inch ↔ cm</h2>
+        <p class="section-lead">해외 사이트·특송사에서 파운드(lb)나 인치(inch)로 안내받았을 때 바로 환산해 보세요. 한쪽 칸에 입력하면 다른 쪽이 즉시 바뀝니다.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="conv-kg">무게 (kg)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="conv-kg" inputmode="decimal" min="0" step="any" value="1" autocomplete="off">
+              <span class="unit">kg</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="conv-lb">무게 (lb)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="conv-lb" inputmode="decimal" min="0" step="any" value="2.205" autocomplete="off">
+              <span class="unit">lb</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="conv-cm">길이 (cm)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="conv-cm" inputmode="decimal" min="0" step="any" value="2.54" autocomplete="off">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="conv-inch">길이 (inch)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="conv-inch" inputmode="decimal" min="0" step="any" value="1" autocomplete="off">
+              <span class="unit">inch</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint">1 lb = 0.45359237 kg · 1 kg ≈ 2.20462 lb · 1 inch = 2.54 cm · 1 cm ≈ 0.3937 inch</p>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li>상자의 <strong>가로·세로·높이</strong>를 입력합니다. 해외 사이트 규격이 인치라면 <strong>길이 단위</strong>를 inch로 바꿔 입력하세요.</li>
+          <li><strong>실무게</strong>를 입력합니다. 파운드라면 <strong>무게 단위</strong>를 lb로 바꿉니다.</li>
+          <li>이용하는 배대지·특송사의 <strong>kg당 배송 단가</strong>와 <strong>기본료</strong>, <strong>올림 단위</strong>를 고릅니다.</li>
+          <li>결과에서 <strong>÷5000</strong>과 <strong>÷6000</strong> 두 기준의 부피무게, 적용 무게, 판정(부피무게 적용 / 실무게 적용), 청구 무게, 예상 배송비를 비교합니다.</li>
+          <li>입력하는 즉시 결과가 갱신되며, <strong>결과 복사</strong>로 두 기준의 비교 내용을 클립보드에 복사할 수 있습니다.</li>
+        </ol>
+
+        <h2>계산식</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">계산식</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>부피무게 (÷5000)</td>
+                <td>가로(cm) × 세로(cm) × 높이(cm) ÷ 5000</td>
+                <td>40 × 30 × 20 ÷ 5000 = 4.8 kg</td>
+              </tr>
+              <tr>
+                <td>부피무게 (÷6000)</td>
+                <td>가로(cm) × 세로(cm) × 높이(cm) ÷ 6000</td>
+                <td>40 × 30 × 20 ÷ 6000 = 4.0 kg</td>
+              </tr>
+              <tr>
+                <td>적용 무게</td>
+                <td>max(실무게, 부피무게)</td>
+                <td>max(1.2 kg, 4.8 kg) = 4.8 kg → 부피무게 적용</td>
+              </tr>
+              <tr>
+                <td>청구 무게</td>
+                <td>적용 무게를 올림 단위로 올림</td>
+                <td>4.8 kg → 0.5 kg 올림 → 5.0 kg</td>
+              </tr>
+              <tr>
+                <td>예상 배송비</td>
+                <td>기본료 + 청구 무게 × kg당 단가</td>
+                <td>0 + 5.0 kg × 15,000원 = 75,000원</td>
+              </tr>
+              <tr>
+                <td>단위 변환</td>
+                <td>1 inch = 2.54 cm · 1 lb = 0.45359237 kg</td>
+                <td>20 inch = 50.8 cm · 10 lb = 4.536 kg</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>부피계수(÷5000·÷6000) 기준 요약</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">부피계수</th>
+                <th scope="col">주로 쓰는 곳</th>
+                <th scope="col">24,000 cm³ 상자 기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>÷5000</td><td>항공 특송(EMS·DHL·FedEx 등)에서 널리 쓰는 기준</td><td>4.8 kg</td></tr>
+              <tr><td>÷6000</td><td>일부 특송사·배대지·항공 화물 요금 기준</td><td>4.0 kg</td></tr>
+              <tr><td>배대지 자체 기준</td><td>배대지마다 부피계수·올림 단위·요금표가 다를 수 있음</td><td>요금표 확인 필요</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>자주 쓰는 단위 변환 표</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">원래 단위</th>
+                <th scope="col">변환</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 lb</td><td>0.45359237 kg</td><td>10 lb = 4.536 kg</td></tr>
+              <tr><td>1 kg</td><td>≈ 2.20462 lb</td><td>5 kg ≈ 11.023 lb</td></tr>
+              <tr><td>1 inch</td><td>2.54 cm</td><td>20 inch = 50.8 cm</td></tr>
+              <tr><td>1 cm</td><td>≈ 0.3937 inch</td><td>50 cm ≈ 19.685 inch</td></tr>
+              <tr><td>1 ft</td><td>30.48 cm</td><td>2 ft = 60.96 cm</td></tr>
+              <tr><td>1 oz</td><td>28.3495 g</td><td>16 oz = 1 lb ≈ 453.6 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>해외직구·구매대행 셀러용 부피무게 팁</h3>
+        <ul>
+          <li><strong>상자 크기를 먼저 줄이세요.</strong> 부피무게는 가로×세로×높이에 비례합니다. 40×30×20 cm(4.8 kg) 상자를 35×25×15 cm로 줄이면 13,125 cm³ ÷ 5000 = 2.63 kg으로 절반 가까이 낮아집니다.</li>
+          <li><strong>부피계수 ÷6000 배대지를 비교하세요.</strong> 같은 상자라도 ÷6000 기준이면 4.8 kg → 4.0 kg으로 약 17% 가벼워집니다. 부피가 큰 가벼운 물품(피규어·카드·완구 박스)은 특히 차이가 큽니다.</li>
+          <li><strong>완충재·빈 공간을 줄이세요.</strong> 뽁뽁이를 크게 감아 상자만 키우면 실무게는 그대로인데 부피무게가 커집니다.</li>
+          <li><strong>합배송은 부피 합계로 봅니다.</strong> 작은 상자 여러 개를 한 큰 상자에 넣으면 실무게보다 부피무게가 급격히 커질 수 있으니, 각 상자 부피 합과 합배송 상자 부피를 비교해 보세요.</li>
+          <li><strong>올림 단위를 확인하세요.</strong> 4.8 kg이 0.5 kg 올림이면 5.0 kg, 1 kg 올림이면 5.0 kg입니다. 4.1 kg처럼 경계에 가까우면 0.5 kg 올림에서 4.5 kg이 되어 차이가 납니다.</li>
+          <li><strong>단가·기본료는 요금표로 확인하세요.</strong> 여기서는 입력한 kg당 단가와 기본료로 계산한 참고용 예상액입니다. 통관·부가세·배송 보험료 등은 별도입니다.</li>
+        </ul>
+
+        <h3>주의할 점</h3>
+        <ul>
+          <li>배대지·특송사마다 부피계수(÷5000·÷6000·다른 값), 올림 단위, 최소 청구 무게, 요금표가 다릅니다. 실제 청구액은 이용하는 배대지의 요금 안내를 확인하세요.</li>
+          <li>계산기에서 부피무게는 소수 셋째 자리까지 표시하고, 예상 배송비는 원 단위로 반올림합니다.</li>
+          <li>국민연금·건강보험 등과 무관한 배송비 계산 도구이며, 수입 관세·부가세는 <a href="../customs-calculator/">해외직구 관부가세 계산기</a>에서 따로 확인하세요.</li>
+        </ul>
+
+        <p class="small muted">기준 확인: 2026년 12월 · 참고: 1 lb = 0.45359237 kg(국제상용파운드 정의), 1 inch = 2.54 cm(국제인치 정의), 특송사·배대지 공개 부피계수 안내</p>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>부피무게(체적중량)는 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>부피무게(kg) = 가로(cm) × 세로(cm) × 높이(cm) ÷ 부피계수입니다. 부피계수는 항공 특송에서 주로 ÷5000을 쓰고, 일부 특송사·배대지는 ÷6000을 쓰기도 합니다. 예를 들어 40×30×20 cm 상자의 부피는 24,000 cm³로 ÷5000이면 4.8 kg, ÷6000이면 4.0 kg입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>실무게와 부피무게 중 무엇으로 배송비를 내나요?</summary>
+            <div class="faq-answer">
+              <p>일반적으로 둘 중 큰 값을 적용 무게로 봅니다. 실무게가 1.2 kg이고 부피무게가 4.8 kg이면 부피무게 4.8 kg이 적용 무게가 됩니다. 반대로 실무게가 5 kg이면 실무게 5 kg이 적용 무게입니다. 이 계산기는 두 값을 비교해 어느 쪽이 적용되는지 자동으로 판정합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>÷5000과 ÷6000은 무엇이 다른가요?</summary>
+            <div class="faq-answer">
+              <p>같은 상자라도 부피계수가 클수록 부피무게가 작아집니다. 24,000 cm³ 기준으로 ÷5000은 4.8 kg, ÷6000은 4.0 kg입니다. ÷6000 기준을 쓰는 배대지·특송사를 이용하면 부피가 큰 가벼운 짐의 배송비가 더 낮게 나올 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>배송비는 어떻게 계산되나요?</summary>
+            <div class="faq-answer">
+              <p>예상 배송비 = 기본료 + 청구 무게 × kg당 단가입니다. 배대지는 보통 0.5 kg 또는 1 kg 단위로 올림해 청구하므로, 계산기에서 올림 단위를 고르면 적용 무게를 그 단위로 올린 청구 무게로 배송비를 계산합니다. 실제 요금은 배대지 요금표에 따라 다릅니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>인치(inch)와 파운드(lb)로 입력해도 계산되나요?</summary>
+            <div class="faq-answer">
+              <p>네. 길이 단위를 inch, 무게 단위를 lb로 고르면 cm·kg으로 환산해 같은 방식으로 계산합니다. 1 inch는 2.54 cm, 1 lb는 0.45359237 kg입니다. 페이지 아래 단위 변환 패널에서는 lb↔kg, inch↔cm를 바로 변환할 수 있습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>해외직구·구매대행 셀러가 부피무게를 줄이는 방법은 무엇인가요?</summary>
+            <div class="faq-answer">
+              <p>가장 큰 효과는 상자 크기를 줄이는 것입니다. 부피는 가로×세로×높이에 비례하므로 한 변이라도 몇 cm 줄이면 부피무게가 크게 낮아집니다. 여유 공간을 줄여 재포장을 요청하거나, 카드·소형 물품은 작은 박스로 합배송하고, 실무게보다 부피무게가 커지지 않도록 완충재를 과하게 넣지 않는 것이 좋습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 치수와 무게가 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../customs-calculator/">
+          <strong>해외직구 관부가세 계산기</strong>
+          <span>면세 한도 초과 여부와 수입 관세·부가세를 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../fee-calculator/">
+          <strong>마켓 판매 수수료·순수익 계산기</strong>
+          <span>배송비를 뺀 순이익과 목표 마진 판매가를 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../percent-calculator/">
+          <strong>퍼센트·할인율 계산기</strong>
+          <span>배송비 인상률·할인가·증감률을 즉시 계산합니다.</span>
+        </a>
+        <a class="related-card" href="../salary-calculator/">
+          <strong>연봉·월급 실수령액 계산기</strong>
+          <span>4대보험·소득세 공제 후 월 실수령액을 계산해 보세요.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 계산기는 공개된 부피계수와 입력한 단가를 적용한 참고용 도구입니다. 실제 청구 무게와 배송비는 이용하는 배대지·특송사의 요금표와 실측에 따라 달라집니다.
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="./">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
