@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI·기초대사량(BMR)·일일 권장 칼로리 계산기 (아시아-태평양 기준) | 모아툴</title>
+  <meta name="description" content="키와 몸무게로 아시아-태평양 기준 BMI와 비만도(저체중·정상·과체중·비만)를 판정하고, Mifflin-St Jeor 기초대사량과 활동량 5단계 TDEE, 감량·유지·증량 칼로리와 단백질·탄수·지방 그램을 계산합니다.">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/bmi-calorie-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="BMI·기초대사량·일일 권장 칼로리 계산기 | 모아툴">
+  <meta property="og:description" content="170cm·65kg이면 BMI 22.5(정상), 기초대사량 1,568 kcal, 유지 칼로리 2,430 kcal. 감량·증량 목표와 단백질·탄수·지방 그램까지 바로 계산합니다.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/bmi-calorie-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-bmi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BMI·기초대사량·일일 권장 칼로리 계산기 | 모아툴">
+  <meta name="twitter:description" content="아시아-태평양 기준 BMI 판정, Mifflin-St Jeor 기초대사량, 활동량 5단계 TDEE, 목표 칼로리와 매크로를 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-bmi.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/bmi-calorie-calculator/#app",
+        "name": "BMI·기초대사량(BMR)·일일 권장 칼로리 계산기",
+        "url": "https://phj1212ky.github.io/tools/bmi-calorie-calculator/",
+        "description": "성별·나이·키·몸무게·활동량을 입력하면 아시아-태평양 기준 BMI와 비만도, Mifflin-St Jeor 기초대사량, 일일 총 소비 열량(TDEE), 감량·유지·증량 목표 칼로리와 권장 단백질·탄수화물·지방을 계산하는 무료 계산기입니다.",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "아시아-태평양 기준 BMI 계산과 비만도 판정",
+          "정상 체중 범위와 정상 범위까지 늘리거나 줄일 체중 계산",
+          "Mifflin-St Jeor 기초대사량(BMR) 계산",
+          "활동량 5단계 활동 계수로 일일 총 소비 열량(TDEE) 계산",
+          "감량·유지·증량 목표 칼로리와 단백질·탄수화물·지방 그램 계산"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "BMI·기초대사량·일일 권장 칼로리 계산기", "item": "https://phj1212ky.github.io/tools/bmi-calorie-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "BMI는 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BMI = 몸무게(kg) ÷ (키(m) × 키(m))입니다. 예를 들어 키 170cm·몸무게 65kg이면 65 ÷ (1.7 × 1.7) = 22.5로 아시아-태평양 기준 정상(18.5~23 미만)입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "아시아-태평양 기준 비만 판정은 어떻게 나누나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BMI 18.5 미만 저체중, 18.5~23 미만 정상, 23~25 미만 과체중(위험체중), 25~30 미만 비만 1단계, 30~35 미만 비만 2단계, 35 이상 비만 3단계입니다. 서양 기준(과체중 25 이상)보다 비만 문턱이 낮은 것이 아시아-태평양 기준의 특징이고, 25 이상의 1~3단계 구분은 대한비만학회 2021 기준입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "기초대사량(BMR)은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mifflin-St Jeor 공식을 씁니다. 남성은 10 × 몸무게(kg) + 6.25 × 키(cm) − 5 × 나이 + 5, 여성은 같은 계산에서 +5 대신 −161을 합니다. 예를 들어 30세 남성 170cm·65kg이면 650 + 1062.5 − 150 + 5 = 1,567.5 kcal입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "활동량 계수 5단계는 어떻게 고르나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "거의 운동하지 않는 좌식 생활 1.2, 가벼운 운동 주 1~3회 1.375, 보통 활동 주 3~5회 1.55, 활발한 운동 주 6~7회 1.725, 고강도 운동이나 육체노동 1.9입니다. 기초대사량에 이 계수를 곱한 값이 하루 총 소비 열량(TDEE)입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "감량할 때는 칼로리를 얼마나 줄여야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "흔히 하루 500 kcal 적자를 주는 '유지 칼로리 − 500 kcal'를 감량 목표로 씁니다. 주당 약 0.5kg(체지방 기준 약 3,850 kcal) 감량에 해당합니다. 이 계산기는 감량 목표가 남성 1,500 kcal, 여성 1,200 kcal 아래로 내려가지 않도록 제한합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "단백질·탄수화물·지방은 얼마씩 먹어야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "이 계산기는 단백질을 몸무게 1kg당 1.5g, 지방을 목표 칼로리의 25%(9 kcal/g), 탄수화물을 남은 칼로리(4 kcal/g)로 나눕니다. 몸무게 65kg·유지 2,430 kcal이면 단백질 98g, 지방 68g, 탄수화물 357g입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "BMI만 보면 안 되는 이유가 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BMI는 키와 몸무게만 쓰기 때문에 근육량이 많은 사람은 과체중·비만으로, 허리둘레가 큰 사람은 정상으로 나올 수 있습니다. 허리둘레·체지방률·혈압·혈당 같은 지표와 함께 보고, 질환이 있거나 약을 먹고 있다면 의사·영양사와 상담하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 값이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/bmi.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="../customs-calculator/">관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../salary-calculator/">연봉 실수령액 계산기</a></li>
+          <li><a href="../shipping-weight-calculator/">부피무게 계산기</a></li>
+          <li><a href="../char-counter/">글자수 계산기</a></li>
+          <li><a href="../image-converter/">이미지 변환기</a></li>
+          <li><a href="../real-estate-calculator/">복비 계산기</a></li>
+          <li><a href="./" aria-current="page">BMI 계산기</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">BMI·기초대사량·일일 권장 칼로리 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>BMI·기초대사량·일일 권장 칼로리 계산기</h1>
+      <p class="tool-lead">성별·나이·키·몸무게·활동량을 넣으면 아시아-태평양 기준 BMI와 비만도 판정, Mifflin-St Jeor 기초대사량(BMR), 활동량 5단계로 계산한 하루 총 소비 열량(TDEE), 감량·유지·증량 목표 칼로리와 단백질·탄수화물·지방 권장량을 바로 보여 줍니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>아시아-태평양 기준 · Mifflin-St Jeor · 활동량 5단계</span>
+        <span>브라우저에서만 계산 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="BMI·기초대사량·일일 권장 칼로리 계산기">
+      <form class="calc-form" id="bmi-form" novalidate>
+        <h2>신체 정보 입력</h2>
+
+        <div class="field">
+          <span class="field-label" id="bmi-gender-label">성별</span>
+          <div class="choices" role="radiogroup" aria-labelledby="bmi-gender-label">
+            <label class="choice">
+              <input type="radio" name="bmi-gender" value="male" checked>
+              남성
+            </label>
+            <label class="choice">
+              <input type="radio" name="bmi-gender" value="female">
+              여성
+            </label>
+          </div>
+          <span class="hint">기초대사량 공식의 상수(남 +5 · 여 −161)와 감량 최소 칼로리에 반영됩니다.</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="bmi-age">나이 (세)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="bmi-age" name="bmi-age" inputmode="numeric" min="10" max="120" step="1" value="30" autocomplete="off">
+              <span class="unit">세</span>
+            </div>
+            <span class="hint">만 나이 · 10~120세</span>
+          </div>
+          <div class="field">
+            <label for="bmi-height">키 (cm)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="bmi-height" name="bmi-height" inputmode="decimal" min="100" max="250" step="0.1" value="170" autocomplete="off">
+              <span class="unit">cm</span>
+            </div>
+            <span class="hint">예: 170 · 172.5</span>
+          </div>
+          <div class="field">
+            <label for="bmi-weight">몸무게 (kg)</label>
+            <div class="input-group">
+              <input class="input" type="number" id="bmi-weight" name="bmi-weight" inputmode="decimal" min="20" max="300" step="0.1" value="65" autocomplete="off">
+              <span class="unit">kg</span>
+            </div>
+            <span class="hint">예: 65 · 72.4</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bmi-activity">활동량 (하루 활동 계수)</label>
+          <select class="input" id="bmi-activity" name="bmi-activity">
+            <option value="sedentary">거의 없음 — 좌식 생활·운동 안 함 (×1.2)</option>
+            <option value="light">가벼운 운동 — 주 1~3회 (×1.375)</option>
+            <option value="moderate" selected>보통 활동 — 주 3~5회 (×1.55)</option>
+            <option value="active">활발한 운동 — 주 6~7회 (×1.725)</option>
+            <option value="very-active">매우 활발 — 고강도 운동·육체노동 (×1.9)</option>
+          </select>
+          <span class="hint">기초대사량에 곱해 하루 총 소비 열량(TDEE)을 구합니다.</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="bmi-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="bmi-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="bmi-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="bmi-result">
+          <p class="muted">성별·나이·키·몸무게를 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>성별</strong>을 고르고 <strong>나이·키·몸무게</strong>를 입력합니다. 숫자만 넣으면 소수점까지 받습니다.</li>
+          <li><strong>활동량</strong>에서 하루 평균 활동에 가까운 단계(×1.2~×1.9)를 고릅니다.</li>
+          <li>입력하는 즉시 BMI와 비만도 판정, 정상 체중 범위, 기초대사량(BMR), 하루 총 소비 열량(TDEE)이 표시됩니다.</li>
+          <li>표에서 <strong>유지·감량·증량</strong> 목표 칼로리와 각 목표의 단백질·탄수화물·지방 그램을 확인합니다.</li>
+          <li><strong>예시 넣기</strong>는 30세 남성 170cm·65kg·보통 활동 조건을 채우고, <strong>초기화</strong>는 처음 상태로 되돌립니다.</li>
+          <li><strong>결과 복사</strong>를 누르면 계산 결과 요약을 클립보드에 복사합니다.</li>
+        </ol>
+
+        <h2>아시아-태평양 기준 BMI 판정표</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">BMI (kg/㎡)</th>
+                <th scope="col">판정</th>
+                <th scope="col">키 170cm 기준 몸무게</th>
+                <th scope="col">비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>18.5 미만</td>
+                <td>저체중</td>
+                <td>53.5kg 미만</td>
+                <td>아시아-태평양 기준</td>
+              </tr>
+              <tr>
+                <td>18.5 ~ 23 미만</td>
+                <td>정상</td>
+                <td>53.5 ~ 66.2kg</td>
+                <td>아시아-태평양 기준</td>
+              </tr>
+              <tr>
+                <td>23 ~ 25 미만</td>
+                <td>과체중 (위험체중)</td>
+                <td>66.2 ~ 72.3kg</td>
+                <td>아시아-태평양 기준</td>
+              </tr>
+              <tr>
+                <td>25 ~ 30 미만</td>
+                <td>비만 1단계</td>
+                <td>72.3 ~ 86.7kg</td>
+                <td>대한비만학회 2021</td>
+              </tr>
+              <tr>
+                <td>30 ~ 35 미만</td>
+                <td>비만 2단계</td>
+                <td>86.7 ~ 101.2kg</td>
+                <td>대한비만학회 2021</td>
+              </tr>
+              <tr>
+                <td>35 이상</td>
+                <td>비만 3단계</td>
+                <td>101.2kg 이상</td>
+                <td>대한비만학회 2021</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>서양(WHO) 기준은 과체중을 25 이상, 비만을 30 이상으로 보지만, 아시아-태평양 기준은 같은 BMI에서도 당뇨·심혈관질환 위험이 높아 과체중을 <strong>23 이상</strong>, 비만을 <strong>25 이상</strong>으로 낮춰 판정합니다.</p>
+
+        <h2>계산식</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">계산식</th>
+                <th scope="col">예시 (30세 남성 170cm·65kg·보통 활동)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BMI</td>
+                <td>몸무게(kg) ÷ (키(m) × 키(m))</td>
+                <td>65 ÷ 1.7² = 22.5 → 정상</td>
+              </tr>
+              <tr>
+                <td>정상 체중 범위</td>
+                <td>18.5 × 키(m)² ~ 22.9 × 키(m)²</td>
+                <td>53.5 ~ 66.2kg</td>
+              </tr>
+              <tr>
+                <td>기초대사량 (BMR)</td>
+                <td>남성 10×몸무게 + 6.25×키 − 5×나이 + 5<br>여성 10×몸무게 + 6.25×키 − 5×나이 − 161 (Mifflin-St Jeor)</td>
+                <td>650 + 1062.5 − 150 + 5 = 1,568 kcal</td>
+              </tr>
+              <tr>
+                <td>활동 계수 (5단계)</td>
+                <td>1.2 · 1.375 · 1.55 · 1.725 · 1.9</td>
+                <td>보통 활동 → ×1.55</td>
+              </tr>
+              <tr>
+                <td>일일 유지 칼로리 (TDEE)</td>
+                <td>기초대사량 × 활동 계수</td>
+                <td>1,567.5 × 1.55 = 2,430 kcal</td>
+              </tr>
+              <tr>
+                <td>감량 · 증량 목표</td>
+                <td>유지 − 500 kcal · 유지 + 500 kcal (감량은 남 1,500·여 1,200 kcal 하한)</td>
+                <td>감량 1,930 kcal · 증량 2,930 kcal</td>
+              </tr>
+              <tr>
+                <td>권장 매크로</td>
+                <td>단백질 = 몸무게 × 1.5g · 지방 = 목표 칼로리 × 25% ÷ 9 · 탄수화물 = 나머지 ÷ 4</td>
+                <td>유지 기준 단백질 98g · 지방 68g · 탄수화물 357g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>활동량 5단계 고르기</h3>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">기준</th>
+                <th scope="col">계수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>거의 없음</td>
+                <td>사무·좌식 생활, 운동 안 함</td>
+                <td>1.2</td>
+              </tr>
+              <tr>
+                <td>가벼운 운동</td>
+                <td>주 1~3회 가벼운 운동·걷기</td>
+                <td>1.375</td>
+              </tr>
+              <tr>
+                <td>보통 활동</td>
+                <td>주 3~5회 중간 강도 운동</td>
+                <td>1.55</td>
+              </tr>
+              <tr>
+                <td>활발한 운동</td>
+                <td>주 6~7회 운동</td>
+                <td>1.725</td>
+              </tr>
+              <tr>
+                <td>매우 활발</td>
+                <td>하루 2회 고강도 훈련·육체노동</td>
+                <td>1.9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>주의할 점</h3>
+        <ul>
+          <li>BMI는 키와 몸무게만으로 계산하므로 근육량이 많은 사람은 과체중·비만으로, 허리둘레가 큰 사람은 정상으로 나올 수 있습니다. 허리둘레·체지방률을 함께 보세요.</li>
+          <li>Mifflin-St Jeor 공식은 일반 성인 기준입니다. 임신·수유 중이거나 성장기 어린이, 질환이 있거나 약을 복용 중이라면 의사·영양사와 상담하세요.</li>
+          <li>주당 0.5kg 안팎의 완만한 감량이 유지에 유리하며, 감량 목표가 하한(남 1,500·여 1,200 kcal)에 걸린 경우 더 줄이지 않았습니다.</li>
+          <li>권장 매크로는 단백질 1.5g/kg·지방 25%·탄수화물 나머지라는 단순 기준입니다. 운동 목적이나 질환에 따라 달라질 수 있습니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>BMI는 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>BMI = 몸무게(kg) ÷ (키(m) × 키(m))입니다. 예를 들어 키 170cm·몸무게 65kg이면 65 ÷ (1.7 × 1.7) = 22.5로 아시아-태평양 기준 정상(18.5~23 미만)입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>아시아-태평양 기준 비만 판정은 어떻게 나누나요?</summary>
+            <div class="faq-answer">
+              <p>BMI 18.5 미만 저체중, 18.5~23 미만 정상, 23~25 미만 과체중(위험체중), 25~30 미만 비만 1단계, 30~35 미만 비만 2단계, 35 이상 비만 3단계입니다. 서양 기준(과체중 25 이상)보다 비만 문턱이 낮은 것이 아시아-태평양 기준의 특징이고, 25 이상의 1~3단계 구분은 대한비만학회 2021 기준입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>기초대사량(BMR)은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>Mifflin-St Jeor 공식을 씁니다. 남성은 10 × 몸무게(kg) + 6.25 × 키(cm) − 5 × 나이 + 5, 여성은 같은 계산에서 +5 대신 −161을 합니다. 예를 들어 30세 남성 170cm·65kg이면 650 + 1062.5 − 150 + 5 = 1,567.5 kcal입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>활동량 계수 5단계는 어떻게 고르나요?</summary>
+            <div class="faq-answer">
+              <p>거의 운동하지 않는 좌식 생활 1.2, 가벼운 운동 주 1~3회 1.375, 보통 활동 주 3~5회 1.55, 활발한 운동 주 6~7회 1.725, 고강도 운동이나 육체노동 1.9입니다. 기초대사량에 이 계수를 곱한 값이 하루 총 소비 열량(TDEE)입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>감량할 때는 칼로리를 얼마나 줄여야 하나요?</summary>
+            <div class="faq-answer">
+              <p>흔히 하루 500 kcal 적자를 주는 '유지 칼로리 − 500 kcal'를 감량 목표로 씁니다. 주당 약 0.5kg(체지방 기준 약 3,850 kcal) 감량에 해당합니다. 이 계산기는 감량 목표가 남성 1,500 kcal, 여성 1,200 kcal 아래로 내려가지 않도록 제한합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>단백질·탄수화물·지방은 얼마씩 먹어야 하나요?</summary>
+            <div class="faq-answer">
+              <p>이 계산기는 단백질을 몸무게 1kg당 1.5g, 지방을 목표 칼로리의 25%(9 kcal/g), 탄수화물을 남은 칼로리(4 kcal/g)로 나눕니다. 몸무게 65kg·유지 2,430 kcal이면 단백질 98g, 지방 68g, 탄수화물 357g입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>BMI만 보면 안 되는 이유가 있나요?</summary>
+            <div class="faq-answer">
+              <p>BMI는 키와 몸무게만 쓰기 때문에 근육량이 많은 사람은 과체중·비만으로, 허리둘레가 큰 사람은 정상으로 나올 수 있습니다. 허리둘레·체지방률·혈압·혈당 같은 지표와 함께 보고, 질환이 있거나 약을 먹고 있다면 의사·영양사와 상담하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 값이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../percent-calculator/">
+          <strong>퍼센트·할인율 계산기</strong>
+          <span>체중 변화율·목표 비율을 빠르게 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../salary-calculator/">
+          <strong>연봉·월급 실수령액 계산기</strong>
+          <span>식대 비과세 등 월 급여 공제액을 확인해 보세요.</span>
+        </a>
+        <a class="related-card" href="../real-estate-calculator/">
+          <strong>부동산 중개보수(복비)·취득세 계산기</strong>
+          <span>매매·전세·월세 복비와 취득세를 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../loan-calculator/">
+          <strong>대출 이자 계산기</strong>
+          <span>원리금균등·원금균등 상환액과 총 이자를 비교해 보세요.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 계산기는 공개된 공식(Mifflin-St Jeor, 아시아-태평양 BMI 기준)을 적용한 참고용 도구이며 의학적 진단이나 처방이 아닙니다. 건강 상태에 따라 의사·영양사와 상담하세요.
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../image-converter/">이미지 용량 줄이기·변환기</a></li>
+          <li><a href="../real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="./">BMI·기초대사량·칼로리 계산기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -189,6 +189,8 @@ textarea {
   font-size: 1.18rem;
   letter-spacing: -0.02em;
   text-decoration: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .brand:hover {
@@ -206,8 +208,14 @@ textarea {
   font-weight: 800;
 }
 
+.site-nav {
+  min-width: 0;
+}
+
 .site-nav ul {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 4px;
   list-style: none;
@@ -217,11 +225,11 @@ textarea {
 
 .site-nav a {
   display: inline-block;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 9px;
   color: var(--text-soft);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -1859,4 +1867,13 @@ table.schedule td:first-child {
 .btn-small {
   padding: 6px 12px;
   font-size: 0.82rem;
+}
+
+/* ---------- BMI 계산기 매크로 표 ---------- */
+table.data.macro-table th {
+  width: 30%;
+}
+
+table.data.macro-table td {
+  white-space: nowrap;
 }
