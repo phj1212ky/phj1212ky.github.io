@@ -1,36 +1,231 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://phj1212ky.github.io/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/detail-page-structure.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/net-salary-calc.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/notion-order-system.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/resume-checklist.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/seller-margin-calc.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/seo-self-check.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/wedding-budget-table.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/wedding-timeline-d180.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/winter-insulation-humidifier.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/year-end-tax-checklist.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/ad-searchterm-waste.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/airbrush-thinning.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/bathroom-refill-days.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/cat-litter-reorder.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/crampon-shoe-size.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/deckbox-capacity.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/distributor-reorder-point.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/dog-shoe-size.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/enamel-pin-defect-rate.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/hotpack-breakeven.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/ikebana-stem-length.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/keycap-lube-time.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/knot-cord-length.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/mealprep-fridge-capacity.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/price-increase-notice.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/rent-prorate.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/snow-chain-size.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/toilet-seat-size.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/travel-magnet-board.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/guide/winter-boot-storage.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/about.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://phj1212ky.github.io/privacy.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url>
+    <loc>https://phj1212ky.github.io/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/customs-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/fee-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/char-counter/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/image-converter/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/percent-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/vat-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/loan-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/salary-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/shipping-weight-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/real-estate-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/bmi-calorie-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/date-age-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/savings-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/unit-converter/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/rent-conversion-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/car-tax-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/stock-return-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/annual-leave-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/freelancer-tax-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/installment-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/severance-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/tools/unemployment-calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/customs-duty-150-vs-200/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/smartstore-product-name/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/resell-fee-comparison/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/resume-char-count/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/salary-tax-deduction/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/real-estate-fee-tax/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/shipping-volume-weight/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/savings-deposit-tax/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/bmi-calorie-diet/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/pyeong-sqm-guide/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/severance-pay-tax/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/guides/unemployment-benefit-guide/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/about/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/privacy/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://phj1212ky.github.io/terms/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주식·코인 물타기 평단가·수익률 계산기 — 최종 평단가·실수령 순수익 (2026) | 모아툴</title>
+  <meta name="description" content="주식·코인 물타기 계산기: 현재 보유 평단가·수량과 추가 매수 단가·수량(물타기·불타기)을 넣으면 최종 평균단가, 총 매수금액, 목표 매도가 기준 예상 수익률과 실수령 순수익(매매 수수료·증권거래세 반영)을 계산합니다.">
+  <meta name="keywords" content="주식 물타기 계산기, 물타기 평단가 계산, 평단가 계산기, 주식 수익률 계산기, 증권거래세 계산기, 코인 물타기 계산기, 불타기 계산기, 주식 수수료 계산, 목표 주가 수익률, 실수령 순수익, 본전 매도가, 평균단가 계산">
+  <link rel="canonical" href="https://phj1212ky.github.io/tools/stock-return-calculator/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#2b57e8">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모아툴">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="주식·코인 물타기 평단가·수익률 계산기 (평단가·증권거래세·실수령 순수익) | 모아툴">
+  <meta property="og:description" content="평단 70,000원 100주 + 50,000원 100주 추가 매수 → 최종 평단가 60,000원. 목표 80,000원이면 예상 수익률 +33.33%, 수수료·증권거래세(코스피 0.20%) 뺀 실수령 순수익 +3,963,800원.">
+  <meta property="og:url" content="https://phj1212ky.github.io/tools/stock-return-calculator/">
+  <meta property="og:image" content="https://phj1212ky.github.io/assets/img/og/og-stockreturn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="주식·코인 물타기 평단가·수익률 계산기 (평단가·증권거래세·실수령 순수익) | 모아툴">
+  <meta name="twitter:description" content="물타기·불타기 최종 평단가, 총 매수금액, 목표 매도가 예상 수익률, 매매 수수료와 증권거래세 0.20%를 뺀 실수령 순수익, 본전 매도가(BEP)까지 한 번에 계산합니다.">
+  <meta name="twitter:image" content="https://phj1212ky.github.io/assets/img/og/og-stockreturn.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phj1212ky.github.io/tools/stock-return-calculator/#app",
+        "name": "주식·코인 물타기 평단가·수익률 계산기",
+        "url": "https://phj1212ky.github.io/tools/stock-return-calculator/",
+        "description": "보유 평단가·수량과 추가 매수 단가·수량으로 최종 평균단가와 총 매수금액을 계산하고, 목표 매도가 기준 예상 수익률, 매매 수수료·증권거래세를 반영한 실수령 순수익과 본전 매도가를 계산하는 무료 계산기입니다.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "웹 브라우저 (JavaScript)",
+        "browserRequirements": "JavaScript가 켜진 최신 웹 브라우저",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "물타기·불타기 최종 평균단가 = (기존 매입금액 + 추가 매입금액) ÷ 총 수량",
+          "총 매수금액(투자원금)과 총 보유 수량 계산",
+          "목표 매도가 기준 예상 수익률과 세전 평가손익 계산",
+          "매매 수수료(매수·매도)와 2026년 국내 증권거래세(코스피·코스닥 0.20%, 코넥스 0.10%) 반영 실수령 순수익 계산",
+          "수수료·세금을 포함한 본전 매도가(BEP)와 목표가 비교"
+        ],
+        "isPartOf": { "@id": "https://phj1212ky.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "모아툴", "item": "https://phj1212ky.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "주식·코인 물타기 평단가·수익률 계산기", "item": "https://phj1212ky.github.io/tools/stock-return-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "물타기 평단가는 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "최종 평균단가 = (기존 평단가 × 보유 수량 + 추가 매수 단가 × 추가 수량) ÷ (보유 수량 + 추가 수량)입니다. 예를 들어 평단 70,000원 100주를 가지고 있을 때 50,000원에 100주를 추가 매수하면 (7,000,000 + 5,000,000) ÷ 200 = 60,000원으로 평단가가 낮아집니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2026년 국내 주식 증권거래세율은 몇 %인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026년 1월 1일 시행(2025년 12월 29일 매도 체결분부터 적용) 기준으로 코스피는 증권거래세 0.05%와 농어촌특별세 0.15%를 합쳐 0.20%, 코스닥은 0.20%, 코넥스는 0.10%입니다. ETF·ETN은 증권거래세가 면제되고 해외주식·코인은 거래 단계 증권거래세가 없습니다. 증권거래세는 매도할 때 매도 금액에 부과됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "매매 수수료율은 얼마로 넣어야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "국내주식 온라인 대표 수수료는 편도 약 0.014~0.015%입니다(2026년 9월 각사 공시 기준: 미래에셋 다이렉트 0.014%, 키움·토스·카카오페이 0.015%). 유관기관 제비용 약 0.0036396%는 별도로 빠지므로 함께 반영하려면 0.0186% 정도를 입력하세요. 수수료율은 증권사·계좌 개설 경로·주문 채널(KRX·NXT)에 따라 달라 내 계좌의 실제 편도 요율을 확인해 입력하는 것이 정확합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "실수령 순수익은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "실수령 순수익 = 목표 평가금액 − 총 매수금액 − 매수 수수료 − 매도 수수료 − 증권거래세입니다. 평단 70,000원 100주와 50,000원 100주를 추가 매수해 목표 매도가가 80,000원이고, 수수료율이 편도 0.015%, 코스피 거래세율이 0.20%라면 16,000,000 − 12,000,000 − 1,800 − 2,400 − 32,000 = 3,963,800원입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "본전 매도가(BEP)는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "수수료와 증권거래세를 모두 빼고 손익이 0원이 되는 매도가입니다. 본전 매도가 = (총 매수금액 + 매수 수수료) ÷ (총 보유 수량 × (1 − (수수료율 + 거래세율) ÷ 100))으로 계산합니다. 위 예시에서는 60,138.3원으로, 최종 평단가 60,000원보다 수수료·세금만큼 높습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "불타기(추가 매수)도 계산할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 추가 매수 단가가 기존 평단가보다 높으면 평단가가 올라가며 배지가 '불타기'로 표시됩니다. 계산 공식은 물타기와 같습니다. 추가 매수 단가가 기존 평단가와 같으면 '평단 유지'로 표시됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "코인이나 해외주식도 계산할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 시장 구분에서 ETF·ETN, 해외주식, 코인을 고르면 거래 단계 증권거래세가 0%로 계산됩니다. 코인 수량은 0.5처럼 소수도 입력할 수 있습니다. 다만 해외주식 양도소득세(연 250만 원 초과분 22%, 대주주 등)와 가상자산 소득 과세(2027년 1월 1일 시행 예정, 연 250만 원 초과분 22%)는 거래별로 떼는 세금이 아니라 이 계산에 포함되지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 금액이 서버로 전송되거나 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../assets/js/site-config.js" defer></script>
+  <script src="../../assets/js/support.js" defer></script>
+  <script src="../../assets/js/ads.js" defer></script>
+  <script src="../../assets/js/common.js" defer></script>
+  <script src="../../assets/js/stockreturn.js" defer></script>
+  <script src="../../assets/js/nextstep.js" defer></script>
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="모아툴 홈">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+          <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+          <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+          <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">모아<b>툴</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">메뉴 열기</span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="../../">홈</a></li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn is-current" aria-expanded="false" aria-controls="nav-finance"><span aria-hidden="true">💰</span> 세금·금융<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-finance">
+              <ul>
+                <li><a href="../vat-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>부가세 계산기</a></li>
+                <li><a href="../loan-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏦</span>대출 이자 계산기</a></li>
+                <li><a href="../savings-calculator/"><span class="nav-panel-ico" aria-hidden="true">💰</span>예금·적금 만기 이자 계산기</a></li>
+                <li><a href="../freelancer-tax-calculator/"><span class="nav-panel-ico" aria-hidden="true">💻</span>프리랜서 3.3% 원천징수 계산기</a></li>
+                <li><a href="../installment-calculator/"><span class="nav-panel-ico" aria-hidden="true">💳</span>신용카드 할부·수수료 계산기</a></li>
+                <li><a href="../car-tax-calculator/"><span class="nav-panel-ico" aria-hidden="true">🚗</span>자동차 취득세·부대비용 계산기</a></li>
+                <li><a href="../stock-return-calculator/" aria-current="page"><span class="nav-panel-ico" aria-hidden="true">📈</span>주식·코인 물타기 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=finance#tools">세금·금융 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-career"><span aria-hidden="true">💼</span> 직장·커리어<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-career">
+              <ul>
+                <li><a href="../salary-calculator/"><span class="nav-panel-ico" aria-hidden="true">💼</span>연봉·월급 실수령액 계산기</a></li>
+                <li><a href="../severance-calculator/"><span class="nav-panel-ico" aria-hidden="true">📄</span>퇴직금 계산기</a></li>
+                <li><a href="../unemployment-calculator/"><span class="nav-panel-ico" aria-hidden="true">🛟</span>실업급여 계산기</a></li>
+                <li><a href="../annual-leave-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏖️</span>연차·연차수당 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=career#tools">직장·커리어 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-shipping"><span aria-hidden="true">📦</span> 쇼핑·직구<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-shipping">
+              <ul>
+                <li><a href="../customs-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧾</span>해외직구 관부가세 계산기</a></li>
+                <li><a href="../fee-calculator/"><span class="nav-panel-ico" aria-hidden="true">📈</span>판매 수수료·순수익 계산기</a></li>
+                <li><a href="../shipping-weight-calculator/"><span class="nav-panel-ico" aria-hidden="true">📦</span>배대지 부피무게·해외배송비 계산기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=shipping#tools">쇼핑·직구 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-life"><span aria-hidden="true">🏠</span> 생활·부동산<span class="nav-caret" aria-hidden="true"></span></button>
+            <div class="nav-panel" id="nav-life">
+              <ul>
+                <li><a href="../real-estate-calculator/"><span class="nav-panel-ico" aria-hidden="true">🏠</span>부동산 중개보수(복비)·취득세 계산기</a></li>
+                <li><a href="../rent-conversion-calculator/"><span class="nav-panel-ico" aria-hidden="true">🔄</span>전월세 전환율 계산기</a></li>
+                <li><a href="../unit-converter/"><span class="nav-panel-ico" aria-hidden="true">📐</span>평수·단위 변환기</a></li>
+                <li><a href="../date-age-calculator/"><span class="nav-panel-ico" aria-hidden="true">📅</span>D-Day·날짜·만 나이 계산기</a></li>
+                <li><a href="../bmi-calorie-calculator/"><span class="nav-panel-ico" aria-hidden="true">💪</span>BMI·기초대사량·칼로리 계산기</a></li>
+                <li><a href="../percent-calculator/"><span class="nav-panel-ico" aria-hidden="true">🧮</span>퍼센트·할인율 계산기</a></li>
+                <li><a href="../char-counter/"><span class="nav-panel-ico" aria-hidden="true">🔤</span>글자수 세기·바이트 계산기</a></li>
+                <li><a href="../image-converter/"><span class="nav-panel-ico" aria-hidden="true">🖼️</span>이미지 용량 줄이기·변환기</a></li>
+              </ul>
+              <a class="nav-panel-all" href="../../?cat=life#tools">생활·부동산 도구 모두 보기 →</a>
+            </div>
+          </li>
+          <li><a href="../../#guides">가이드</a></li>
+          <li><a href="../../about/">소개</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="이동 경로">
+      <ol>
+        <li><a href="../../">홈</a></li>
+        <li><span aria-current="page">주식·코인 물타기 평단가·수익률 계산기</span></li>
+      </ol>
+    </nav>
+
+    <header class="tool-head">
+      <h1>주식·코인 물타기 평단가·수익률 계산기</h1>
+      <p class="tool-lead">가지고 있는 <strong>평단가·수량</strong>에 <strong>추가 매수 단가·수량</strong>(물타기·불타기)을 더해 <strong>최종 평균단가</strong>와 <strong>총 매수금액</strong>을 계산합니다. <strong>목표 매도가</strong>를 넣으면 예상 수익률, 매매 수수료와 2026년 <strong>증권거래세</strong>(코스피·코스닥 0.20%)를 뺀 <strong>실수령 순수익</strong>, <strong>본전 매도가(BEP)</strong>까지 바로 보여 줍니다.</p>
+      <div class="tool-meta">
+        <span>무료 · 회원가입 없음</span>
+        <span>2026년 증권거래세율 · 코스피·코스닥 0.20% (2026-01-01 시행)</span>
+        <span>브라우저에서만 계산 (서버 전송 없음)</span>
+      </div>
+    </header>
+
+    <section class="calculator" aria-label="주식·코인 물타기 평단가·수익률 계산기">
+      <form class="calc-form" id="stock-form" novalidate>
+        <h2>보유·추가 매수 조건 입력</h2>
+
+        <div class="field">
+          <label for="stock-market">시장 구분 (매도 시 증권거래세율)</label>
+          <select class="input" id="stock-market" name="stock-market">
+            <option value="kospi" selected>코스피 (유가증권) — 0.20% (거래세 0.05% + 농특세 0.15%)</option>
+            <option value="kosdaq">코스닥 — 0.20%</option>
+            <option value="konex">코넥스 — 0.10%</option>
+            <option value="etf">ETF·ETN — 0% (거래세 면제)</option>
+            <option value="overseas">해외주식 — 0% (거래세 없음)</option>
+            <option value="crypto">코인 — 0% (거래세 없음)</option>
+          </select>
+          <span class="hint">증권거래세는 매도할 때 매도 금액에 붙습니다. 2026-01-01 시행(2025-12-29 매도 체결분부터 적용) 세율입니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="stock-avg">보유 평단가 (원)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="stock-avg" name="stock-avg" inputmode="decimal" min="0" step="1" value="70000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">지금 가지고 있는 주식·코인의 평균 매입단가. 예: 70,000원이면 70000. 쉼표가 들어간 금액도 붙여넣을 수 있습니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="stock-qty">보유 수량 (주·개)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="stock-qty" name="stock-qty" inputmode="decimal" min="0" step="0.00000001" value="100" autocomplete="off">
+            <span class="unit">주</span>
+          </div>
+          <span class="hint">현재 보유 수량. 코인은 0.5처럼 소수도 입력할 수 있습니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="stock-add-price">추가 매수 단가 (원)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="stock-add-price" name="stock-add-price" inputmode="decimal" min="0" step="1" value="50000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">추가로 살 때의 단가. 평단가보다 낮으면 <strong>물타기</strong>(평단 하락), 높으면 <strong>불타기</strong>(평단 상승)입니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="stock-add-qty">추가 매수 수량 (주·개)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="stock-add-qty" name="stock-add-qty" inputmode="decimal" min="0" step="0.00000001" value="100" autocomplete="off">
+            <span class="unit">주</span>
+          </div>
+          <span class="hint">추가로 살 수량. 예: 100주면 100</span>
+        </div>
+
+        <div class="field">
+          <label for="stock-target">목표 매도가 (원)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="stock-target" name="stock-target" inputmode="decimal" min="0" step="1" value="80000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">이 가격에 전량 매도한다고 가정해 예상 수익률·실수령 순수익·본전 매도가와 비교합니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="stock-fee-rate">매매 수수료율 (편도, %)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="stock-fee-rate" name="stock-fee-rate" inputmode="decimal" min="0" max="5" step="0.0001" value="0.015" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <span class="hint">국내 온라인 대표 수수료는 편도 0.014~0.015%입니다. 유관기관 제비용 약 0.0036396%까지 포함하려면 0.0186 정도를 입력하세요. 매수·매도 금액에 각각 적용됩니다.</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">계산하기</button>
+          <button type="button" class="btn btn-ghost" id="stock-example">예시 넣기</button>
+          <button type="button" class="btn btn-ghost" id="stock-reset">초기화</button>
+          <button type="button" class="btn btn-ghost" id="stock-copy">결과 복사</button>
+        </div>
+      </form>
+
+      <div class="calc-result" aria-label="계산 결과">
+        <h2>계산 결과</h2>
+        <div id="stock-result">
+          <p class="muted">보유 평단가·수량과 추가 매수 조건을 입력하면 결과가 여기에 표시됩니다.</p>
+        </div>
+        <!-- ===== 다음 단계 추천: 결과 직후 내부 순환 (nextstep.js·CSS) ===== -->
+        <aside class="next-step" aria-label="다음 단계 추천">
+          <p class="next-step-title">이 계산 다음으로 많이 찾는 도구</p>
+          <div class="next-step-grid">
+            <a class="next-step-card" href="../savings-calculator/">
+              <strong>예금·적금 만기 이자 계산기</strong>
+              <span>같은 돈의 예적금 이자와 수익률 비교 →</span>
+            </a>
+            <a class="next-step-card" href="../percent-calculator/">
+              <strong>퍼센트·할인율 계산기</strong>
+              <span>수익률·증감률 계산 →</span>
+            </a>
+          </div>
+          <p class="next-step-guide"><a href="../../guides/savings-deposit-tax/">예금 vs 적금 이자·세금 절세 가이드 읽기 →</a></p>
+          <p class="next-step-share"><button type="button" class="next-step-copy" data-copy-link>결과 링크 복사</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== AdSense 슬롯: 도구 상단 =====
+         AdSense 승인 후 site-config.js의 adsEnabled: true, adsenseSlots.top 에 슬롯 ID를 넣으면 표시됩니다. -->
+    <aside class="ad-slot" data-ad-slot="top" aria-label="광고 영역">
+      <span><span class="ad-label">AD</span>광고 영역 — AdSense 승인 후 표시됩니다</span>
+    </aside>
+
+    <section class="section" aria-labelledby="guide-title">
+      <div class="prose">
+        <h2 id="guide-title">사용 방법</h2>
+        <ol class="steps">
+          <li><strong>시장 구분</strong>에서 코스피·코스닥·코넥스·ETF·ETN·해외주식·코인 중 하나를 고릅니다. 국내 주식은 매도 시 증권거래세(코스피·코스닥 0.20%, 코넥스 0.10%)가 자동 반영됩니다.</li>
+          <li><strong>보유 평단가</strong>와 <strong>보유 수량</strong>을, 이어서 <strong>추가 매수 단가</strong>와 <strong>추가 매수 수량</strong>을 입력합니다. 추가 단가가 현재 평단가보다 낮으면 물타기, 높으면 불타기로 계산됩니다.</li>
+          <li><strong>목표 매도가</strong>를 입력하면 예상 수익률과 세전 평가손익, 실수령 순수익이 바로 계산됩니다.</li>
+          <li><strong>매매 수수료율</strong>에 내 증권사 계좌의 편도 수수료율을 넣습니다(기본 0.015%).</li>
+          <li>입력하는 즉시 최종 평균단가, 총 매수금액, 매수·매도 수수료, 증권거래세, 실수령 순수익, 본전 매도가(BEP)가 표시됩니다.</li>
+        </ol>
+
+        <h2>물타기·불타기 평단가 공식</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">공식</th>
+                <th scope="col">예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>최종 평균단가</td>
+                <td>(기존 평단가 × 보유 수량 + 추가 단가 × 추가 수량) ÷ (보유 수량 + 추가 수량)</td>
+                <td>(70,000 × 100 + 50,000 × 100) ÷ 200 = 60,000원</td>
+              </tr>
+              <tr>
+                <td>총 매수금액</td>
+                <td>기존 평단가 × 보유 수량 + 추가 단가 × 추가 수량</td>
+                <td>7,000,000 + 5,000,000 = 12,000,000원</td>
+              </tr>
+              <tr>
+                <td>매수·매도 수수료</td>
+                <td>거래 금액 × 수수료율(편도, %) ÷ 100</td>
+                <td>매수 12,000,000 × 0.015% = 1,800원 · 매도 16,000,000 × 0.015% = 2,400원</td>
+              </tr>
+              <tr>
+                <td>증권거래세 (매도)</td>
+                <td>매도 금액 × 거래세율 ÷ 100</td>
+                <td>16,000,000 × 0.20% = 32,000원 (코스피)</td>
+              </tr>
+              <tr>
+                <td>예상 수익률</td>
+                <td>(목표 평가금액 − 총 매수금액) ÷ 총 매수금액 × 100</td>
+                <td>(16,000,000 − 12,000,000) ÷ 12,000,000 = +33.33%</td>
+              </tr>
+              <tr>
+                <td>실수령 순수익</td>
+                <td>목표 평가금액 − 총 매수금액 − 매수 수수료 − 매도 수수료 − 증권거래세</td>
+                <td>16,000,000 − 12,000,000 − 1,800 − 2,400 − 32,000 = 3,963,800원</td>
+              </tr>
+              <tr>
+                <td>본전 매도가(BEP)</td>
+                <td>(총 매수금액 + 매수 수수료) ÷ (총 수량 × (1 − (수수료율 + 거래세율) ÷ 100))</td>
+                <td>12,001,800 ÷ (200 × 0.99785) = 60,138.3원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2026년 국내 주식 증권거래세율</h2>
+        <div class="table-scroll">
+          <table class="info">
+            <thead>
+              <tr>
+                <th scope="col">시장</th>
+                <th scope="col">증권거래세</th>
+                <th scope="col">농어촌특별세</th>
+                <th scope="col">합계 (매도 시)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>코스피 (유가증권)</td><td>0.05%</td><td>0.15%</td><td><strong>0.20%</strong></td></tr>
+              <tr><td>코스닥</td><td>0.20%</td><td>—</td><td><strong>0.20%</strong></td></tr>
+              <tr><td>코넥스</td><td>0.10%</td><td>—</td><td><strong>0.10%</strong></td></tr>
+              <tr><td>K-OTC</td><td>0.20%</td><td>—</td><td>0.20%</td></tr>
+              <tr><td>장외·비상장주식</td><td>0.35%</td><td>—</td><td>0.35%</td></tr>
+              <tr><td>ETF·ETN</td><td>면제</td><td>—</td><td>0%</td></tr>
+              <tr><td>해외주식·코인</td><td>없음</td><td>—</td><td>0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>근거</strong>: 증권거래세법 시행령 개정(2025년 세제개편안 후속) — 2026년 1월 1일 시행, 2025년 12월 29일 매도 체결분부터 적용. 코스피는 거래세율이 0%에서 0.05%로 환원되고 농어촌특별세 0.15%는 유지되어 합계 0.20%, 코스닥·K-OTC는 0.15%에서 0.20%로 인상되었습니다(2025-12-01 기재부 발표, 각 증권사 공지).</li>
+          <li><strong>매매 수수료</strong>: 국내주식 온라인 대표 수수료는 편도 0.014~0.015% 수준(2026년 9월 공시 기준)이며, 유관기관 제비용 약 0.0036396%가 별도로 붙습니다. 영업점 계좌·이벤트 종료 후 요율은 0.1~0.5%대로 훨씬 높을 수 있으니 내 계좌 요율을 확인하세요.</li>
+          <li><strong>해외주식</strong>: 거래 단계 증권거래세는 없지만, 연간 양도소득 250만 원을 넘으면 초과분의 22%(지방소득세 포함)를 다음 해 5월 신고·납부해야 합니다(대주주 등).</li>
+          <li><strong>가상자산</strong>: 거래소 거래세는 없고, 가상자산 소득 과세는 2027년 1월 1일 시행 예정입니다(연 250만 원 초과분 22%, 분리과세).</li>
+        </ul>
+
+        <h3>자주 쓰는 활용 예</h3>
+        <ul>
+          <li><strong>물타기</strong>: 평단 70,000원 100주 + 50,000원 100주 → 최종 평단가 60,000원(기존 대비 −14.29%). 80,000원에 팔면 세전 +33.33%, 수수료·코스피 거래세를 빼면 +3,963,800원(실질 +33.03%)입니다.</li>
+          <li><strong>불타기</strong>: 평단 50,000원 100주 + 70,000원 100주 → 최종 평단가 60,000원(기존 대비 +20%). 상승 추세에서 수량을 늘릴 때의 평단 변화를 확인할 수 있습니다.</li>
+          <li><strong>본전 매도가 확인</strong>: 최종 평단가 60,000원이어도 수수료와 거래세 때문에 60,000원에 팔면 손실입니다. 위 예시의 본전 매도가는 60,138.3원입니다.</li>
+          <li><strong>코인 물타기</strong>: 시장 구분을 '코인'으로 바꾸면 거래세 0%로 계산됩니다. 수량은 0.5처럼 소수로 입력하세요.</li>
+        </ul>
+
+        <h3>주의할 점</h3>
+        <ul>
+          <li>계산 결과는 <strong>원 단위 반올림</strong>을 적용한 참고용 추정치입니다. 증권사별 원 단위 절사·최소 수수료 규정에 따라 실제 정산 금액과 몇 원 차이가 날 수 있습니다.</li>
+          <li>유관기관 제비용(약 0.0036396%)은 수수료율 칸에 포함해 입력해야 실수령에 반영됩니다.</li>
+          <li>해외주식 양도소득세·가상자산 소득 과세·배당소득세는 포함되지 않았습니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>물타기 평단가는 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>최종 평균단가 = (기존 평단가 × 보유 수량 + 추가 매수 단가 × 추가 수량) ÷ (보유 수량 + 추가 수량)입니다. 예를 들어 평단 70,000원 100주를 가지고 있을 때 50,000원에 100주를 추가 매수하면 (7,000,000 + 5,000,000) ÷ 200 = 60,000원으로 평단가가 낮아집니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>2026년 국내 주식 증권거래세율은 몇 %인가요?</summary>
+            <div class="faq-answer">
+              <p>2026년 1월 1일 시행(2025년 12월 29일 매도 체결분부터 적용) 기준으로 코스피는 증권거래세 0.05%와 농어촌특별세 0.15%를 합쳐 0.20%, 코스닥은 0.20%, 코넥스는 0.10%입니다. ETF·ETN은 증권거래세가 면제되고 해외주식·코인은 거래 단계 증권거래세가 없습니다. 증권거래세는 매도할 때 매도 금액에 부과됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>매매 수수료율은 얼마로 넣어야 하나요?</summary>
+            <div class="faq-answer">
+              <p>국내주식 온라인 대표 수수료는 편도 약 0.014~0.015%입니다(2026년 9월 각사 공시 기준: 미래에셋 다이렉트 0.014%, 키움·토스·카카오페이 0.015%). 유관기관 제비용 약 0.0036396%는 별도로 빠지므로 함께 반영하려면 0.0186% 정도를 입력하세요. 수수료율은 증권사·계좌 개설 경로·주문 채널(KRX·NXT)에 따라 달라 내 계좌의 실제 편도 요율을 확인해 입력하는 것이 정확합니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>실수령 순수익은 어떻게 계산하나요?</summary>
+            <div class="faq-answer">
+              <p>실수령 순수익 = 목표 평가금액 − 총 매수금액 − 매수 수수료 − 매도 수수료 − 증권거래세입니다. 평단 70,000원 100주와 50,000원 100주를 추가 매수해 목표 매도가가 80,000원이고, 수수료율이 편도 0.015%, 코스피 거래세율이 0.20%라면 16,000,000 − 12,000,000 − 1,800 − 2,400 − 32,000 = 3,963,800원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>본전 매도가(BEP)는 무엇인가요?</summary>
+            <div class="faq-answer">
+              <p>수수료와 증권거래세를 모두 빼고 손익이 0원이 되는 매도가입니다. 본전 매도가 = (총 매수금액 + 매수 수수료) ÷ (총 보유 수량 × (1 − (수수료율 + 거래세율) ÷ 100))으로 계산합니다. 위 예시에서는 60,138.3원으로, 최종 평단가 60,000원보다 수수료·세금만큼 높습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>불타기(추가 매수)도 계산할 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>네. 추가 매수 단가가 기존 평단가보다 높으면 평단가가 올라가며 배지가 '불타기'로 표시됩니다. 계산 공식은 물타기와 같습니다. 추가 매수 단가가 기존 평단가와 같으면 '평단 유지'로 표시됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>코인이나 해외주식도 계산할 수 있나요?</summary>
+            <div class="faq-answer">
+              <p>네. 시장 구분에서 ETF·ETN, 해외주식, 코인을 고르면 거래 단계 증권거래세가 0%로 계산됩니다. 코인 수량은 0.5처럼 소수도 입력할 수 있습니다. 다만 해외주식 양도소득세(연 250만 원 초과분 22%, 대주주 등)와 가상자산 소득 과세(2027년 1월 1일 시행 예정, 연 250만 원 초과분 22%)는 거래별로 떼는 세금이 아니라 이 계산에 포함되지 않습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>입력한 금액이 서버로 전송되거나 저장되나요?</summary>
+            <div class="faq-answer">
+              <p>아니요. 입력한 값은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다. 페이지를 닫으면 입력 내용도 남지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="section-head">
+        <h2 id="related-title">함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../savings-calculator/">
+          <strong>예금·적금 만기 이자 계산기</strong>
+          <span>같은 돈을 예금·적금에 넣었을 때의 세후 이자와 수익률을 비교해 보세요.</span>
+        </a>
+        <a class="related-card" href="../percent-calculator/">
+          <strong>퍼센트·할인율 계산기</strong>
+          <span>수익률·증감률·비율을 빠르게 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../loan-calculator/">
+          <strong>대출 이자 계산기</strong>
+          <span>신용·주식 담보 대출 이자와 투자 수익률을 함께 비교해 보세요.</span>
+        </a>
+        <a class="related-card" href="../installment-calculator/">
+          <strong>신용카드 할부·수수료 계산기</strong>
+          <span>할부 수수료율과 투자 수익률을 같은 %로 비교해 보세요.</span>
+        </a>
+        <a class="related-card" href="../fee-calculator/">
+          <strong>판매 수수료·순수익 계산기</strong>
+          <span>판매 수수료를 뺀 순수익과 마진율을 계산해 보세요.</span>
+        </a>
+        <a class="related-card" href="../../guides/savings-deposit-tax/">
+          <strong>가이드: 예금 vs 적금 이자 계산법·세금우대·비과세 절세</strong>
+          <span>이자소득세 15.4%·세후 만기 수령액·ISA 절세 순서를 정리했습니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <aside class="note-box" aria-label="면책 안내">
+      <strong>참고용 안내</strong> — 이 계산기는 공개된 2026년 증권거래세율과 입력한 수수료율을 바탕으로 한 참고용 도구입니다. 실제 수수료·세금·정산 금액은 증권사·거래소·국세청 안내가 우선합니다. 투자 판단은 본인 책임이며, 이 계산기는 투자 권유가 아닙니다.
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" fill="#2b57e8"/>
+            <rect x="7" y="7" width="8" height="8" rx="2" fill="#ffffff"/>
+            <rect x="17" y="7" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="7" y="17" width="8" height="8" rx="2" fill="#9db7ff"/>
+            <rect x="17" y="17" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+          <span class="brand-name">모아<b>툴</b></span>
+        </a>
+        <p>계산과 변환, 필요한 도구를 한곳에. 모든 도구는 무료이며 브라우저에서 바로 동작합니다.</p>
+      </div>
+      <nav aria-label="도구 링크">
+        <h2>도구</h2>
+        <ul>
+          <li><a href="../../tools/customs-calculator/">해외직구 관부가세 계산기</a></li>
+          <li><a href="../../tools/salary-calculator/">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="../../tools/severance-calculator/">퇴직금 계산기</a></li>
+          <li><a href="../../tools/unemployment-calculator/">실업급여 계산기</a></li>
+          <li><a href="../../tools/annual-leave-calculator/">연차 개수·미사용 연차수당 계산기</a></li>
+          <li><a href="../../tools/real-estate-calculator/">부동산 중개보수(복비)·취득세 계산기</a></li>
+          <li><a href="../../tools/rent-conversion-calculator/">전월세 전환율 계산기</a></li>
+          <li><a href="../../tools/car-tax-calculator/">자동차 취득세·부대비용 계산기</a></li>
+          <li><a href="../../tools/stock-return-calculator/">주식·코인 물타기 평단가·수익률 계산기</a></li>
+          <li><a href="../../tools/bmi-calorie-calculator/">BMI·기초대사량·칼로리 계산기</a></li>
+          <li><a href="../../tools/vat-calculator/">부가세 계산기</a></li>
+          <li><a href="../../tools/loan-calculator/">대출 이자 계산기</a></li>
+          <li><a href="../../tools/savings-calculator/">예금·적금 만기 이자 계산기</a></li>
+          <li><a href="../../tools/freelancer-tax-calculator/">프리랜서 3.3% 원천징수 계산기</a></li>
+          <li><a href="../../tools/installment-calculator/">신용카드 할부·수수료 계산기</a></li>
+          <li><a href="../../tools/fee-calculator/">판매 수수료·순수익 계산기</a></li>
+          <li><a href="../../tools/shipping-weight-calculator/">배대지 부피무게·해외배송비 계산기</a></li>
+          <li><a href="../../tools/unit-converter/">평수·단위 변환기</a></li>
+          <li><a href="../../tools/date-age-calculator/">D-Day·날짜·만 나이 계산기</a></li>
+          <li><a href="../../tools/percent-calculator/">퍼센트·할인율 계산기</a></li>
+          <li><a href="../../tools/char-counter/">글자수 세기·바이트 계산기</a></li>
+          <li><a href="../../tools/image-converter/">이미지 용량 줄이기·변환기</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="가이드 링크">
+        <h2>가이드</h2>
+        <ul>
+          <li><a href="../../guides/salary-tax-deduction/">2026 연봉 실수령액·4대보험·식대 절세</a></li>
+          <li><a href="../../guides/severance-pay-tax/">퇴직금 계산 공식·퇴직소득세·IRP 이연</a></li>
+          <li><a href="../../guides/unemployment-benefit-guide/">실업급여 수급 조건·자진퇴사 예외·신청 절차</a></li>
+          <li><a href="../../guides/savings-deposit-tax/">예금 vs 적금 이자·세금 절세</a></li>
+          <li><a href="../../guides/real-estate-fee-tax/">부동산 복비·생애최초 취득세 감면</a></li>
+          <li><a href="../../guides/pyeong-sqm-guide/">아파트 전용면적·평수 환산표</a></li>
+          <li><a href="../../guides/bmi-calorie-diet/">한국인 BMI 정상 범위·감량 칼로리</a></li>
+          <li><a href="../../guides/customs-duty-150-vs-200/">해외직구 관부가세 $150 vs $200</a></li>
+          <li><a href="../../guides/shipping-volume-weight/">배대지 부피무게 5000 vs 6000</a></li>
+          <li><a href="../../guides/resell-fee-comparison/">판매 채널 수수료 비교 2026</a></li>
+          <li><a href="../../guides/smartstore-product-name/">스마트스토어 상품명 50자 SEO</a></li>
+          <li><a href="../../guides/resume-char-count/">자소서·SNS 글자수·바이트 기준</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="사이트 정보">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="../../about/">소개</a></li>
+          <li><a href="../../privacy/">개인정보처리방침</a></li>
+          <li><a href="../../terms/">이용약관</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 모아툴. 계산 결과는 참고용 추정치이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
