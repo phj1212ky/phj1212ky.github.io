@@ -470,8 +470,13 @@ textarea {
   color: #29e3ff;
 }
 
+.tool-icon.hoho {
+  background: #fff1d6;
+  color: #b8432f;
+}
+
 .tool-grid.game-grid {
-  grid-template-columns: minmax(0, 480px);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .tool-card h3 {
