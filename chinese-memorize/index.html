@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>중국어 암기 — 하루 5분</title>
-<meta name="description" content="간격반복과 능동 회상으로 외우는 중국어 단어·문장 암기 웹앱. 병음·성조·예문·발음 듣기·퀴즈·복습 스케줄.">
+<title>중국어 암기 — 단어부터 하루 5분</title>
+<meta name="description" content="단어부터 외우는 중국어 암기 웹앱. 단어 학습 뒤 문장·퀴즈로 이어지는 간격반복·능동 회상, 병음·성조·발음 듣기.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0f1420;color:#eef1f8}
@@ -40,6 +40,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
 .mnem b{color:#ffd166}
 @keyframes strokeReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .stroke-anim{animation:strokeReveal 1.6s steps(24) forwards}
+.step{display:flex;gap:8px;align-items:center;margin:18px 0 4px}.step b{background:#e63b2e;border-radius:99px;padding:3px 10px;font-size:13px}.step span{color:#9aa6c2;font-size:13px}.btn.locked{opacity:.45}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2ecc71;color:#06280f;padding:12px 20px;border-radius:99px;font-weight:700;display:none;z-index:9}
 </style>
 </head>
@@ -47,7 +48,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
 <div class="wrap">
   <div id="home">
     <h1>🇨🇳 중국어 암기</h1>
-    <div class="sub">하루 5분 · 간격반복으로 잊기 직전에 복습</div>
+    <div class="sub">단어부터 하루 5분 · 단어 → 문장 → 퀴즈 순서</div>
     <div class="card grid">
       <div class="stat"><b id="dueCnt">0</b><span>오늘 복습</span></div>
       <div class="stat"><b id="learnedCnt">0</b><span>외운 단어</span></div>
@@ -56,23 +57,26 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
     </div>
     <div class="card"><div class="top"><span>전체 진도</span><span id="progTxt"></span></div>
       <div class="bar" style="margin-top:8px"><i id="progBar" style="width:0%"></i></div></div>
-    <button class="btn" onclick="startSession()">▶ 오늘의 5분 학습 시작</button>
+    <div class="step"><b>1단계</b><span>단어부터 외워요</span></div>
+    <button class="btn" onclick="startSession()">▶ 단어부터 시작 (오늘의 5분)</button>
+    <h3>카테고리별 단어 학습</h3>
+    <div class="grid" id="cats"></div>
+    <div class="step"><b>2단계</b><span>단어 카드 안에서 문장(예문)을 봐요</span></div>
+    <div class="step"><b>3단계</b><span id="quizHint">단어를 외운 뒤 퀴즈로 확인해요</span></div>
     <div class="grid">
-      <button class="btn alt" onclick="startQuiz('ko')">뜻 맞히기 퀴즈</button>
-      <button class="btn alt" onclick="startQuiz('hz')">한자 맞히기 퀴즈</button>
-      <button class="btn alt" onclick="startQuiz('listen')">🔊 듣고 맞히기</button>
-      <button class="btn alt" onclick="startQuiz('tone')">🎵 성조 맞히기</button>
+      <button class="btn alt quizBtn" onclick="startQuiz('ko')">뜻 맞히기 퀴즈</button>
+      <button class="btn alt quizBtn" onclick="startQuiz('hz')">한자 맞히기 퀴즈</button>
+      <button class="btn alt quizBtn" onclick="startQuiz('listen')">🔊 듣고 맞히기</button>
+      <button class="btn alt quizBtn" onclick="startQuiz('tone')">🎵 성조 맞히기</button>
       <button class="btn alt" onclick="showList()">단어장 보기</button>
     </div>
-    <h3>카테고리별 학습</h3>
-    <div class="grid" id="cats"></div>
     <div class="ad">광고 영역</div>
     <div class="card" style="font-size:14px;color:#c6d0e8;line-height:1.7">
       <b>이렇게 외워요</b><br>
-      ① 카드를 보고 뜻을 먼저 떠올려요 (능동 회상)<br>
-      ② 🔊 발음을 듣고 성조까지 따라 말해요<br>
+      ① <b>단어부터</b> — 카드를 보고 뜻·소리를 먼저 떠올려요 (능동 회상)<br>
+      ② 🔊 발음을 듣고 성조까지 따라 말한 뒤, 문장(예문)을 봐요<br>
       ③ 아는 정도를 솔직히 누르면, 잊기 직전에 다시 나와요 (간격반복)<br>
-      ④ 틀린 단어는 오늘 세션 끝에서 한 번 더 나와요
+      ④ 단어 학습이 끝나면 퀴즈로 확인해요. 틀린 단어는 세션 끝에서 한 번 더 나와요
     </div>
   </div>
 
@@ -111,8 +115,8 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
       <h2 id="doneTitle">오늘 학습 완료!</h2>
       <p class="ex" id="doneTxt"></p>
     </div>
-    <button class="btn" onclick="goHome()">목록으로</button>
-    <button class="btn alt" onclick="startQuiz('ko')">퀴즈로 한 번 더 확인</button>
+    <button class="btn gold" onclick="startQuiz('ko')">3단계 퀴즈로 확인하기</button>
+    <button class="btn alt" onclick="goHome()">목록으로</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -138,6 +142,9 @@ function renderHome(){
   const learned=WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].box>=2).length;
   dueCnt.textContent=dueList().length;learnedCnt.textContent=learned;streakCnt.textContent=streak();
   const q=S.quiz;accCnt.textContent=(q.ok+q.no)?Math.round(q.ok/(q.ok+q.no)*100)+'%':'-';
+  const seenN=WORDS.filter(w=>S.p[w.hanzi]).length;
+  document.querySelectorAll('.quizBtn').forEach(b=>b.classList.toggle('locked',seenN<5));
+  quizHint.textContent=seenN<5?('단어 5개부터 외우면 퀴즈가 열려요 (지금 '+seenN+'개)'):'단어를 외웠으니 퀴즈로 확인해요';
   progTxt.textContent=learned+' / '+WORDS.length;progBar.style.width=(WORDS.length?learned/WORDS.length*100:0)+'%';
   const cats=[...new Set(WORDS.map(w=>w.cat))];
   document.getElementById('cats').innerHTML=cats.map(c=>{
@@ -150,7 +157,7 @@ function startSession(cat){
   let pool;
   if(cat){pool=shuffle(WORDS.filter(w=>w.cat===cat).slice())}
   else{const due=shuffle(dueList().slice());const newN=due.length>=20?0:5;pool=[...due,...shuffle(newList().slice()).slice(0,newN)]} // 복습 밀리면 신규 중단, 신규는 5개 청크
-  if(!pool.length){toast('오늘 복습할 게 없어요. 퀴즈를 해보세요!');return}
+  if(!pool.length){toast('오늘 단어 학습은 끝났어요. 3단계 퀴즈로 확인해보세요!');return}
   queue=pool.slice(0,30);qi=0;retry=[];sessionOk=0;sessionTotal=0;show('study');renderCard();
 }
 function renderCard(){
@@ -172,11 +179,13 @@ function flip(){
   if(flipped)return;flipped=true;const w=queue[qi];
   flashCard.innerHTML+=`<div class="pinyin">${w.pinyin} <span class="tone">성조 ${w.tone||''}</span></div><div class="ko">${w.ko}</div>
     <div class="mnem"><b>👀 모양 연상</b> ${w.shape||''}<br><b>👂 소리 연상</b> ${w.sound||''}<br><b>🧩 구성</b> ${w.parts||''}<br><b>✍️ 획순</b> ${w.strokes||''}</div>
-    <div class="ex">${w.ex}<br><span style="color:#9aa6c2">${w.exKo}</span></div>
-    <button class="speak" onclick="event.stopPropagation();speak('${w.hanzi}')">🔊 발음 듣기</button>
-    <button class="speak" onclick="event.stopPropagation();speak('${w.ex.replace(/'/g,'')}')">🔊 예문 듣기</button>`;
+    <button class="speak" onclick="event.stopPropagation();speak('${w.hanzi}')">🔊 단어 발음 듣기</button>
+    <button class="speak" onclick="event.stopPropagation();showSentence(this)">💬 2단계 문장 보기</button>
+    <div class="ex hidden" id="exBox">${w.ex}<br><span style="color:#9aa6c2">${w.exKo}</span><br>
+    <button class="speak" onclick="event.stopPropagation();speak('${w.ex.replace(/'/g,'')}')">🔊 문장 듣기</button></div>`;
   gradeBox.classList.remove('hidden');flipBtn.classList.add('hidden');speak(w.hanzi);
 }
+function showSentence(btn){const e=document.getElementById('exBox');if(e)e.classList.remove('hidden');if(btn)btn.classList.add('hidden')}
 function grade(g){
   const w=queue[qi];const p=S.p[w.hanzi]||{box:0,seen:0};
   p.seen++;sessionTotal++;
@@ -190,13 +199,14 @@ function grade(g){
   save();qi++;renderCard();
 }
 function finishSession(){
-  doneTitle.textContent='오늘 학습 완료! 🎉';
-  doneTxt.textContent=`${sessionTotal}개 중 ${sessionOk}개 기억했어요. 내일 복습 ${WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].due<=new Date(Date.now()+864e5).toISOString().slice(0,10)).length}개가 기다리고 있어요.`;
+  doneTitle.textContent='1단계 단어 학습 완료! 🎉';
+  doneTxt.textContent=`${sessionTotal}개 중 ${sessionOk}개 기억했어요. 내일 복습 ${WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].due<=new Date(Date.now()+864e5).toISOString().slice(0,10)).length}개가 기다리고 있어요. 이제 3단계 퀴즈로 확인해보세요.`;
   show('done');
 }
 /* 퀴즈: 능동 회상 + 오답은 같은 카테고리에서 뽑아 헷갈리게 */
 let quizQ=[],qzi=0,quizMode='ko',quizScore=0;
 function startQuiz(mode){
+  if(WORDS.filter(w=>S.p[w.hanzi]).length<5){toast('단어부터 외워요! 단어 학습으로 갈게요');startSession();return}
   quizMode=mode;quizScore=0;qzi=0;
   const seen=WORDS.filter(w=>S.p[w.hanzi]);
   quizQ=shuffle((seen.length>=10?seen:WORDS).slice()).slice(0,10);
