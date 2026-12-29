@@ -3,7 +3,8 @@
 검색 유입(SEO)과 Google AdSense 수익화를 노리는 **순수 정적 HTML/CSS/JS** 웹툴 허브입니다.
 빌드 도구·서버·외부 유료 API·CDN 없이 폴더째 GitHub Pages 또는 Cloudflare Pages에 올리면 바로 동작합니다.
 
-- 상태: 도구 25종·가이드 18편·영문판 `/en/` 8면(허브 + 계산기·유틸 7종) = 55 URL (2026-12-28 갱신)
+- 상태: 도구 25종·가이드 19편·영문판 `/en/` 8면(허브 + 계산기·유틸 7종) + 소개·방침·약관·홈 = sitemap 56 URL (2026-12-29 갱신)
+- 요율 기준: 최저임금·4대보험·원천징수는 **2027년과 2026년을 함께 지원**하며 한국시간 2027-01-01부터 기본값이 2027년으로 바뀝니다. 실업급여 상한액처럼 공포를 확인하지 못한 값은 화면에 ‘예정’으로 표시합니다.
 - 사이트 주소: `https://phj1212ky.github.io/` (라이브 · GitHub Pages `main` 브랜치 루트) · 영문판 `https://phj1212ky.github.io/en/`
 
 ---
@@ -18,14 +19,14 @@
 | 부가세 계산기 | `/tools/vat-calculator/` | 공급가액 → 부가세 10%·합계, 부가세 포함 금액 → 공급가액·부가세 역산, 부가세액 → 공급가액·합계, 일반과세자 신고 납부세액(매출세액−매입세액), 간이과세자 납부세액(공급대가 × 업종별 부가가치율 15~40% × 10% − 매입 공급대가 × 0.5%, 4,800만 원 미만 납부의무 면제) | 국세청 부가가치세 신고 안내·부가가치세법 제30·61·63·69조, 시행령 제111조 (2026-12) |
 | 대출 이자 계산기 | `/tools/loan-calculator/` | 원리금균등·원금균등·만기일시 상환의 월 상환액(첫 달·마지막 달), 총 이자, 총 상환액, 회차별 상환 스케줄(원금·이자·남은 원금), 기간 년/개월 선택 | 표준 상환 공식 (2026-12) |
 | 예금·적금 만기 이자 계산기 | `/tools/savings-calculator/` | 예금/적금 전환, 예치금·월 납입액, 기간(1~120개월), 연 이자율, 단리·복리(월 복리), 과세 유형(일반과세 15.4%·세금우대 9.5%·비과세 0%) → 세전 이자, 이자소득세, 세후 이자, 세후 만기 실수령액, 세전 만기금액 | 소득세법 제129조(이자소득세 14%·지방소득세 1.4%), 조세특례제한법(비과세종합저축·ISA), 금융감독원 금융상품한눈에 (2026-12) |
-| 연봉·월급 실수령액 계산기 | `/tools/salary-calculator/` | 연봉/월급 입력, 월 비과세액(식대 20만 원), 공제대상 가족 수(1~11명)·20세 이하 자녀 수, 국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%·근로소득세(간이세액표 근사)·지방소득세 10% 항목별 공제액과 월 실수령액 즉시 계산, 주요 연봉 구간표(3,000만~1억 2,000만 원) | 국민연금공단·건강보험공단·4대보험 정보연계센터·국세청, 소득세법 (2026-12, 2026년 요율) |
+| 연봉·월급 실수령액 계산기 | `/tools/salary-calculator/` | 연봉/월급 입력, 월 비과세액(식대 20만 원), 공제대상 가족 수(1~11명)·20세 이하 자녀 수, 적용 연도(2027/2026) 선택, 국민연금 5%/4.75%·건강보험 3.595%·장기요양 13.90%/13.14%·고용보험 1.0%/0.9%·근로소득세(간이세액표 근사)·지방소득세 10% 항목별 공제액과 월 실수령액 즉시 계산, 주요 연봉 구간표(3,000만~1억 2,000만 원) | 국민연금공단·건강보험공단·4대보험 정보연계센터·국세청, 소득세법 (2026-12, 2027·2026년 요율) |
 | 퇴직금 계산기 | `/tools/severance-calculator/` | 입사일·퇴사일로 재직일수(양끝 포함)·평균임금 산정기간(퇴직일 이전 3개월, 달력 일수) 자동 계산, 1년(365일) 미만 지급 대상 아님 안내, 최근 3개월 급여 총액·연간 상여금·연차수당(각 3/12) → 1일 평균임금, 세전 퇴직금(평균임금 × 30일 × 재직일수 ÷ 365), 퇴직소득세(간이: 근속연수공제·환산급여공제·기본세율)·지방소득세 10%·실수령액 | 근로기준법 제2조·시행령 제2조, 근로자퇴직급여 보장법 제4·8·9조, 소득세법 제48조·제55조 (2026-12) |
-| 실업급여(구직급여) 계산기 | `/tools/unemployment-calculator/` | 만 나이(50세 이상/미만)·고용보험 가입기간(1년 미만~10년 이상)·퇴직 전 3개월 월평균 세전 급여 → 2026년 기준 1일 상한액 68,100원(기초일액 113,500원 × 60%)·하한액 66,048원(최저임금 10,320원 × 8시간 × 80%) 적용 1일 구직급여액, 소정급여일수 120~270일, 예상 총 수령액·30일 환산 | 고용보험법 제45조·제46조·제50조·별표 1, 시행령 제68조, 2026년 최저임금 고시 (2026-12) |
+| 실업급여(구직급여) 계산기 | `/tools/unemployment-calculator/` | 만 나이(50세 이상/미만)·고용보험 가입기간(1년 미만~10년 이상)·퇴직 전 3개월 월평균 세전 급여 → 이직 연도별 상·하한(2026년 68,100원·66,048원, 2027년 하한 68,480원·상한 개정안은 예정 표시) 적용 1일 구직급여액, 소정급여일수 120~270일, 예상 총 수령액·30일 환산 | 고용보험법 제45조·제46조·제50조·별표 1, 시행령 제68조, 2026년 최저임금 고시 (2026-12) |
 | 연차 개수·미사용 연차수당 계산기 | `/tools/annual-leave-calculator/` | 입사일·기준일(또는 만 근속연수)·월 통상임금·사용 연차 일수 → 근속 기간(년·개월), 총 발생 연차(1년 미만 1개월 개근 시 1일·최대 11일, 1년 이상 15일, 3년 이상 최초 1년 초과 매 2년 1일 가산·최대 25일), 잔여 연차, 1일 통상임금(월 통상임금 ÷ 209시간 × 8시간), 예상 미사용 연차수당(세전), 다음 연차 발생일 | 근로기준법 제60조(시행 2026-12-10), 고용노동부 통상임금 행정해석(월급 ÷ 209시간 × 8시간) (2026-12) |
 | 2026 연말정산 예상 환급액 계산기 | `/tools/year-end-tax-calculator/` | 총급여·부양가족·신용카드·체크카드·월세·연금저축·IRP·기납부세액 → 근로소득공제, 인적공제, 4대보험료 소득공제 추정, 신용카드 소득공제(2026년 귀속 자녀 수 가산 한도), 연금계좌·월세·자녀·근로소득세액공제 → 예상 환급액(13월의 월급) 또는 추가 납부액, 공제 한도 달성률 | 국세청 2026년 연말정산 개정세법 안내(2026-12-16), 소득세법 제47·55·59조, 조특법 제95의2·126의2 (2026-12) |
-| 2026 최저시급·주휴수당 알바 월급 계산기 | `/tools/part-time-pay-calculator/` | 시급(기본 2026 최저시급 10,320원)·일 근무시간·주 근무일수 → 주휴수당(주 15시간 이상, 주 소정÷40×8), 주급, 월 소정근로시간(209시간 기준)·세전 월급, 4대보험(국민연금 4.75%·건강 3.595%·장기요양 13.14%·고용 0.9%) 또는 3.3% 원천징수 후 실수령액, 최저임금·수습 90%(9,288원) 확인 | 고용노동부 고시 제2025-47호(2026 최저임금 10,320원), 최저임금법 제5조, 2026년 4대보험 요율 (2026-12) |
-| 만나이·디데이(D-Day) & 기념일 계산기 | `/tools/dday-age-calculator/` | 생년월일 → 만 나이(년·개월·일), 세는나이·연 나이, 띠·별자리, 다음 생일 D-Day, 살아온 날, 태어난 요일, 100일·1000일·10000일 / 목표 날짜 → D-N·D-DAY·D+N, 주·일 / 시작일 → 100일·200일·300일·500일·1000일·1~10주년 날짜와 D-Day | 행정기본법 제60조·민법 제158조(만 나이), 그레고리력 윤년 규칙 (2026-12) |
-| 프리랜서 3.3% 원천징수 계산기 | `/tools/freelancer-tax-calculator/` | 계약 금액(세전) 또는 실수령액 역산(÷0.967)으로 소득세 3%·지방소득세 0.3% 원천징수 후 실수령액 계산, 연간 총수입·단순경비율(0~100%)·부양가족 수(본인 포함)·국민연금·건강보험료로 필요경비·사업소득금액·종합소득공제·과세표준·산출세액(기본세율 6~45%)·표준세액공제 7만 원·결정세액·지방소득세·기납부세액(연 3.3%)을 계산해 예상 환급/추가 납부 시뮬레이션 | 소득세법 제55조·제59조의4, 지방세법, 국세청 원천징수·종합소득세 안내 (2026-12) |
+| 2027·2026 최저시급·주휴수당 알바 월급 계산기 | `/tools/part-time-pay-calculator/` | 적용 연도·시급(2027년 10,700원·2026년 10,320원)·일 근무시간·주 근무일수 → 주휴수당(주 15시간 이상, 주 소정÷40×8), 주급, 월 소정근로시간(209시간 기준)·세전 월급, 4대보험(2027년 국민연금 5%·건강 3.595%·장기요양 13.90%·고용 1.0%) 또는 사업소득 원천징수(2027년 지급분 2.2%, 2026년 3.3%) 후 실수령액, 최저임금·수습 90%(9,630원/9,288원) 확인 | 고용노동부 2027년 최저임금 고시(2026-08-05, 10,700원)·고시 제2025-47호(2026년 10,320원), 최저임금법 제5조, 소득세법 제129조 (2026-12) |
+| 만 나이·D-Day·기념일 계산기 | `/tools/dday-age-calculator/` | 생년월일 → 만 나이(년·개월·일), 세는나이·연 나이, 띠·별자리, 다음 생일 D-Day, 살아온 날, 태어난 요일, 100일·1000일·10000일 / 목표 날짜 → D-N·D-DAY·D+N, 주·일 / 시작일 → 100일·200일·300일·500일·1000일·1~10주년 날짜와 D-Day | 행정기본법 제60조·민법 제158조(만 나이), 그레고리력 윤년 규칙 (2026-12) |
+| 프리랜서 원천징수 계산기 (3.3%·2.2%) | `/tools/freelancer-tax-calculator/` | 지급일 기준 원천징수율(2026년까지 3.3%, 2027-01-01 이후 2.2%, 일부 직종 3.3% 유지)로 계약 금액 → 실수령액, 실수령액 → 계약 금액 역산, 연간 총수입·단순경비율(0~100%)·부양가족 수(본인 포함)·국민연금·건강보험료로 필요경비·사업소득금액·종합소득공제·과세표준·산출세액(기본세율 6~45%)·표준세액공제 7만 원·결정세액·지방소득세·기납부세액(선택한 원천징수율)을 계산해 예상 환급/추가 납부 시뮬레이션 | 소득세법 제55조·제59조의4, 지방세법, 국세청 원천징수·종합소득세 안내 (2026-12) |
 | 신용카드 할부·수수료 계산기 | `/tools/installment-calculator/` | 결제 금액, 할부 개월 수(2~36개월, 3·6·12·24·36개월 빠른 버튼), 연 수수료율(0~100%) 또는 무이자 여부 → 원금 균등 분할 + 매월 초 잔여원금 × 월수수료율(연 ÷ 12)로 첫 회차·월 평균·마지막 회차 월 납부액, 총 할부 수수료, 총 상환액, 회차별 납부표(잔여원금·원금·수수료·월 납부액·납부 후 잔여) | 카드사 할부 수수료 고지 방식(원금 균등 분할 + 잔여원금 월수수료율) (2026-12) |
 | 전월세 전환율 계산기 (전세 ↔ 월세) | `/tools/rent-conversion-calculator/` | 전세→월세: 전세금·월세 보증금·전환율(%)로 적정 월세 = (전세금 − 보증금) × 전환율 ÷ 12, 월세→전세: 월세 보증금 + 월세 × 12 ÷ 전환율 = 적정 전세금. 법정 상한 전환율 min(연 10%, 한국은행 기준금리 3.25% + 2% = 5.25%, 2026-11-26 기준)과 비교·초과 경고, 전세자금대출 금리(%)로 월 이자·연 이자와 월세 차이 비교, 전환율 빠른 버튼(5.25%·5%·6%) | 주택임대차보호법 제7조의2·시행령 제9조, 한국은행 기준금리 3.25% (2026-11-26) |
 | 자동차 취득세·부대비용 계산기 | `/tools/car-tax-calculator/` | 차량 가액(부가세 포함 출고가) ÷ 1.1 = 과세표준, 차종별 취득세율(비영업용 승용 7%·경차 4%·승합·화물 5%·영업용 4%)과 감면(경차 75만 원, 전기차·수소차 140만 원, 다자녀 3자녀 140만 원 한도·2자녀 50% 경감/70만 원 공제, 하이브리드 감면 없음), 지역·배기량 구간별 공채 매입률(서울 12/20%·경기 8/12%·인천·부산·대구·그 외 지방)과 즉시매도 할인 부담, 등록 실비, 부대비용 합계·총 예상 구매 비용 | 지방세법 제12조 제1항 제2호, 지방세특례제한법 제22조의2·제66조·제67조, 도시철도법 시행령 별표 2·지자체 조례 (2026-12) |
@@ -35,29 +36,33 @@
 | 이미지 용량 줄이기·포맷 변환기 | `/tools/image-converter/` | JPG·PNG·WebP 변환, 최대 가로/세로 조정(비율 유지), 품질 조절, JPG 배경색 합성, 여러 장 일괄 변환, 개별 다운로드, ZIP 전체 다운로드 — **100% 브라우저 Canvas 처리, 서버 업로드 없음** | 브라우저 표준 기능 |
 | 부동산 중개보수(복비)·취득세 계산기 | `/tools/real-estate-calculator/` | 주택·오피스텔·그 외 물건의 매매·전세·월세 법정 중개보수 상한요율·한도액(월세는 보증금+월세×100, 5천만 원 미만은 ×70), 부가세 별도·포함 금액, 주택 매매 취득세(1~3% 누진·다주택 중과 8%·12%)·지방교육세·농어촌특별세(85㎡ 초과)·생애최초 감면(200만 원 한도), 오피스텔·상가 4.6% | 공인중개사법 시행규칙 제20조·별표 1·2 (2021.10 시행), 지방세법 제11조·제13조의2·제151조, 농어촌특별세법 제5조, 지방세특례제한법 제36조의3 (2026-12) |
 | BMI·기초대사량·일일 권장 칼로리 계산기 | `/tools/bmi-calorie-calculator/` | 성별·나이·키·몸무게·활동량(5단계)으로 아시아-태평양 기준 BMI·비만도 판정(저체중·정상·과체중·비만 1~3단계), 정상 체중 범위, Mifflin-St Jeor 기초대사량(BMR), 활동 계수(1.2~1.9) TDEE, 감량(−500)·유지·증량(+500) 칼로리, 목표별 단백질·탄수·지방 그램 | WHO 아시아-태평양 기준·대한비만학회 2021, Mifflin-St Jeor 공식 (2026-12) |
-| D-Day·날짜·만 나이 계산기 | `/tools/date-age-calculator/` | ① 기준일·목표일 D-Day와 100일·200일·1,000일·1주년·2주년·10주년·전역일(18/21개월) 날짜, N일·N개월·N주년 빠른 계산 ② 두 날짜 사이 일수(시작일 포함)·차이·주수·영업일(월~금)·주말·공휴일 제외 영업일 ③ 생년월일로 만 나이(세·개월·일)·연 나이·띠(12지)·다음 생일 D-Day·태어난 날부터 일수 | 그레고리력 윤년·월별 일수 규칙, 소득세법상 만 나이 기준 (2026-12) |
+| 날짜 차이·영업일·전역일 계산기 | `/tools/date-age-calculator/` | ① 기준일·목표일 D-Day와 100일·200일·1,000일·1주년·2주년·10주년·전역일(18/21개월) 날짜, N일·N개월·N주년 빠른 계산 ② 두 날짜 사이 일수(시작일 포함)·차이·주수·영업일(월~금)·주말·공휴일 제외 영업일 ③ 생년월일로 만 나이(세·개월·일)·연 나이·띠(12지)·다음 생일 D-Day·태어난 날부터 일수 | 그레고리력 윤년·월별 일수 규칙, 소득세법상 만 나이 기준 (2026-12) |
 | 평수·단위 변환기 | `/tools/unit-converter/` | ① 평 ↔ ㎡(제곱미터) 즉시 변환 — 1평 = 400/121㎡(약 3.305785㎡), 1㎡ = 0.3025평, 59㎡·84㎡·114㎡·1평·10평·25평·34평 빠른 버튼 ② 무게 kg ↔ lb ↔ g ↔ oz ③ 길이 cm ↔ inch ↔ m ↔ ft ④ 온도 ℃ ↔ ℉ — 선택 종류의 모든 단위를 한 화면에 표시 | 1평 = 400/121㎡ · 국제상용파운드 1 lb = 0.45359237 kg · 1 oz = 28.349523125 g · 1 inch = 2.54 cm · 1 ft = 30.48 cm (2026-12) |
 
-정보성 가이드 12편도 함께 들어 있습니다: `/guides/customs-duty-150-vs-200/`(관부가세 $150 vs $200),
+정보성 가이드 19편도 함께 들어 있습니다: `/guides/customs-duty-150-vs-200/`(관부가세 $150 vs $200),
 `/guides/smartstore-product-name/`(스마트스토어 상품명 50자 SEO), `/guides/resell-fee-comparison/`(판매 채널 수수료 비교 2026),
-`/guides/resume-char-count/`(자소서·SNS 글자수·바이트 기준), `/guides/salary-tax-deduction/`(2026 연봉 실수령액·4대보험·식대 절세),
+`/guides/resume-char-count/`(자소서·SNS 글자수·바이트 기준), `/guides/salary-tax-deduction/`(2027·2026 연봉 실수령액·4대보험·식대 절세),
 `/guides/real-estate-fee-tax/`(부동산 복비 상한요율·생애최초 취득세 감면), `/guides/shipping-volume-weight/`(배대지 부피무게 5000 vs 6000),
 `/guides/savings-deposit-tax/`(예금 vs 적금 이자·세금우대·비과세 절세), `/guides/bmi-calorie-diet/`(한국인 BMI 정상 범위·기초대사량·감량 칼로리),
 `/guides/pyeong-sqm-guide/`(아파트 전용면적·공급면적과 59㎡·84㎡ 평수 환산표),
-`/guides/severance-pay-tax/`(퇴직금 계산 공식·퇴직소득세 절세·IRP 과세이연), `/guides/unemployment-benefit-guide/`(실업급여 수급 조건·자진퇴사 예외·신청 절차).
+`/guides/severance-pay-tax/`(퇴직금 계산 공식·퇴직소득세 절세·IRP 과세이연), `/guides/unemployment-benefit-guide/`(실업급여 수급 조건·자진퇴사 예외·신청 절차),
+`/guides/freelancer-33-refund-guide/`(프리랜서 원천징수 환급·2027년 2.2%), `/guides/card-installment-fee-guide/`(카드 할부 수수료·무이자·중도상환),
+`/guides/rent-conversion-rate-guide/`(전월세 전환율 5.25%·전세대출 비교), `/guides/car-acquisition-tax-guide/`(자동차 취득세 감면·공채 할인),
+`/guides/stock-averaging-down-guide/`(물타기 평단가·손익분기), `/guides/annual-leave-allowance-guide/`(연차 발생 기준·미사용 연차수당),
+`/guides/minimum-wage-2027-table/`(2027 최저임금 월급표·주휴수당·실수령액).
 각 가이드는 관련 도구 CTA·표·FAQ·JSON-LD(`Article`+`FAQPage`+`BreadcrumbList`)를 포함합니다.
 
 그 밖에 홈(`/`), 소개(`/about/`), 개인정보처리방침(`/privacy/`), 이용약관(`/terms/`), 404(`/404.html`),
-`sitemap.xml`, `robots.txt`, `ads.txt.example`, OG 이미지(1200×630), favicon이 포함되어 있습니다.
+`sitemap.xml`, `robots.txt`, `ads.txt`, `ads.txt.example`, OG 이미지(1200×630), favicon이 포함되어 있습니다.
 
 ## 2. SEO·수익화 요소
 
 - 페이지마다: `<title>`, meta description, canonical, Open Graph·Twitter 카드, `theme-color`, favicon, `lang="ko"`
-- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 25종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 12편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
-- **탐색 UX (v3)**: 헤더는 7개 항목(홈 · 세금·금융 · 직장·커리어 · 쇼핑·직구 · 생활·부동산 드롭다운 · 가이드 · 소개)으로 정리하고, 홈 히어로 아래 **스티키 검색창 + 카테고리 필터 칩**(전체 25 · 💰 세금·금융 8 · 💼 직장·커리어 5 · 📦 쇼핑·직구 3 · 🏠 생활·부동산 9, 모바일 가로 스와이프)과 **인기/NEW 배지**, `?cat=` 필터 진입을 지원합니다. 푸터에는 도구 25종·가이드 18편 링크를 모두 둡니다.
-- **순환 UX (next-step)**: 모든 도구 결과 카드 직후에 **"이 계산 다음으로 많이 찾는 도구" 2개 추천 카드**(+ 해당 가이드 CTA)를 정적 마크업으로 두어 세션당 페이지뷰를 늘립니다. `assets/js/nextstep.js`가 **결과 링크 복사**(입력값↔주소 쿼리스트링 동기화·복원, 초기화 시 쿼리 제거)와 **최근 계산한 도구**(localStorage, 홈 `#recent-tools`에 최대 5개)를 담당하며 외부 요청은 없습니다.
+- JSON-LD: 홈 `WebSite`+`ItemList`+`FAQPage` / 도구 25종 `SoftwareApplication`+`FAQPage`+`BreadcrumbList` / 가이드 19편 `Article`+`FAQPage`+`BreadcrumbList` / 소개 `AboutPage` / 방침·약관 `WebPage`+`BreadcrumbList`
+- **탐색 UX (v3)**: 헤더는 7개 항목(홈 · 세금·금융 · 직장·커리어 · 쇼핑·직구 · 생활·부동산 드롭다운 · 가이드 · 소개)으로 정리하고, 홈 히어로 아래 **스티키 검색창 + 카테고리 필터 칩**(전체 25 · 💰 세금·금융 8 · 💼 직장·커리어 5 · 📦 쇼핑·직구 3 · 🏠 생활·부동산 9, 모바일 가로 스와이프)과 **인기/NEW 배지**, `?cat=` 필터 진입을 지원합니다. 푸터에는 도구 25종과 가이드 링크를 둡니다(19번째 최저임금 월급표 링크는 현재 홈·소개·알바 계산기·연봉 계산기와 해당 가이드에만 있음).
+- **순환 UX (next-step)**: 모든 도구 결과 카드 직후에 **"이 계산 다음으로 많이 찾는 도구" 2개 추천 카드**(+ 해당 가이드 CTA)를 정적 마크업으로 두어 세션당 페이지뷰를 늘립니다. `assets/js/nextstep.js`가 **결과 링크 복사**(입력값↔주소 해시 `#key=value` 동기화·복원, 초기화 시 해시 제거)와 **최근 계산한 도구**(localStorage, 홈 `#recent-tools`에 최대 5개)를 담당하며 외부 요청은 없습니다. 영문판은 `assets/js/en-common.js`가 같은 해시 방식을 씁니다. 해시는 페이지 요청에 포함되지 않아 입력값이 호스팅 서버로 가지 않고, 예전 `?key=value` 링크도 계속 열립니다.
 - 각 도구 페이지에 사용 방법, 계산식·원리, 표, FAQ(6~8문항), 관련 도구, 면책 안내를 넣어 AdSense 콘텐츠 요건을 충족하도록 작성
-- AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 승인 전에는 점선 안내 박스만 보이고 **광고 스크립트·외부 요청은 0건**
+- AdSense 자리: 홈 `mid`, 도구 페이지 `top` (`.ad-slot[data-ad-slot]`). 현재 `adsEnabled: false`라 **빈 광고 자리는 CSS로 숨기며**, `ads.js`가 광고를 붙인 자리에만 `is-active`를 추가합니다. 단, 대부분 페이지의 `<head>`에는 AdSense 사이트 확인용 스크립트가 있어 외부 요청이 발생합니다
 - `assets/js/ads.js` + `assets/js/site-config.js`: `adsEnabled: true` 와 게시자 ID·슬롯 ID를 넣으면 해당 자리에 `<ins class="adsbygoogle">`가 자동 삽입
 - 반응형(모바일 메뉴 토글), 키보드 접근성(`skip-link`, label 연결, `aria-*`), 인쇄 시 광고·헤더 숨김
 
@@ -90,8 +95,11 @@ webtool-hub/
 │  ├─ rent-conversion-calculator/index.html
 │  ├─ car-tax-calculator/index.html
 │  ├─ stock-return-calculator/index.html
-│  └─ annual-leave-calculator/index.html
-├─ guides/                          # 정보성 가이드 12편 (각 index.html)
+│  ├─ annual-leave-calculator/index.html
+│  ├─ year-end-tax-calculator/index.html
+│  ├─ part-time-pay-calculator/index.html
+│  └─ dday-age-calculator/index.html
+├─ guides/                          # 정보성 가이드 19편 (각 index.html)
 │  ├─ customs-duty-150-vs-200/
 │  ├─ smartstore-product-name/
 │  ├─ resell-fee-comparison/
@@ -103,7 +111,15 @@ webtool-hub/
 │  ├─ bmi-calorie-diet/
 │  ├─ pyeong-sqm-guide/
 │  ├─ severance-pay-tax/
-│  └─ unemployment-benefit-guide/
+│  ├─ unemployment-benefit-guide/
+│  ├─ freelancer-33-refund-guide/
+│  ├─ card-installment-fee-guide/
+│  ├─ rent-conversion-rate-guide/
+│  ├─ car-acquisition-tax-guide/
+│  ├─ stock-averaging-down-guide/
+│  ├─ annual-leave-allowance-guide/
+│  └─ minimum-wage-2027-table/
+├─ en/                              # 영문판 허브 + 계산기·유틸 7종
 ├─ assets/
 │  ├─ css/style.css                 # 공통 스타일 (외부 폰트·프레임워크 없음)
 │  ├─ js/
@@ -125,8 +141,13 @@ webtool-hub/
 │  │  ├─ savings.js                 # 예금·적금 단리·복리·과세 유형별 세후 만기 수령액 + 화면
 │  │  ├─ unitconverter.js           # 평↔㎡·무게·길이·온도 단위 변환 + 화면
 │  ├─ severance.js               # 퇴직금(평균임금·퇴직소득세 간이) 계산 + 화면
-│  ├─ unemployment.js            # 실업급여(2026년 상·하한·소정급여일수) 계산 + 화면
-│  ├─ freelancertax.js           # 프리랜서 3.3% 원천징수·실수령액 역산·단순경비율 종합소득세 환급 + 화면
+│  ├─ unemployment.js            # 실업급여(2026·2027년 상·하한·소정급여일수) 계산 + 화면
+│  ├─ parttimepay.js             # 최저시급·주휴수당·알바 월급(2027·2026) 계산 + 화면
+│  ├─ yearendtax.js              # 2026년 귀속 연말정산 예상 환급액 계산 + 화면
+│  ├─ ddayage.js                 # 만 나이·D-Day·기념일 계산 + 화면
+│  ├─ nextstep.js                # 입력값↔주소 해시 동기화·링크 복사·최근 도구
+│  ├─ en-common.js               # 영문판 테마·해시 동기화·링크 복사
+│  ├─ freelancertax.js           # 프리랜서 원천징수(3.3%·2.2%)·실수령액 역산·단순경비율 종합소득세 환급 + 화면
 │  ├─ installment.js             # 신용카드 할부(원금 균등 + 잔여원금 월수수료율)·무이자·회차별 납부표 + 화면
 │  ├─ rentconversion.js          # 전월세 전환율(전세↔월세 환산·법정 상한 5.25%·전세대출 이자 비교) + 화면
 │  ├─ cartax.js                  # 자동차 취득세(7%·감면)·공채 매입·할인·등록 실비·총 예상 구매 비용 + 화면
@@ -139,7 +160,6 @@ webtool-hub/
 ├─ scripts/
 │  ├─ configure.py                  # 도메인·AdSense·연락처 일괄 반영 + ads.txt 생성
 │  └─ make_og_images.py             # OG 이미지·아이콘 재생성 (Pillow)
-├─ tests/verify_site.py             # 헤드리스 자동 검증 (Playwright + Chromium)
 └─ README.md
 ```
 
@@ -155,7 +175,7 @@ python3 -m http.server 8000
 
 ## 5. 배포 전 1회 설정 — 사이트 주소·문의 이메일
 
-모든 HTML·sitemap·robots의 예시 주소 `https://moatool.example`과 연락처 `contact@moatool.example`을 한 번에 바꿉니다.
+사이트 주소는 이미 `https://phj1212ky.github.io`로 설정돼 있습니다. 도메인이나 연락처를 바꿀 때만 아래 명령으로 HTML·sitemap·robots를 한 번에 바꿉니다.
 
 ```bash
 python3 scripts/configure.py --site-url https://내도메인.com --contact-email hello@내도메인.com
@@ -203,7 +223,7 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
    ```bash
    python3 scripts/configure.py --site-url https://내도메인.com --adsense ca-pub-1234567890123456
    ```
-   - 승인 전에는 광고 자리가 비어 있어도 됩니다(이 상태에서 `adsEnabled: true`가 되어도 `<head>`에 AdSense 스크립트만 로드되고, 슬롯 ID가 없으면 광고 자리는 그대로 안내 박스입니다).
+   - 승인 전에는 광고 자리가 비어 있어도 됩니다(이 상태에서 `adsEnabled: true`가 되어도 `<head>`에 AdSense 스크립트만 로드되고, 슬롯 ID가 없으면 광고 자리는 계속 숨겨집니다).
    - 검토 기간은 보통 며칠~수 주, 사이트 품질·트래픽에 따라 수개월(샌드박스) 걸릴 수 있습니다.
 2. **승인 후**: AdSense → 광고 → **광고 단위별**로 디스플레이 광고 단위 3개를 만듭니다(예: `top` 도구 상단, `mid` 홈 중간, `bottom` 도구 하단). 각 단위의 숫자 ID를 확인하세요.
 3. **슬롯 연결**:
@@ -234,15 +254,16 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 | 부가세율·간이과세 부가가치율·면제 기준 | `assets/js/vat.js` | `VAT_RATE`(10)·`VALUE_RATES`(15~40)·`SIMPLIFIED_EXEMPTION`(48,000,000)·`SIMPLIFIED_PURCHASE_RATE`(0.5) |
 | 부가세 신고 일정·기준 표·FAQ·JSON-LD | `tools/vat-calculator/index.html` | '부가세 기준 요약' 표, FAQ, `application/ld+json` |
 | 대출 계산식·상환 방식 | `assets/js/loan.js` · `tools/loan-calculator/index.html` | `equalPayment`·`equalPrincipal`·`bullet`·`schedule` / 계산식 표·FAQ·JSON-LD |
-| 실수령액 요율·세액공제·기준표 | `assets/js/salary.js` · `tools/salary-calculator/index.html` | `RATES`(4.75·3.595·13.14·0.9), `PENSION_MIN`·`PENSION_MAX`, `BRACKETS`, `earnedCreditLimit`, `childMonthlyCredit` / 연봉 구간표·FAQ·JSON-LD |
+| 실수령액 요율·세액공제·기준표 | `assets/js/salary.js` · `tools/salary-calculator/index.html` | `YEARS`(2026·2027 요율, 고용보험이 확정되면 `employmentPlanned`), `PENSION_MIN`·`PENSION_MAX`, `BRACKETS`, `earnedCreditLimit`, `childMonthlyCredit` / 연봉 구간표·FAQ·JSON-LD |
 | 부피계수·단위 환산 | `assets/js/shippingweight.js` · `tools/shipping-weight-calculator/index.html` | `DIVISOR_5000`·`DIVISOR_6000`, `LB_TO_KG`, `INCH_TO_CM`, `compute` / 계산식 표·FAQ·JSON-LD |
 | 중개보수 상한요율·취득세율 | `assets/js/realestate.js` · `tools/real-estate-calculator/index.html` | `BROKERAGE`(주택 매매·임대차 구간별 요율·한도, 오피스텔 0.5/0.4, 그 외 0.9), `ACQ`(6억·9억·12억, 생애최초 200만), `standardHouseRate` / 상한요율 표·취득세 표·FAQ·JSON-LD |
 | BMI 경계·활동 계수·매크로 | `assets/js/bmi.js` · `tools/bmi-calorie-calculator/index.html` | `ACTIVITY`(1.2~1.9), `bmiBand`(18.5·23·25·30·35), `bmrMifflin`, `PROTEIN_PER_KG`(1.5), `FAT_CALORIE_RATIO`(0.25), `LOSE_DEFICIT`·`GAIN_SURPLUS`(500), `MIN_CALORIES` / BMI 판정표·계산식 표·FAQ·JSON-LD |
 | 날짜 계산·띠 기준 | `assets/js/datecalc.js` · `tools/date-age-calculator/index.html` | `ZODIAC`(12지), `addMonths`/`addYears`(말일 보정), `countWeekdaysInclusive`, `computeDday`/`computeDiff`/`computeAge` / 계산식 표·기념일 표·FAQ·JSON-LD |
 | 예적금 세율·과세 유형 | `assets/js/savings.js` · `tools/savings-calculator/index.html` | `TAX_TYPES`(일반 15.4%·세금우대 9.5%·비과세 0%), `INTEREST_TYPES`(단리·복리), `MAX_MONTHS`(120), `compute` / 세금 표·계산식 표·FAQ·JSON-LD |
 | 퇴직금 공식·퇴직소득세 공제/세율 | `assets/js/severance.js` · `tools/severance-calculator/index.html` | `SERVICE_DEDUCTION`(근속연수공제), `CONVERTED_DEDUCTION`(환산급여공제), `TAX_BRACKETS`(기본세율), `LOCAL_TAX_RATE`(10%), `MIN_WORK_DAYS`(365), `compute` / 계산식·예시 표·FAQ·JSON-LD |
-| 실업급여 상·하한·소정급여일수 | `assets/js/unemployment.js` · `tools/unemployment-calculator/index.html` | `MIN_WAGE_HOURLY`(10,320), `BASE_DAILY_CAP`(113,500), `FLOOR_RATE`(0.8), `RATE`(0.6), `AVG_DAYS_3M`(91.25), `DURATION_TABLE`, `compute` / 상·하한 표·소정급여일수 표·FAQ·JSON-LD |
-| 프리랜서 원천징수율·기본공제·표준세액공제·기본세율 | `assets/js/freelancertax.js` · `tools/freelancer-tax-calculator/index.html` | `INCOME_TAX_RATE`(0.03), `LOCAL_TAX_RATE`(0.003), `BASIC_DEDUCTION_PER_PERSON`(1,500,000), `STANDARD_TAX_CREDIT`(70,000), `TAX_BRACKETS`(기본세율 6~45%), `compute` / 계산식·예시 표·FAQ·JSON-LD |
+| 실업급여 상·하한·소정급여일수 | `assets/js/unemployment.js` · `tools/unemployment-calculator/index.html` | `RULES`(2026·2027 상·하한, 상한이 확정되면 `capConfirmed`), `MIN_WAGE_HOURLY`(10,320), `BASE_DAILY_CAP`(113,500), `FLOOR_RATE`(0.8), `RATE`(0.6), `AVG_DAYS_3M`(91.25), `DURATION_TABLE`, `compute` / 상·하한 표·소정급여일수 표·FAQ·JSON-LD |
+| 프리랜서 원천징수율·기본공제·표준세액공제·기본세율 | `assets/js/freelancertax.js` · `tools/freelancer-tax-calculator/index.html` | `RATE_33`·`RATE_22`(지급일 기준), `RATE_CHANGE_DATE`(2027-01-01), `BASIC_DEDUCTION_PER_PERSON`(1,500,000), `STANDARD_TAX_CREDIT`(70,000), `TAX_BRACKETS`(기본세율 6~45%), `compute` / 계산식·예시 표·FAQ·JSON-LD |
+| 최저임금·4대보험·원천징수(알바) | `assets/js/parttimepay.js` · `tools/part-time-pay-calculator/index.html` · `guides/minimum-wage-2027-table/index.html` | `YEARS`(2026·2027, 고용보험이 확정되면 `employmentPlanned`), `MIN_WAGE_2027`(10,700) / 가이드 표는 `MoaPartTimePay.compute` 결과이므로 요율이 바뀌면 다시 계산 |
 | 할부 개월 범위·월수수료율 방식 | `assets/js/installment.js` · `tools/installment-calculator/index.html` | `MIN_MONTHS`(2), `MAX_MONTHS`(36), `compute`(원금 균등 분할 + 회차 시작 잔여원금 × 월수수료율, 무이자 지원) / 계산식·예시 표·FAQ·JSON-LD |
 | 전월세 법정 전환율(기준금리·가산이율) | `assets/js/rentconversion.js` · `tools/rent-conversion-calculator/index.html` | `BASE_RATE`(3.25), `STATUTORY_ADD`(2.0), `STATUTORY_CAP`(10) → `LEGAL_MAX`(5.25), `compute` / 계산식·법정 상한 표·FAQ·JSON-LD |
 | 증권거래세율·기본 수수료율 | `assets/js/stockreturn.js` · `tools/stock-return-calculator/index.html` | `MARKETS`(코스피·코스닥 0.20%·코넥스 0.10%·ETF·해외주식·코인 0%), `DEFAULT_FEE_RATE`(0.015%), `compute` / 세율 표·공식 표·FAQ·JSON-LD |
@@ -282,17 +303,14 @@ python3 scripts/configure.py --site-url https://내도메인.com --contact-email
 - 소득세법 제48조(퇴직소득공제: 근속연수공제·환산급여공제), 제55조(기본세율), 제146조 제2항(연금계좌 과세이연), 지방세법 제103조의13(지방소득세 10%) · 국세청 퇴직소득 안내 <https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880&mi=6600> · 연금소득 원천징수(2026-01-01 이후 연금수령분 연차 기준 70%·60%·50%) (2026-12)
 - 증권거래세법 시행령 개정(2026-01-01 시행, 2025-12-29 매도 체결분부터): 코스피 0.05%+농어촌특별세 0.15%=0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%, 장외 0.35% · 각 증권사 국내주식 온라인 수수료 공시(2026-09 기준 0.014~0.015% + 유관기관 제비용 0.0036396%)
 - 근로기준법 제60조(시행 2026-12-10, 법률 제21784호): 1년 미만 1개월 개근 시 1일, 1년 이상 15일, 3년 이상 최초 1년 초과 매 2년 1일 가산(최대 25일) · 고용노동부 통상임금 행정해석(월급 ÷ 209시간 × 1일 8시간) · 고용노동부 1350 상담(5인 이상·주 15시간 이상 적용, 5인 미만 2027년 확대 논의)
+- 고용노동부 2027년 적용 최저임금 결정·고시(시급 10,700원·월 2,236,300원) <https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19744> · 소득세법 제129조(법률 제22151호, 2027-01-01 이후 지급분 2.2%) (2026-12)
 - 고용보험법 제45조(기초일액)·제46조(구직급여일액)·제50조·별표 1(소정급여일수), 시행령 제68조(기초일액 상한 113,500원, 2026-01-01 이후 이직자), 시행규칙 별표 2(정당한 이직 사유) · 2026년 최저임금 시간급 10,320원(고용노동부고시 제2025-47호) · 고용노동부「고용보험 안내」(2026년) — 2026년 1일 상한 68,100원·하한 66,048원(8시간) (2026-12)
 
-## 9. 자동 검증
+## 9. 검증 기록
 
-```bash
-pip install playwright pillow numpy html5lib
-python -m playwright install chromium
-python3 tests/verify_site.py
-```
+예전 검증 스크립트(`tests/verify_site.py`)는 **이 저장소에 들어 있지 않습니다.** 아래 목록은 도구 22종·가이드 12편이던 때의 점검 기록으로, 2027년 요율과 이후 추가된 페이지는 반영돼 있지 않습니다. 수정 후에는 JSON-LD 파싱, 내부 링크, 폭 390px·1280px 화면과 콘솔 오류를 다시 확인하세요.
 
-검증 항목(총 2569개 체크):
+당시 검증 항목(총 2569개 체크):
 
 1. **정적 페이지 38개**(홈·도구 22·가이드 12·소개·방침·약관·404) — 200 응답, title·description·canonical·OG·Twitter·JSON-LD(파싱 + 타입), h1 1개, 중복 id·label 연결, 이미지 로드, 내부 링크 전부 유효, 콘솔·JS 오류 0, 4xx 요청 0, **외부 네트워크 요청 0**
 2. **관부가세 계산기** — 문서 예시(250+20, 1400원, 13% → 91,854원 / 469,854원), $150·$200 경계(면세/과세), 미국 $200.01, 목록통관 불가($150 기준), 건강기능식품 자동 기준, 한미 FTA(관세 0%·부가세 42,000원), 서적(부가세 면제), IT 0%, 직접 입력 20%(448,000원), 200만원 초과 경고, 오류 처리, 초기화, 순수 함수 288케이스 독립 구현 대조
@@ -325,7 +343,7 @@ python3 tests/verify_site.py
 7. **모바일(390px)** — 메뉴 버튼 표시/토글/Escape 닫기, 가로 스크롤 없음
 8. **HTML5 파싱** — html5lib 파싱 오류 0 (도구 22종·가이드 12편 포함)
 
-> `adsEnabled: true`(AdSense 승인 후) 상태에서 검증 스크립트를 돌리면 외부 광고 스크립트 요청이 발생해 “외부 요청 0건” 검사는 결과가 달라집니다. 구조 검증은 승인 전 상태(기본값)에서 돌리는 것을 기준으로 했습니다.
+> 당시의 “외부 요청 0건” 결과는 현재와 다릅니다. 지금은 `<head>`의 AdSense 확인 스크립트가 외부 요청을 보냅니다.
 
 ## 10. 주의사항
 
@@ -334,4 +352,3 @@ python3 tests/verify_site.py
 - 글자수·바이트 계산기의 X 가중치와 인코딩 추정값은 공개 규칙을 바탕으로 한 근사치입니다. 페이지마다 실제 서비스 입력 창의 숫자가 우선이라고 안내합니다.
 - 이미지 변환기는 파일당 60MB까지, 브라우저 메모리 한도 안에서 동작합니다. HEIC 등 브라우저가 열지 못하는 형식은 오류로 표시됩니다.
 - `404.html`은 루트 기준 링크(`/tools/...`)를 씁니다. 프로젝트 하위 경로(`/저장소이름/`)에 배포하면서 404를 쓰려면 커스텀 도메인을 붙이거나 링크 앞에 저장소 이름을 넣으세요.
-- 문의 이메일 기본값 `contact@moatool.example` 은 예시입니다. 실제 운영 전 `--contact-email` 로 바꾸세요.

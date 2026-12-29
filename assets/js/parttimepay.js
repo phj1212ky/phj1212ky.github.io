@@ -15,8 +15,7 @@
  *  - 4대보험 2026년 근로자 부담: 국민연금 4.75%(기준소득월액 41만~659만 원),
  *      건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9% — 각각 10원 미만 절사
  *  - 4대보험 2027년 근로자 부담: 국민연금 5%, 건강보험 3.595%(동결), 장기요양 건강보험료의 13.90%(0.9994% ÷ 7.19%),
- *      고용보험 1.0%는 '예정'(시행령 개정 입법예고, 2026-12-29 현재 공포 미확인. 현행 0.9%)
- *      → 확정되면 YEARS[2027].employmentPlanned 를 false 로, 무산되면 employment 를 0.009 로 바꾸면 됩니다.
+ *      고용보험 1.0%(시행령 개정안 2026-12-29 국무회의 의결)
  *  - 사업소득 원천징수: 2026년 지급분 3.3%(소득세 3% + 지방 0.3%), 2027-01-01 이후 지급분 2.2%(2% + 0.2%).
  *      보험모집인·의료보건용역 등 일부 직종은 2027년에도 3.3% 유지(insurance: 'tax33keep')
  *  - 소득세는 연간 환산 후 근로소득공제·인적공제(본인)·4대보험료 공제·기본세율·근로소득세액공제로 간이 계산
@@ -56,7 +55,7 @@
     2027: {
       minWage: MIN_WAGE_2027,
       pension: 0.05, health: 0.03595, longTermCareOfHealth: 0.139, employment: 0.01,
-      employmentPlanned: true, employmentCurrent: 0.009,
+      employmentPlanned: false, employmentCurrent: 0.009,
       withholdingIncome: 0.02, withholdingLocal: 0.002,
       text: { pension: '5%', health: '3.595%', longTermCare: '13.90%', employment: '1.0%', withholding: '2.2%', withholdingIncome: '2%', withholdingLocal: '0.2%' }
     }
@@ -398,13 +397,12 @@
     html += '</div>';
 
     if (r.insurance === 'four' && Y.employmentPlanned) {
-      html += '<div class="note-box warn" id="out-planned"><strong>고용보험 1.0%는 예정 요율입니다</strong> — 정부가 입법예고한 인상안(근로자 0.9% → 1.0%)으로, 2026년 12월 29일 기준 공포를 확인하지 못했습니다. 현행 0.9%가 유지되면 고용보험료는 ' + fmtWon(r.employmentIfCurrent) + '입니다. 소득세는 현행 소득세법으로 간이 계산했습니다.</div>';
     }
     if (r.withholding && r.year === 2027) {
       html += '<div class="note-box" id="out-withholding">사업소득 원천징수세율은 <strong>돈을 받는 날(지급일)</strong> 기준입니다. 2027년 1월 1일 이후 지급분부터 2.2%(소득세 2% + 지방소득세 0.2%)이고, 보험모집인·방문판매원·의료보건용역 등 일부 직종은 3.3%가 유지됩니다.</div>';
     }
 
-    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 ' + r.year + '년 최저임금 고시(시간급 ' + minWageText + ')와 ' + r.year + '년 4대보험 요율' + (Y.employmentPlanned ? '(고용보험은 예정)' : '') + '로 계산한 <strong>참고용 추정치</strong>입니다. 실제 급여는 회사 급여 규정(기본급·수당·상여 구조), 실제 근무일수·지각·조퇴, 국민연금 기준소득월액·건강보험 보수월액 정산, 부양가족 수·비과세 식대 등에 따라 달라질 수 있습니다. 5인 이상 사업장이라면 주휴수당·연장·야간·휴일 가산수당을 함께 확인하세요.</div>';
+    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 ' + r.year + '년 최저임금 고시(시간급 ' + minWageText + ')와 ' + r.year + '년 4대보험 요율' + (Y.employmentPlanned ? '(고용보험은 예정)' : '') + '로 계산한 <strong>참고용 추정치</strong>입니다. 실제 급여는 회사 급여 규정(기본급·수당·상여 구조), 실제 근무일수·지각·조퇴, 국민연금 기준소득월액·건강보험 보수월액 정산, 부양가족 수·비과세 식대 등에 따라 달라질 수 있습니다. 주휴수당은 5인 미만 사업장에도 적용되며, 5인 이상 사업장이라면 연장·야간·휴일 가산수당도 함께 확인하세요.</div>';
 
     global.MOA_RESULT_DATA = function () {
       return {

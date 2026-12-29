@@ -1,5 +1,5 @@
 /*
- * D-Day·날짜·만 나이 계산기 (datecalc.js)
+ * 날짜 차이·영업일·전역일 계산기 (datecalc.js)
  *
  * 모든 계산은 브라우저 안에서만 처리하며 입력값을 어디에도 전송·저장하지 않습니다.
  *  - 날짜는 UTC 기준 일련번호(1970-01-01 = 0)로 바꿔 시간대·서머타임 영향 없이 계산합니다.
@@ -628,7 +628,7 @@
         window.MOA_RESULT_DATA = function () {
           return {
             toolId: 'date-age-calculator',
-            title: 'D-Day·날짜·만 나이 계산기',
+            title: '날짜 차이·영업일·전역일 계산기',
             subtitle: fmtLong(r.start) + ' → ' + fmtLong(r.target),
             main: { label: 'D-Day', value: r.ddayLabel, note: r.summary },
             items: [
@@ -645,7 +645,7 @@
         window.MOA_RESULT_DATA = function () {
           return {
             toolId: 'date-age-calculator',
-            title: 'D-Day·날짜·만 나이 계산기',
+            title: '날짜 차이·영업일·전역일 계산기',
             subtitle: fmtLong(r.first) + ' ~ ' + fmtLong(r.last),
             main: { label: '총 일수 (시작일 포함)', value: fmtNum(r.inclusiveDays) + '일', note: '주·일 ' + r.weeks + '주 ' + r.remDays + '일' },
             items: [
@@ -662,7 +662,7 @@
         window.MOA_RESULT_DATA = function () {
           return {
             toolId: 'date-age-calculator',
-            title: 'D-Day·날짜·만 나이 계산기',
+            title: '날짜 차이·영업일·전역일 계산기',
             subtitle: fmtLong(r.birth) + ' 출생 · ' + fmtLong(r.base) + ' 기준',
             main: { label: '만 나이', value: '만 ' + r.ageYears + '세', note: r.ageDetail },
             items: [

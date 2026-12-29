@@ -207,7 +207,7 @@
       escapeHtml(r.ruleLabel) + ')</p>';
 
     if (r.provisional) {
-      html += '<div class="note-box warn" id="out-provisional"><strong>2027년 상한액은 예정·미확정입니다.</strong> 시행령 개정안대로 1일 상한 약 ' + fmtWon(r.dailyCap) +
+      html += '<div class="note-box warn" id="out-provisional"><strong>2027년 상한액은 예정·미확정입니다.</strong> 2026년 12월 29일 국무회의에서 상한액을 하한액의 103%에 연동하는 안이 의결됐지만 정확한 금액은 공포문 확인 전입니다. 개정안 산식인 1일 상한 약 ' + fmtWon(r.dailyCap) +
         '이 시행된다고 가정한 금액입니다. 개정 상한이 적용되지 않으면 하한액인 1일 ' + fmtWon(r.dailyFloor) + ', 총 ' + fmtWon(r.dailyFloor * r.duration) + '을 받습니다. 공포된 시행령과 고용24 모의계산으로 확인하세요.</div>';
     }
 

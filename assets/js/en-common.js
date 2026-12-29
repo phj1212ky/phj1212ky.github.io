@@ -3,8 +3,10 @@
  *
  *  - Light/dark theme toggle (html[data-theme], saved as localStorage "moatool_theme";
  *    defaults to the system colour scheme on first visit).
- *  - Inputs ↔ URL query string sync for .calc-form (shareable result links) and
- *    the "Copy link" button ([data-copy-link]). Inputs stay on the device.
+ *  - Inputs ↔ URL hash (#key=value) sync for .calc-form (shareable result links) and
+ *    the "Copy link" button ([data-copy-link]). The hash is not part of the page request,
+ *    so inputs never reach the hosting server. Textareas are only added to the link when
+ *    "Copy link" is pressed. Older ?key=value links still open.
  *  - Connects the PNG result-card buttons ([data-result-card-btn]) through MoaResultCard.
  *  - No external requests, no cookies.
  */
@@ -87,10 +89,20 @@
     done(legacyCopy(text));
   }
 
-  // ---------- Inputs ↔ URL query string ----------
+  // ---------- Inputs ↔ URL hash ----------
   var MAX_QS_LENGTH = 1200;
   var MAX_TEXT_LENGTH = 120;
   var SKIP_INPUT_TYPES = { file: 1, submit: 1, button: 1, reset: 1, hidden: 1, password: 1, image: 1 };
+
+  // Hash values win; the query string is still read for links shared before the change.
+  function readParams() {
+    var params = new URLSearchParams(window.location.search);
+    var hash = window.location.hash.slice(1);
+    if (hash.indexOf('=') !== -1) {
+      new URLSearchParams(hash).forEach(function (value, key) { params.set(key, value); });
+    }
+    return params;
+  }
 
   function fieldControls(form) {
     var els = form.querySelectorAll('input, select, textarea');
@@ -114,15 +126,8 @@
     return out;
   }
 
-  function serializeState(controls, baseParams) {
+  function serializeState(controls, includeText) {
     var params = new URLSearchParams();
-    var managed = {};
-    controls.forEach(function (c) { managed[c.key] = 1; });
-    if (baseParams) {
-      baseParams.forEach(function (value, key) {
-        if (!managed[key]) params.append(key, value);
-      });
-    }
     var radioDone = {};
     controls.forEach(function (c) {
       var el = c.el;
@@ -138,14 +143,14 @@
         return;
       }
       var val = (el.value == null) ? '' : String(el.value);
-      if (c.kind === 'text' && val.length > MAX_TEXT_LENGTH) return;
+      if (c.kind === 'text' && (!includeText || val.length > MAX_TEXT_LENGTH)) return;
       if (val !== '') params.set(c.key, val);
     });
     return params;
   }
 
   function restoreState(form, controls) {
-    var params = new URLSearchParams(window.location.search);
+    var params = readParams();
     if (!params.toString()) return;
     var restored = [];
     controls.forEach(function (c) {
@@ -175,19 +180,25 @@
         c.el.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
-    restored.forEach(function (c) {
-      var el = c.el;
-      var val = params.get(c.key);
-      if (c.kind === 'radio') { el.checked = (el.value === val); return; }
-      if (c.kind === 'checkbox') { el.checked = (val === '1' || val === 'true'); return; }
-      el.value = val;
-    });
-    restored.forEach(function (c) {
+    function isChoice(c) { return c.kind === 'radio' || c.el.tagName.toLowerCase() === 'select'; }
+    function wake(c) {
       c.el.dispatchEvent(new Event('input', { bubbles: true }));
       if (c.kind === 'checkbox' || c.kind === 'radio') {
         c.el.dispatchEvent(new Event('change', { bubbles: true }));
       }
-    });
+    }
+    function applyValue(c) {
+      var val = params.get(c.key);
+      if (c.kind === 'radio') { c.el.checked = (c.el.value === val); return; }
+      if (c.kind === 'checkbox') { c.el.checked = (val === '1' || val === 'true'); return; }
+      c.el.value = val;
+    }
+    // Wake choice fields first, then re-apply values their listeners may have overwritten.
+    restored.filter(isChoice).forEach(wake);
+    restored.forEach(applyValue);
+    // Wake the remaining inputs, then restore any choice those listeners switched.
+    restored.filter(function (c) { return !isChoice(c); }).forEach(wake);
+    restored.filter(isChoice).forEach(applyValue);
     form.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
@@ -201,23 +212,19 @@
 
     var timer = null;
 
-    function syncNow(clear) {
+    function syncNow(clear, includeText) {
       try {
-        var current = new URLSearchParams(window.location.search);
-        var params;
-        if (clear) {
-          var managed = {};
-          controls.forEach(function (c) { managed[c.key] = 1; });
-          params = new URLSearchParams();
-          current.forEach(function (value, key) {
-            if (!managed[key]) params.append(key, value);
-          });
-        } else {
-          params = serializeState(controls, current);
-        }
-        var qs = params.toString();
-        if (qs.length > MAX_QS_LENGTH) return;
-        var url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+        // Keep query parameters that are not calculator inputs (e.g. campaign tags); inputs go to the hash only.
+        var managed = {};
+        controls.forEach(function (c) { managed[c.key] = 1; });
+        var query = new URLSearchParams();
+        new URLSearchParams(window.location.search).forEach(function (value, key) {
+          if (!managed[key]) query.append(key, value);
+        });
+        var state = clear ? '' : serializeState(controls, includeText).toString();
+        if (state.length > MAX_QS_LENGTH) return;
+        var qs = query.toString();
+        var url = window.location.pathname + (qs ? '?' + qs : '') + (state ? '#' + state : '');
         window.history.replaceState(null, '', url);
       } catch (e) { /* history API unavailable */ }
     }
@@ -251,7 +258,7 @@
     Array.prototype.forEach.call(buttons, function (btn) {
       var label = btn.textContent;
       btn.addEventListener('click', function () {
-        if (state && state.syncNow) state.syncNow(false);
+        if (state && state.syncNow) state.syncNow(false, true);
         copyText(window.location.href, function (ok) {
           btn.textContent = ok ? 'Link copied' : 'Copy failed';
           setTimeout(function () { btn.textContent = label; }, 1600);

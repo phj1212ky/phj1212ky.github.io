@@ -4,8 +4,7 @@
  * 모든 계산은 브라우저 안에서만 처리하며 입력값을 어디에도 전송·저장하지 않습니다.
  * 적용 연도(2026/2027)를 고를 수 있고, 기본값은 한국시간 날짜로 정합니다(2027-01-01부터 2027).
  * 2027년 요율(근로자): 국민연금 5%, 건강보험 3.595%(동결), 장기요양 건강보험료의 13.90%(0.9994% ÷ 7.19%),
- *  고용보험 1.0%는 '예정'(시행령 개정 입법예고, 2026-12-29 현재 공포 미확인. 현행 0.9%)
- *  → 확정되면 YEARS[2027].employmentPlanned 를 false 로, 무산되면 employment 를 0.9 로 바꾸면 됩니다.
+ *  고용보험 1.0%(시행령 개정안 2026-12-29 국무회의 의결)
  * 2026년 기준(2026-12 확인) 요율:
  *  - 국민연금(근로자) 4.75% — 기준소득월액 하한 410,000원 · 상한 6,590,000원 (2026.7~2027.6)
  *  - 건강보험(근로자) 3.595% (총 7.19%의 50%)
@@ -38,7 +37,7 @@
     },
     2027: {
       pension: 5, health: 3.595, longTermCare: 13.9, employment: 1,
-      employmentPlanned: true, employmentCurrent: 0.9,
+      employmentPlanned: false, employmentCurrent: 0.9,
       text: { pension: '5%', health: '3.595%', longTermCare: '13.90%', employment: '1.0%' }
     }
   };
@@ -332,7 +331,6 @@
       '<strong>월 실수령액</strong> = 월 급여 ' + fmtWon(r.monthlyGross) + ' − 공제 ' + fmtWon(r.totalDeduction) + ' = <strong>' + fmtWon(r.monthlyNet) + '</strong></div>';
 
     if (Y.employmentPlanned) {
-      html += '<div class="note-box warn" id="out-planned"><strong>고용보험 1.0%는 예정 요율입니다</strong> — 정부가 입법예고한 인상안(근로자 0.9% → 1.0%)으로, 2026년 12월 29일 기준 공포를 확인하지 못했습니다. 현행 0.9%가 유지되면 고용보험료는 ' + fmtWon(r.employmentIfCurrent) + '입니다. 소득세는 현행 소득세법으로 계산했고, 국민연금 기준소득월액 상·하한은 2027년 7월에 다시 바뀝니다.</div>';
     }
     html += '<div class="note-box" id="out-note">이 계산기는 간이세액표를 단순화한 근사치입니다. 연말정산의 의료비·보험료·연금계좌·월세 세액공제, 출산·입양 공제, 표준세액공제 등은 반영하지 않았습니다. 실제 급여명세서·연말정산 결과와 다를 수 있으니 정확한 금액은 국세청 홈택스·근로소득 간이세액표와 회사 급여 담당에게 확인하세요.</div>';
     html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</div>';
