@@ -2,9 +2,11 @@
  * 모아툴 — 결과 직후 '다음 단계' 순환 UX 보강 (nextstep.js)
  *
  *  - 결과 링크 복사 버튼([data-copy-link]): 현재 주소(입력값 포함)를 클립보드에 복사
- *  - 입력값 ↔ 주소 쿼리스트링 동기화: 도구 페이지(.calc-form)에서 입력이 바뀌면
+ *  - 입력값 ↔ 주소 해시(#key=value) 동기화: 도구 페이지(.calc-form)에서 입력이 바뀌면
  *    history.replaceState로 주소를 갱신하고, 그 링크로 열면 입력값을 복원해 같은 결과를 보여 줍니다.
- *    (긴 글 입력은 주소에 담지 않습니다. 입력값은 서버로 전송되지 않습니다.)
+ *    해시는 페이지 요청에 포함되지 않으므로 입력값이 호스팅 서버로 가지 않습니다.
+ *    글 입력(textarea)은 '결과 링크 복사'를 누를 때만, 짧은 글에 한해 담습니다.
+ *    예전 ?key=value 링크도 계속 열립니다.
  *  - 최근 계산 기록: 도구를 열면 localStorage에 최근 사용 도구(최대 5개)를 기록하고
  *    홈의 #recent-tools 자리에 바로가기 칩으로 보여 줍니다. 입력값은 저장하지 않습니다.
  *  - 외부 요청·쿠키 없음.
@@ -105,7 +107,16 @@
     box.hidden = false;
   }
 
-  // ---------- 입력값 ↔ 주소 쿼리스트링 ----------
+  // ---------- 입력값 ↔ 주소 해시 ----------
+  // 해시 값을 우선하고, 예전 공유 링크의 쿼리스트링도 읽습니다.
+  function readParams() {
+    var params = new URLSearchParams(window.location.search);
+    var hash = window.location.hash.slice(1);
+    if (hash.indexOf('=') !== -1) {
+      new URLSearchParams(hash).forEach(function (value, key) { params.set(key, value); });
+    }
+    return params;
+  }
   function fieldControls(form) {
     var els = form.querySelectorAll('input, select, textarea');
     var out = [];
@@ -128,15 +139,8 @@
     return out;
   }
 
-  function serializeState(controls, baseParams) {
+  function serializeState(controls, includeText) {
     var params = new URLSearchParams();
-    var managed = {};
-    controls.forEach(function (c) { managed[c.key] = 1; });
-    if (baseParams) {
-      baseParams.forEach(function (value, key) {
-        if (!managed[key]) params.append(key, value);
-      });
-    }
     var radioDone = {};
     controls.forEach(function (c) {
       var el = c.el;
@@ -152,14 +156,14 @@
         return;
       }
       var val = (el.value == null) ? '' : String(el.value);
-      if (c.kind === 'text' && val.length > MAX_TEXT_LENGTH) return;
+      if (c.kind === 'text' && (!includeText || val.length > MAX_TEXT_LENGTH)) return;
       if (val !== '') params.set(c.key, val);
     });
     return params;
   }
 
   function restoreState(form, controls) {
-    var params = new URLSearchParams(window.location.search);
+    var params = readParams();
     if (!params.toString()) return;
     var restored = [];
     controls.forEach(function (c) {
@@ -190,21 +194,25 @@
         c.el.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
-    // 2) 모드 전환 때 기본값으로 덮인 입력을 복원값으로 다시 적용
-    restored.forEach(function (c) {
-      var el = c.el;
-      var val = params.get(c.key);
-      if (c.kind === 'radio') { el.checked = (el.value === val); return; }
-      if (c.kind === 'checkbox') { el.checked = (val === '1' || val === 'true'); return; }
-      el.value = val;
-    });
-    // 3) 각 도구의 계산 리스너(input/change)를 깨움
-    restored.forEach(function (c) {
+    function isChoice(c) { return c.kind === 'radio' || c.el.tagName.toLowerCase() === 'select'; }
+    function wake(c) {
       c.el.dispatchEvent(new Event('input', { bubbles: true }));
       if (c.kind === 'checkbox' || c.kind === 'radio') {
         c.el.dispatchEvent(new Event('change', { bubbles: true }));
       }
-    });
+    }
+    function applyValue(c) {
+      var val = params.get(c.key);
+      if (c.kind === 'radio') { c.el.checked = (c.el.value === val); return; }
+      if (c.kind === 'checkbox') { c.el.checked = (val === '1' || val === 'true'); return; }
+      c.el.value = val;
+    }
+    // 2) 선택 항목의 input 리스너도 먼저 깨운 뒤, 그때 기본값으로 덮인 입력을 다시 적용
+    restored.filter(isChoice).forEach(wake);
+    restored.forEach(applyValue);
+    // 3) 나머지 입력의 계산 리스너를 깨우고, 그 사이 '직접 입력' 등으로 바뀐 선택 항목을 되돌림
+    restored.filter(function (c) { return !isChoice(c); }).forEach(wake);
+    restored.filter(isChoice).forEach(applyValue);
     form.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
@@ -218,24 +226,19 @@
 
     var timer = null;
 
-    function syncNow(clear) {
+    function syncNow(clear, includeText) {
       try {
-        var current = new URLSearchParams(window.location.search);
-        var params;
-        if (clear) {
-          // 초기화: 이 도구의 입력 파라미터만 지우고 다른 파라미터는 유지
-          var managed = {};
-          controls.forEach(function (c) { managed[c.key] = 1; });
-          params = new URLSearchParams();
-          current.forEach(function (value, key) {
-            if (!managed[key]) params.append(key, value);
-          });
-        } else {
-          params = serializeState(controls, current);
-        }
-        var qs = params.toString();
-        if (qs.length > MAX_QS_LENGTH) return;
-        var url = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+        // 이 도구의 입력값이 아닌 쿼리(예: 유입 태그)는 그대로 두고, 입력값은 해시로만 씁니다.
+        var managed = {};
+        controls.forEach(function (c) { managed[c.key] = 1; });
+        var query = new URLSearchParams();
+        new URLSearchParams(window.location.search).forEach(function (value, key) {
+          if (!managed[key]) query.append(key, value);
+        });
+        var state = clear ? '' : serializeState(controls, includeText).toString();
+        if (state.length > MAX_QS_LENGTH) return;
+        var qs = query.toString();
+        var url = window.location.pathname + (qs ? '?' + qs : '') + (state ? '#' + state : '');
         window.history.replaceState(null, '', url);
       } catch (e) { /* history API 사용 불가 환경 무시 */ }
     }
@@ -270,7 +273,7 @@
     Array.prototype.forEach.call(buttons, function (btn) {
       var label = btn.textContent;
       btn.addEventListener('click', function () {
-        if (state && state.syncNow) state.syncNow(false);
+        if (state && state.syncNow) state.syncNow(false, true);
         copyText(window.location.href, function (ok) {
           btn.textContent = ok ? '링크 복사됨' : '복사 실패';
           setTimeout(function () { btn.textContent = label; }, 1600);

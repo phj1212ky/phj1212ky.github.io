@@ -26,8 +26,8 @@
     kosdaq: { label: '코스닥', taxRate: 0.20, note: '증권거래세 0.20%' },
     konex: { label: '코넥스', taxRate: 0.10, note: '증권거래세 0.10%' },
     etf: { label: 'ETF·ETN (거래세 없음)', taxRate: 0, note: '국내 ETF·ETN은 증권거래세 면제' },
-    overseas: { label: '해외주식 (거래세 없음)', taxRate: 0, note: '거래 단계 증권거래세 없음 — 연간 양도소득 250만 원 초과분 22%(대주주 등)는 별도' },
-    crypto: { label: '코인 (거래세 없음)', taxRate: 0, note: '거래세 없음 — 가상자산 소득 과세는 2027-01-01 시행 예정(연 250만 원 초과 22%)' }
+    overseas: { label: '해외주식 (거래세 없음)', taxRate: 0, note: '거래 단계 증권거래세 없음 — 연간 양도소득 250만 원 초과분 22%는 별도' },
+    crypto: { label: '코인 (거래세 없음)', taxRate: 0, note: '거래세 없음 — 가상자산 소득 과세는 2029-01-01 시행 예정(연 250만 원 초과 22%)' }
   };
   var DEFAULT_FEE_RATE = 0.015;   // 편도 % — 국내 온라인 대표 수수료 0.014~0.015%
   var MAX_FEE_RATE = 5;           // 편도 %
@@ -282,7 +282,7 @@
     html += '<div class="note-box" id="out-tax-note"><strong>' + escapeHtml(r.marketLabel) + ' 기준 세율</strong> — ' + escapeHtml(MARKETS[r.market].note) +
       '. 증권거래세율은 2026-01-01 시행(2025-12-29 매도체결분부터 적용) 기준이며, 매매 수수료는 증권사·계좌 유형·주문 채널에 따라 다릅니다(국내 온라인 대표 0.014~0.015%, 유관기관 제비용 약 0.0036396% 별도). 수수료율 칸에 내 계좌의 실제 편도 요율을 넣어 계산하세요.</div>';
 
-    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 공개된 세율과 입력한 수수료율을 적용한 <strong>참고용 추정치</strong>이며, 실제 정산 금액은 증권사·거래소 안내가 우선합니다. 해외주식 양도소득세(연 250만 원 초과분 22%)와 가상자산 소득 과세(2027년 시행 예정)는 이 계산에 포함되지 않았습니다.</div>';
+    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 공개된 세율과 입력한 수수료율을 적용한 <strong>참고용 추정치</strong>이며, 실제 정산 금액은 증권사·거래소 안내가 우선합니다. 해외주식 양도소득세(연 250만 원 초과분 22%)와 가상자산 소득 과세(2029년 시행 예정)는 이 계산에 포함되지 않았습니다.</div>';
 
     window.MOA_RESULT_DATA = function () {
       return {

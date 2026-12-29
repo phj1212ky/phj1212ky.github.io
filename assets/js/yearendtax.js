@@ -57,7 +57,7 @@
     { upTo: 50000000, rate: 0.15, base: 840000 },
     { upTo: 88000000, rate: 0.24, base: 6240000 },
     { upTo: 150000000, rate: 0.35, base: 15360000 },
-    { upTo: 300000000, rate: 0.38, base: 37600000 },
+    { upTo: 300000000, rate: 0.38, base: 37060000 },
     { upTo: 500000000, rate: 0.40, base: 94060000 },
     { upTo: 1000000000, rate: 0.42, base: 174060000 },
     { upTo: Infinity, rate: 0.45, base: 384060000 }
@@ -191,8 +191,9 @@
     var totalCardUse = card + debit;
     if (totalCardUse > cardThreshold) {
       var excess = totalCardUse - cardThreshold;
-      creditExcess = Math.min(card, excess);
-      debitExcess = excess - creditExcess;
+      // 최저사용금액(25%)은 공제율이 낮은 신용카드 사용분부터 채운다 (조특법 제126조의2 제2항)
+      debitExcess = Math.min(debit, excess);
+      creditExcess = excess - debitExcess;
       cardRaw = Math.round(creditExcess * RATES.cardCreditRate + debitExcess * RATES.cardDebitRate);
     }
     var cardDeduction = Math.min(cardRaw, cardLimit);

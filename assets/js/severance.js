@@ -3,7 +3,7 @@
  *
  * 모든 계산은 브라우저 안에서만 처리하며 입력값을 어디에도 전송·저장하지 않습니다.
  *  - 재직일수 = 입사일~퇴사일(양끝 포함) 일수. 365일 미만이면 퇴직금 지급 대상 아님(근로자퇴직급여 보장법 제4조).
- *  - 평균임금 산정기간 = 퇴직일 이전 3개월(퇴직일 3개월 전 같은 날 ~ 퇴직일 전날), 일수는 달력 일수로 계산.
+ *  - 평균임금 산정기간 = 퇴직일(마지막 근무일 다음 날) 이전 3개월(퇴직일 3개월 전 같은 날 ~ 마지막 근무일), 일수는 달력 일수로 계산.
  *  - 1일 평균임금 = (최근 3개월 급여 총액 + 연간 상여금×3/12 + 연간 연차수당×3/12) ÷ 3개월 일수
  *    (근로기준법 제2조 제1항 제6호, 시행령 제2조 — 상여금·연차수당은 최근 1년간 지급액의 3/12)
  *  - 세전 퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365  (근로자퇴직급여 보장법 제8조)
@@ -167,8 +167,9 @@
     if (annualLeave > MAX_AMOUNT) return { error: '연차수당이 너무 큽니다.' };
 
     var workDays = daysBetween(start, end) + 1;
-    var periodStart = addMonths(end, -3);
-    var periodDays = daysBetween(periodStart, end);
+    var leaveDate = addDays(end, 1); // 퇴직일 = 마지막 근무일 다음 날
+    var periodStart = addMonths(leaveDate, -3);
+    var periodDays = daysBetween(periodStart, leaveDate);
 
     var bonus3m = annualBonus * 3 / 12;
     var leave3m = annualLeave * 3 / 12;
@@ -310,7 +311,7 @@
 
     html += '<div class="table-wrap"><table class="data" id="out-table"><tbody>';
     html += '<tr><th scope="row">재직일수 (입사일~퇴사일)</th><td>' + fmtNum(r.workDays) + '일</td></tr>';
-    html += '<tr><th scope="row">평균임금 산정기간</th><td>' + escapeHtml(periodStartIso(r)) + ' ~ 퇴사일 전날 · ' + r.periodDays + '일</td></tr>';
+    html += '<tr><th scope="row">평균임금 산정기간</th><td>' + escapeHtml(periodStartIso(r)) + ' ~ 퇴사일(마지막 근무일) · ' + r.periodDays + '일</td></tr>';
     html += '<tr><th scope="row">최근 3개월 급여 총액</th><td>' + fmtWon(r.pay3m) + '</td></tr>';
     html += '<tr><th scope="row">연간 상여금의 3/12</th><td>' + fmtWon(r.bonus3m) + '</td></tr>';
     html += '<tr><th scope="row">연차수당의 3/12</th><td>' + fmtWon(r.leave3m) + '</td></tr>';

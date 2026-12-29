@@ -1,7 +1,8 @@
 /*
  * AdSense 광고 자리 로더
  *  - adsEnabled === true 이고 adsenseClient 가 설정된 경우에만 광고를 붙입니다.
- *  - 승인 전에는 각 페이지의 .ad-slot 자리에 안내 문구만 남습니다.
+ *  - 그 밖에는(승인 전이거나 슬롯 ID가 비면) .ad-slot 자리 전체가 숨겨집니다.
+ *    style.css가 기본으로 숨기고, 광고를 붙일 때만 is-active 클래스로 표시합니다.
  */
 (function () {
   'use strict';
@@ -29,6 +30,11 @@
     if (!slotId) return;
 
     slotEl.innerHTML = '';
+    slotEl.classList.add('is-active');
+    var label = document.createElement('span');
+    label.className = 'ad-label';
+    label.textContent = '광고';
+    slotEl.appendChild(label);
     var ins = document.createElement('ins');
     ins.className = 'adsbygoogle';
     ins.style.display = 'block';

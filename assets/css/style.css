@@ -507,36 +507,106 @@ textarea {
 }
 
 /* ---------- Ad slots ---------- */
+/* 기본은 숨김. ads.js가 실제 광고를 붙인 자리에만 is-active를 추가합니다. */
 .ad-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 96px;
+  display: none;
   margin: 26px 0;
-  border: 1.5px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
   text-align: center;
-  padding: 12px;
+}
+
+.ad-slot.is-active {
+  display: block;
+}
+
+/* 채워지지 않은 광고 자리는 빈칸으로 남기지 않습니다. */
+.ad-slot:has(ins[data-ad-status="unfilled"]) {
+  display: none;
 }
 
 .ad-slot .ad-label {
-  display: inline-block;
+  display: block;
+  margin-bottom: 4px;
   font-size: 0.72rem;
-  font-weight: 700;
   color: var(--muted);
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  padding: 1px 6px;
-  margin-right: 8px;
-  vertical-align: 1px;
 }
 
 .ad-slot ins.adsbygoogle {
   width: 100%;
+}
+
+/* ---------- 제휴 카드 · 후원 배너 (support.js) ---------- */
+.partner-slot,
+.support-card {
+  margin: 26px 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.partner-slot-title {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+}
+
+.partner-disclosure {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.partner-badge {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.partner-card-title,
+.support-title {
+  font-weight: 700;
+}
+
+.partner-card-desc,
+.support-desc,
+.support-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.partner-card-cta {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.support-title,
+.support-desc {
+  margin: 0 0 8px;
+}
+
+.support-note {
+  margin: 10px 0 0;
 }
 
 /* ---------- Calculator layout ---------- */
@@ -2511,12 +2581,6 @@ table.data tr.total td {
   border-radius: 12px;
 }
 
-.ad-slot {
-  border-radius: 14px;
-  border-color: rgba(201, 212, 228, 0.9);
-  background: rgba(255, 255, 255, 0.6);
-}
-
 .dropzone,
 .opt-panel,
 .summary-bar,
@@ -3364,11 +3428,6 @@ html[data-theme="dark"] .result-main .result-value {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-html[data-theme="dark"] .ad-slot {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: var(--border-strong);
 }
 
 html[data-theme="dark"] .table-scroll {

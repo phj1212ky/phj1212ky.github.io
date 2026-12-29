@@ -96,6 +96,12 @@
     return { y: y, m: m, d: d };
   }
 
+  /** 전역일 — 입영일을 복무 첫날로 세어 N개월이 끝나는 날(같은 날의 전날, 같은 날이 없으면 말일) */
+  function dischargeDate(p, n) {
+    var t = addMonths(p, n);
+    return t.d < p.d ? t : addDays(t, -1);
+  }
+
   function addYears(p, n) {
     var y = p.y + n;
     var d = Math.min(p.d, daysInMonth(y, p.m));
@@ -211,13 +217,14 @@
       milestone('1y', '1주년', addYears(start, 1)),
       milestone('2y', '2주년', addYears(start, 2)),
       milestone('10y', '10주년', addYears(start, 10)),
-      milestone('18m', '전역일 (18개월)', addMonths(start, 18)),
-      milestone('21m', '전역일 (21개월)', addMonths(start, 21))
+      milestone('18m', '전역일 (18개월)', dischargeDate(start, 18)),
+      milestone('21m', '전역일 (21개월)', dischargeDate(start, 21))
     ];
 
     var dAdd = addDays(start, addDaysN);
     var mAdd = addMonths(start, addMonthsN);
     var yAdd = addYears(start, addYearsN);
+    var discharge = addMonthsN > 0 ? dischargeDate(start, addMonthsN) : null;
 
     return {
       mode: 'dday',
@@ -232,7 +239,7 @@
       summary: summary,
       milestones: milestones,
       addDaysResult: { n: addDaysN, iso: formatISO(dAdd), date: dAdd, long: fmtLong(dAdd), weekday: weekdayFull(dAdd) },
-      addMonthsResult: { n: addMonthsN, iso: formatISO(mAdd), date: mAdd, long: fmtLong(mAdd), weekday: weekdayFull(mAdd), daysFromStart: diffDays(start, mAdd) },
+      addMonthsResult: { n: addMonthsN, iso: formatISO(mAdd), date: mAdd, long: fmtLong(mAdd), weekday: weekdayFull(mAdd), daysFromStart: diffDays(start, mAdd), dischargeLong: discharge ? fmtLong(discharge) : null, dischargeDays: discharge ? diffDays(start, discharge) : null },
       addYearsResult: { n: addYearsN, iso: formatISO(yAdd), date: yAdd, long: fmtLong(yAdd), weekday: weekdayFull(yAdd), daysFromStart: diffDays(start, yAdd) }
     };
   }
@@ -431,7 +438,10 @@
     html += '<div class="table-scroll"><table class="info" id="out-quick-table">';
     html += '<thead><tr><th scope="col">구분</th><th scope="col">날짜</th><th scope="col">기준일로부터</th></tr></thead><tbody>';
     html += '<tr><td id="out-add-days-label">' + suffix(r.addDaysResult.n, '일') + '</td><td class="num" id="out-add-days">' + escapeHtml(r.addDaysResult.long) + '</td><td class="num">' + (r.addDaysResult.n >= 0 ? '+' : '−') + fmtNum(Math.abs(r.addDaysResult.n)) + '일</td></tr>';
-    html += '<tr><td id="out-add-months-label">' + suffix(r.addMonthsResult.n, '개월') + ' (전역일·기념일)</td><td class="num" id="out-add-months">' + escapeHtml(r.addMonthsResult.long) + '</td><td class="num">' + (r.addMonthsResult.daysFromStart >= 0 ? '+' : '−') + fmtNum(Math.abs(r.addMonthsResult.daysFromStart)) + '일</td></tr>';
+    html += '<tr><td id="out-add-months-label">' + suffix(r.addMonthsResult.n, '개월') + ' (기념일)</td><td class="num" id="out-add-months">' + escapeHtml(r.addMonthsResult.long) + '</td><td class="num">' + (r.addMonthsResult.daysFromStart >= 0 ? '+' : '−') + fmtNum(Math.abs(r.addMonthsResult.daysFromStart)) + '일</td></tr>';
+    if (r.addMonthsResult.dischargeLong) {
+      html += '<tr><td>전역일 (' + fmtNum(r.addMonthsResult.n) + '개월 복무)</td><td class="num" id="out-discharge">' + escapeHtml(r.addMonthsResult.dischargeLong) + '</td><td class="num">+' + fmtNum(r.addMonthsResult.dischargeDays) + '일</td></tr>';
+    }
     html += '<tr><td id="out-add-years-label">' + suffix(r.addYearsResult.n, '주년') + ' (결혼기념일)</td><td class="num" id="out-add-years">' + escapeHtml(r.addYearsResult.long) + '</td><td class="num">' + (r.addYearsResult.daysFromStart >= 0 ? '+' : '−') + fmtNum(Math.abs(r.addYearsResult.daysFromStart)) + '일</td></tr>';
     html += '</tbody></table></div>';
 
@@ -448,9 +458,9 @@
       '<strong>D-Day</strong> = 목표일 − 기준일 = ' + fmtNum(r.absDiff) + '일 → <strong>' + escapeHtml(r.ddayLabel) + '</strong><br>' +
       '<strong>주·일</strong> = ' + fmtNum(r.absDiff) + '일 ÷ 7 = ' + r.weeks + '주 ' + r.remDays + '일<br>' +
       '<strong>1주년</strong> = 기준일과 같은 월·일의 다음 해 = ' + escapeHtml(r.milestones[4].long) + ' (2월 29일은 평년 2월 28일)<br>' +
-      '<strong>전역일(18개월)</strong> = 기준일 + 18개월 = ' + escapeHtml(r.milestones[7].long) + ' · <strong>전역일(21개월)</strong> = ' + escapeHtml(r.milestones[8].long) + '</div>';
+      '<strong>전역일(18개월)</strong> = 기준일 + 18개월 − 1일 = ' + escapeHtml(r.milestones[7].long) + ' · <strong>전역일(21개월)</strong> = ' + escapeHtml(r.milestones[8].long) + '</div>';
 
-    html += '<div class="note-box" id="out-note">D-Day는 기준일을 0일로 보고 목표일까지 남은(또는 지난) 날짜를 센 값입니다. 100일·1주년 기념일은 기준일을 1일째로 세는지에 따라 하루 차이가 날 수 있으니 약속·계약에서 정한 기준을 확인하세요. 전역일은 입대일(기준일)에 복무 기간을 더한 날로, 군별 복무 기간(육군·해병 18개월, 해군 20개월, 공군 21개월 등)과 실제 전역일은 다를 수 있습니다.</div>';
+    html += '<div class="note-box" id="out-note">D-Day는 기준일을 0일로 보고 목표일까지 남은(또는 지난) 날짜를 센 값입니다. 100일·1주년 기념일은 기준일을 1일째로 세는지에 따라 하루 차이가 날 수 있으니 약속·계약에서 정한 기준을 확인하세요. 전역일은 입대일(기준일)을 복무 첫날로 세어 복무 기간이 끝나는 날(N개월 후의 전날)로, 군별 복무 기간(육군·해병 18개월, 해군 20개월, 공군 21개월 등)과 실제 전역일은 다를 수 있습니다.</div>';
     html += '<div class="note-box" id="out-privacy">입력한 날짜는 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</div>';
     box.innerHTML = html;
   }
@@ -746,6 +756,7 @@
     addDays: addDays,
     addMonths: addMonths,
     addYears: addYears,
+    dischargeDate: dischargeDate,
     diffDays: diffDays,
     countWeekdaysInclusive: countWeekdaysInclusive,
     zodiacOf: zodiacOf,

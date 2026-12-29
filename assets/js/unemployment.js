@@ -5,6 +5,10 @@
  *  - 2026년 1월 1일 이후 이직자 기준 (고용보험법 제45조·제46조·제50조, 시행령 제68조)
  *      최저임금 10,320원(시간급) × 8시간 × 80% = 1일 하한액 66,048원
  *      기초일액 상한 113,500원 × 60% = 1일 상한액 68,100원
+ *  - 2027년 1월 1일 이후 이직자
+ *      하한액 = 최저임금 10,700원 × 8시간 × 80% = 68,480원 (현행 상한 68,100원보다 큼)
+ *      상한액 = 시행령 제68조 개정안(최저임금 × 8시간 × 137.4% × 60% = 70,568.64원)은 공포문을 확인하지 못해
+ *               '예정'으로만 표시. 원 미만 버림도 가정. 공포 확인 후 RULES['2027'].capConfirmed 를 true 로 바꿀 것.
  *  - 1일 평균임금(기초일액) = 이직 전 3개월 임금총액 ÷ 그 기간 총일수.
  *    이 계산기는 월평균 세전 급여를 받아 3개월(91.25일 = 365÷4) 기준으로 환산합니다.
  *      = 월평균 급여 × 3 ÷ 91.25 (= 월평균 급여 × 12 ÷ 365)
@@ -23,6 +27,18 @@
   var RATE = 0.6;                          // 기초일액의 60%
   var DAILY_FLOOR = Math.round(MIN_WAGE_HOURLY * STANDARD_HOURS * FLOOR_RATE); // 66,048원
   var DAILY_CAP = Math.round(BASE_DAILY_CAP * RATE);                           // 68,100원
+  // 이직일이 속한 해의 기준
+  var RULES = {
+    '2026': { year: 2026, minWage: MIN_WAGE_HOURLY, baseCap: BASE_DAILY_CAP, floor: DAILY_FLOOR, cap: DAILY_CAP, capConfirmed: true },
+    '2027': {
+      year: 2027,
+      minWage: 10700,
+      baseCap: 117614.4,                   // 10,700 × 8 × 137.4% (개정안)
+      floor: Math.round(10700 * STANDARD_HOURS * FLOOR_RATE), // 68,480원
+      cap: Math.floor(117614.4 * RATE + 1e-7),                // 70,568원 (개정안, 원 미만 버림 가정)
+      capConfirmed: false
+    }
+  };
   var AVG_DAYS_3M = 91.25;                 // 365 ÷ 4 (3개월 평균 일수)
 
   var INSURED_PERIODS = [
@@ -63,9 +79,22 @@
     return over50 ? row.over50 : row.under50;
   }
 
+  /** 한국시간(UTC+9) 기준 연도 — 기기 시간대와 무관하게 계산 */
+  function kstYear(ms) {
+    var t = (ms === undefined || ms === null) ? Date.now() : ms;
+    return new Date(t + 9 * 60 * 60 * 1000).getUTCFullYear();
+  }
+
+  function defaultYear(ms) {
+    return kstYear(ms) >= 2027 ? '2027' : '2026';
+  }
+
   /** 통합 계산 (순수 함수) — 화면과 테스트에서 공용 */
   function compute(input) {
     input = input || {};
+
+    // 적용 연도를 넘기지 않으면 종전과 같은 2026년 기준 (기존 호출 호환)
+    var rule = RULES[String(input.year)] || RULES['2026'];
 
     var age = toNumber(input.age);
     if (!isFinite(age) || Math.floor(age) !== age || age < 15 || age > 100) {
@@ -82,14 +111,17 @@
 
     // 기초일액 = 이직 전 3개월 임금총액 ÷ 3개월 총일수 (월평균 × 3 ÷ 91.25 = 월평균 × 12 ÷ 365)
     var dailyAvgRaw = monthly * 3 / AVG_DAYS_3M;
-    var baseCapped = dailyAvgRaw > BASE_DAILY_CAP;
-    var baseDaily = Math.min(dailyAvgRaw, BASE_DAILY_CAP);
+    var baseCapped = dailyAvgRaw > rule.baseCap;
+    var baseDaily = Math.min(dailyAvgRaw, rule.baseCap);
     var sixtyRaw = baseDaily * RATE;
     var sixtyFloored = Math.floor(sixtyRaw + 1e-7);
 
-    var capApplied = dailyAvgRaw >= BASE_DAILY_CAP;
-    var floorApplied = !capApplied && sixtyFloored < DAILY_FLOOR;
-    var daily = capApplied ? DAILY_CAP : (floorApplied ? DAILY_FLOOR : sixtyFloored);
+    var capApplied = dailyAvgRaw >= rule.baseCap;
+    var floorApplied = !capApplied && sixtyFloored < rule.floor;
+    var daily = capApplied ? rule.cap : (floorApplied ? rule.floor : sixtyFloored);
+
+    // 상한이 미확정인 해에 하한액을 넘는 금액은 개정안을 전제로 한 값
+    var provisional = !rule.capConfirmed && daily > rule.floor;
 
     var duration = durationFor(insured.id, over50);
     var total = daily * duration;
@@ -97,12 +129,17 @@
     var months = duration / 30;
 
     var ruleLabel;
-    if (capApplied) ruleLabel = '상한액 적용';
+    if (capApplied) ruleLabel = provisional ? '예정 상한액 적용(미확정)' : '상한액 적용';
     else if (floorApplied) ruleLabel = '하한액 적용';
-    else ruleLabel = '평균임금의 60% 적용';
+    else ruleLabel = provisional ? '평균임금의 60%(상한 미확정)' : '평균임금의 60% 적용';
 
     return {
-      year: YEAR,
+      year: rule.year,
+      dailyFloor: rule.floor,
+      dailyCap: rule.cap,
+      baseCap: rule.baseCap,
+      capConfirmed: rule.capConfirmed,
+      provisional: provisional,
       age: age,
       over50: over50,
       insured: insured.id,
@@ -142,9 +179,9 @@
 
   function summaryText(r) {
     if (!r || r.error) return '';
-    return '2026년 기준 실업급여(구직급여) · 1일 ' + fmtWon(r.daily) + ' (' + r.ruleLabel + ') × ' + r.duration +
+    return r.year + '년 기준 실업급여(구직급여) · 1일 ' + fmtWon(r.daily) + ' (' + r.ruleLabel + ') × ' + r.duration +
       '일 = 예상 총 수령액 ' + fmtWon(r.total) + ' · 만 ' + r.age + '세(' + (r.over50 ? '50세 이상' : '50세 미만') +
-      ') · 고용보험 ' + r.insuredName;
+      ') · 고용보험 ' + r.insuredName + (r.provisional ? ' · 2027년 상한액은 개정안 기준(미확정)' : '');
   }
 
   function render(r) {
@@ -162,12 +199,17 @@
     var html = '';
     html += '<div class="result-badge ' + badgeClass + '" id="result-badge">' + escapeHtml(r.ruleLabel) + '</div>';
     html += '<div class="result-main">';
-    html += '  <span class="result-label" id="out-main-label">1일 구직급여액 (2026년 기준)</span>';
+    html += '  <span class="result-label" id="out-main-label">1일 구직급여액 (' + r.year + '년 기준' + (r.provisional ? ' · 상한 미확정' : '') + ')</span>';
     html += '  <span class="result-value" id="out-main">' + fmtWon(r.daily) + '</span>';
     html += '</div>';
     html += '<p class="result-sub" id="out-summary">만 ' + r.age + '세(' + (r.over50 ? '50세 이상' : '50세 미만') + ') · 고용보험 ' + escapeHtml(r.insuredName) +
       ' · 소정급여일수 <strong>' + r.duration + '일</strong> → 예상 총 수령액 <strong>' + fmtWon(r.total) + '</strong> (' +
       escapeHtml(r.ruleLabel) + ')</p>';
+
+    if (r.provisional) {
+      html += '<div class="note-box warn" id="out-provisional"><strong>2027년 상한액은 예정·미확정입니다.</strong> 시행령 개정안대로 1일 상한 약 ' + fmtWon(r.dailyCap) +
+        '이 시행된다고 가정한 금액입니다. 개정 상한이 적용되지 않으면 하한액인 1일 ' + fmtWon(r.dailyFloor) + ', 총 ' + fmtWon(r.dailyFloor * r.duration) + '을 받습니다. 공포된 시행령과 고용24 모의계산으로 확인하세요.</div>';
+    }
 
     html += '<div class="stat-grid">';
     html += '  <div class="stat"><div class="stat-label">1일 구직급여액</div><div class="stat-value" id="out-daily">' + fmtWon(r.daily) + '</div></div>';
@@ -178,25 +220,25 @@
 
     html += '<div class="calc-formula" id="out-formula">' +
       '<strong>1일 평균임금(기초일액)</strong> = 월평균 ' + fmtWon(r.monthlyPay) + ' × 3개월 ÷ 91.25일 = ' + fmtWon(r.dailyAvgRaw) +
-      (r.baseCapped ? ' → 상한 ' + fmtWon(BASE_DAILY_CAP) + ' 적용' : '') + '<br>' +
+      (r.baseCapped ? ' → ' + (r.capConfirmed ? '' : '예정 ') + '상한 ' + fmtWon(r.baseCap) + ' 적용' : '') + '<br>' +
       '<strong>구직급여일액</strong> = 기초일액 ' + fmtWon(r.baseDaily) + ' × 60% = ' + fmtWon(r.sixtyFloored) +
-      (r.capApplied ? ' → 2026년 상한액 <strong>' + fmtWon(DAILY_CAP) + '</strong> 적용' : (r.floorApplied ? ' → 2026년 하한액 <strong>' + fmtWon(DAILY_FLOOR) + '</strong> 적용' : ' (상·하한 범위 내)')) + '<br>' +
+      (r.capApplied ? ' → ' + r.year + '년 ' + (r.capConfirmed ? '' : '예정 ') + '상한액 <strong>' + fmtWon(r.dailyCap) + '</strong> 적용' : (r.floorApplied ? ' → ' + r.year + '년 하한액 <strong>' + fmtWon(r.dailyFloor) + '</strong> 적용' : ' (상·하한 범위 내)')) + '<br>' +
       '<strong>예상 총 수령액</strong> = ' + fmtWon(r.daily) + ' × ' + r.duration + '일 = <strong>' + fmtWon(r.total) + '</strong></div>';
 
     html += '<div class="table-wrap"><table class="data" id="out-table"><tbody>';
     html += '<tr><th scope="row">이직 당시 만 나이</th><td>만 ' + r.age + '세 (' + (r.over50 ? '50세 이상' : '50세 미만') + ')</td></tr>';
     html += '<tr><th scope="row">고용보험 가입기간(피보험기간)</th><td>' + escapeHtml(r.insuredName) + '</td></tr>';
     html += '<tr><th scope="row">퇴직 전 3개월 월평균 세전 급여</th><td>' + fmtWon(r.monthlyPay) + '</td></tr>';
-    html += '<tr><th scope="row">1일 평균임금 (기초일액)</th><td>' + fmtWon(r.dailyAvgRaw) + (r.baseCapped ? ' → 상한 ' + fmtWon(BASE_DAILY_CAP) : '') + '</td></tr>';
+    html += '<tr><th scope="row">1일 평균임금 (기초일액)</th><td>' + fmtWon(r.dailyAvgRaw) + (r.baseCapped ? ' → ' + (r.capConfirmed ? '' : '예정 ') + '상한 ' + fmtWon(r.baseCap) : '') + '</td></tr>';
     html += '<tr><th scope="row">평균임금의 60%</th><td>' + fmtWon(r.sixtyFloored) + '</td></tr>';
-    html += '<tr><th scope="row">2026년 1일 하한액 (8시간)</th><td>' + fmtWon(DAILY_FLOOR) + '</td></tr>';
-    html += '<tr><th scope="row">2026년 1일 상한액</th><td>' + fmtWon(DAILY_CAP) + '</td></tr>';
+    html += '<tr><th scope="row">' + r.year + '년 1일 하한액 (8시간)</th><td>' + fmtWon(r.dailyFloor) + '</td></tr>';
+    html += '<tr><th scope="row">' + r.year + '년 1일 상한액</th><td>' + fmtWon(r.dailyCap) + (r.capConfirmed ? '' : ' (개정안 기준 예정·미확정)') + '</td></tr>';
     html += '<tr class="total"><th scope="row">1일 구직급여액</th><td>' + fmtWon(r.daily) + ' (' + escapeHtml(r.ruleLabel) + ')</td></tr>';
     html += '<tr><th scope="row">소정급여일수</th><td>' + r.duration + '일 (약 ' + (Math.round(r.months * 10) / 10) + '개월)</td></tr>';
     html += '<tr class="total"><th scope="row">예상 총 수령액</th><td>' + fmtWon(r.total) + '</td></tr>';
     html += '</tbody></table></div>';
 
-    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 2026년 1월 1일 이후 이직자(1일 소정근로시간 8시간) 기준의 참고용 추정치입니다. 실제 수급자격은 이직 사유(비자발적 퇴사·자진퇴사 예외), 피보험단위기간 180일 충족 여부, 이직확인서의 임금 내역을 관할 고용센터가 심사해 정합니다.</div>';
+    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. ' + (r.year === 2027 ? '2027년 1월 1일 이후' : '2026년') + ' 이직자(1일 소정근로시간 8시간) 기준의 참고용 추정치입니다. 실제 수급자격은 이직 사유(비자발적 퇴사·자진퇴사 예외), 피보험단위기간 180일 충족 여부, 이직확인서의 임금 내역을 관할 고용센터가 심사해 정합니다.</div>';
     window.MOA_RESULT_DATA = function () {
       return {
         toolId: 'unemployment-calculator',
@@ -209,7 +251,7 @@
           { label: '30일 환산', value: fmtWon(r.monthly30) },
           { label: '예상 총 수령액', value: fmtWon(r.total), emphasis: true }
         ],
-        footnote: '2026년 기준 참고용 추정치 · 실제 수급자격은 고용센터 심사로 결정됩니다'
+        footnote: r.year + '년 기준 참고용 추정치' + (r.provisional ? '(상한 미확정)' : '') + ' · 실제 수급자격은 고용센터 심사로 결정됩니다'
       };
     };
     box.innerHTML = html;
@@ -222,10 +264,16 @@
     monthlyPay: '3400000'
   };
 
+  /** 적용 연도 항목이 생기기 전에 공유된 링크는 당시와 같은 2026년 결과를 보여 줌 */
+  function isLegacyLink(search) {
+    return /[?&]unemp-(age|insured|pay)=/.test(search || '') && !/[?&]unemp-year=/.test(search || '');
+  }
+
   function initDom() {
     var form = document.getElementById('unemp-form');
     if (!form) return;
 
+    var yearSel = document.getElementById('unemp-year');
     var ageInput = document.getElementById('unemp-age');
     var insuredSel = document.getElementById('unemp-insured');
     var payInput = document.getElementById('unemp-pay');
@@ -240,6 +288,7 @@
 
     function readInputs() {
       return {
+        year: (yearSel && yearSel.value) || defaultYear(),
         age: ageInput ? ageInput.value : '',
         insured: insuredSel ? insuredSel.value : '',
         monthlyPay: payInput ? payInput.value : ''
@@ -255,6 +304,7 @@
     }
 
     function applyDefaults() {
+      setField('unemp-year', defaultYear());
       setField('unemp-age', DEFAULTS.age);
       setField('unemp-insured', DEFAULTS.insured);
       setField('unemp-pay', DEFAULTS.monthlyPay);
@@ -297,6 +347,7 @@
     }
 
     applyDefaults();
+    if (isLegacyLink(window.location && window.location.search)) setField('unemp-year', '2026');
     calculate();
   }
 
@@ -311,6 +362,9 @@
     INSURED_PERIODS: INSURED_PERIODS,
     DURATION_TABLE: DURATION_TABLE,
     DEFAULTS: DEFAULTS,
+    RULES: RULES,
+    defaultYear: defaultYear,
+    isLegacyLink: isLegacyLink,
     compute: compute,
     durationFor: durationFor,
     summaryText: summaryText

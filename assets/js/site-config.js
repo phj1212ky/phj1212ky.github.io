@@ -32,10 +32,12 @@ window.SITE_CONFIG = {
   },
   // partners: 제휴(어필리에이트) 카드. 기본은 빈 배열(표시 안 됨).
   //   항목 예) { slot: "customs-calculator", title: "...", desc: "...", cta: "보러 가기",
-  //             url: "https://...(제휴 링크)", badge: "제휴", disclosure: "" }
+  //             url: "https://...(제휴 링크)", badge: "", disclosure: "" }
   //   slot: 도구 폴더 이름("customs-calculator" | "fee-calculator" | "image-converter" | "char-counter" …)
   //         | "tools"(홈) | "*"(모든 자리)
-  //   disclosure 를 비우면 기본 대가성 고지 문구가 붙습니다.
-  partnerTitle: "함께 쓰면 좋은 도구",
+  //         도구 25종 모두와 가이드 폴더 이름을 쓸 수 있고, "guides" 는 모든 가이드입니다.
+  //   광고 표시("[광고] 이 링크로 구매하면 …")는 카드 위에 항상 붙습니다.
+  //   disclosure 는 제휴사가 따로 요구하는 문구가 있을 때만 넣으면 그 아래에 추가됩니다.
+  partnerTitle: "관련 상품 광고",
   partners: []
 };

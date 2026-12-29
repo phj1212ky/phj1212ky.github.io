@@ -36,7 +36,7 @@
   var TYPES = {
     sedan: { label: '승용차 (가솔린·디젤)', rate: 7, reduction: 'none' },
     hybrid: { label: '하이브리드 (취득세 감면 없음)', rate: 7, reduction: 'none' },
-    electric: { label: '전기차 (140만원 한도 감면)', rate: 7, reduction: 'cap', cap: 1400000 },
+    electric: { label: '전기차', rate: 7, reduction: 'cap', cap: 1400000 },
     hydrogen: { label: '수소차 (140만원 한도 감면)', rate: 7, reduction: 'cap', cap: 1400000 },
     compact: { label: '경차 (4% + 75만원 한도 감면)', rate: 4, reduction: 'cap', cap: 750000 },
     multi3: { label: '다자녀 3자녀 (140만원 한도 감면)', rate: 7, reduction: 'cap', cap: 1400000 },
@@ -44,6 +44,17 @@
     van: { label: '승합·화물 (비영업용)', rate: 5, reduction: 'none' },
     commercial: { label: '영업용', rate: 4, reduction: 'none' }
   };
+
+  // 전기차 감면(지방세특례제한법 제66조 제4항)은 2026-12-31 취득분까지.
+  // 연장안(2027년 90만원 한도)은 2026-12-29 현재 국회 본회의 통과 전입니다.
+  // 통과·공포되면 EV_CAP_FROM_2027 을 900000, EV_EXTENSION_PENDING 을 false 로 바꿉니다.
+  var EV_CAP_FROM_2027 = 0;
+  var EV_EXTENSION_PENDING = true;
+
+  function isAfter2026(now) {
+    var t = now === undefined ? Date.now() : Number(now);
+    return t >= Date.UTC(2026, 11, 31, 15); // 한국시간 2027-01-01 00:00
+  }
 
   // 지역·배기량 구간별 공채 매입률(%) — 비영업용 승용 신규등록 기준 (2026-12)
   var BONDS = {
@@ -98,7 +109,8 @@
 
     var reduction = 0;
     if (type.reduction === 'cap') {
-      reduction = Math.min(gross, type.cap);
+      var cap = typeKey === 'electric' && isAfter2026(input.now) ? EV_CAP_FROM_2027 : type.cap;
+      reduction = Math.min(gross, cap);
     } else if (type.reduction === 'half') {
       if (gross <= type.threshold) {
         reduction = Math.floor(gross * 0.5 / 10 + 1e-9) * 10;
@@ -268,6 +280,11 @@
         footnote: '참고용 추정치 · 공채 할인율·감면은 지자체 안내를 확인하세요'
       };
     };
+    if (r.type === 'electric' && EV_EXTENSION_PENDING) {
+      html += '<div class="note-box warn" id="out-ev-2027"><strong>전기차 감면 확인</strong> — 140만 원 한도 감면은 2026년 12월 31일 취득분까지입니다. ' +
+        '2027년부터 90만 원 한도로 연장하는 법안은 2026년 12월 29일 확인 기준 국회 본회의를 통과하지 않았습니다. ' +
+        (isAfter2026() ? '이 결과는 감면 없이 계산했으며, 연장되면 취득세가 최대 90만 원 줄어듭니다.' : '새해에 등록하면 취득세가 이 결과보다 늘어납니다.') + '</div>';
+    }
     box.innerHTML = html;
   }
 

@@ -39,13 +39,23 @@
   });
 
   // ---------- 제휴(파트너) 카드 ----------
-  var DEFAULT_DISCLOSURE = '이 영역에는 제휴 링크가 포함되어 있으며, 링크를 통한 구매·가입 시 모아툴이 일정 수수료를 받을 수 있습니다. 이용자에게 추가 비용은 없습니다.';
-  var partners = (Object.prototype.toString.call(cfg.partners) === '[object Array]') ? cfg.partners : [];
-  var valid = [];
-  var i;
-  for (i = 0; i < partners.length; i++) {
-    var p = partners[i];
-    if (p && typeof p.title === 'string' && p.title && httpUrl(p.url)) valid.push(p);
+  // 광고 표시는 항상 링크보다 먼저 나옵니다. 항목별 disclosure는 이 문구를 대신하지 않고 덧붙습니다.
+  var DEFAULT_DISCLOSURE = '[광고] 이 링크로 구매하면 운영자가 판매사로부터 수수료를 받습니다.';
+  var PAGE_NOTICE = '[광고] 이 페이지에는 제휴 링크가 있습니다. 그 링크로 구매하면 운영자가 판매사로부터 수수료를 받습니다.';
+  var shown = false;
+  var partners = Array.isArray(cfg.partners) ? cfg.partners : [];
+  var valid = partners.filter(function (p) {
+    return p && typeof p.title === 'string' && p.title && httpUrl(p.url);
+  });
+  // 도구·가이드 폴더 이름. 자리 이름이 "guides"처럼 공용이어도 특정 페이지를 지정할 수 있습니다.
+  var pathMatch = window.location.pathname.match(/\/(?:tools|guides)\/([a-z0-9-]+)\//);
+  var pageKey = pathMatch ? pathMatch[1] : '';
+
+  function itemsFor(key) {
+    return valid.filter(function (item) {
+      var s = (typeof item.slot === 'string' && item.slot) ? item.slot : '*';
+      return s === '*' || s === key || (pageKey && s === pageKey);
+    });
   }
 
   function el(tag, cls, text) {
@@ -55,44 +65,54 @@
     return n;
   }
 
+  // 제휴 자리 마크업이 없는 도구 페이지에는 표시할 항목이 있을 때만 본문 끝에 자리를 만듭니다.
+  var main = document.getElementById('main');
+  if (main && pageKey && !document.querySelector('[data-partner-slot]') && itemsFor(pageKey).length) {
+    var added = el('aside', 'partner-slot');
+    added.setAttribute('data-partner-slot', pageKey);
+    main.appendChild(added);
+  }
+
   var slots = document.querySelectorAll('[data-partner-slot]');
   Array.prototype.forEach.call(slots, function (slotEl) {
-    var key = slotEl.getAttribute('data-partner-slot') || '*';
-    var list = valid.filter(function (item) {
-      var s = (typeof item.slot === 'string' && item.slot) ? item.slot : '*';
-      return s === '*' || s === key;
-    });
+    var list = itemsFor(slotEl.getAttribute('data-partner-slot') || '*');
     slotEl.innerHTML = '';
     if (!list.length) {
       slotEl.hidden = true;
       return;
     }
+    slotEl.setAttribute('aria-label', '광고(제휴 링크)');
 
-    var head = el('div', 'partner-slot-head');
-    var title = (typeof cfg.partnerTitle === 'string' && cfg.partnerTitle) ? cfg.partnerTitle : '함께 쓰면 좋은 도구';
-    head.appendChild(el('h2', 'partner-slot-title', title));
-    slotEl.appendChild(head);
+    var title = (typeof cfg.partnerTitle === 'string' && cfg.partnerTitle) ? cfg.partnerTitle : '관련 상품 광고';
+    slotEl.appendChild(el('h2', 'partner-slot-title', title));
+
+    var disclosures = [DEFAULT_DISCLOSURE];
+    list.forEach(function (item) {
+      var d = item.disclosure;
+      if (typeof d === 'string' && d && disclosures.indexOf(d) === -1) disclosures.push(d);
+    });
+    disclosures.forEach(function (d) {
+      slotEl.appendChild(el('p', 'partner-disclosure', d));
+    });
 
     var grid = el('div', 'partner-grid');
-    var disclosures = [];
-    for (var j = 0; j < list.length; j++) {
-      var item = list[j];
+    list.forEach(function (item) {
       var a = el('a', 'partner-card');
       a.setAttribute('href', httpUrl(item.url));
       a.setAttribute('target', '_blank');
-      a.setAttribute('rel', 'sponsored nofollow noopener noreferrer');
-      a.appendChild(el('span', 'partner-badge', item.badge || '제휴'));
+      a.setAttribute('rel', 'sponsored noopener');
+      a.appendChild(el('span', 'partner-badge', item.badge ? '광고 · ' + item.badge : '광고'));
       a.appendChild(el('span', 'partner-card-title', item.title));
       if (typeof item.desc === 'string' && item.desc) a.appendChild(el('span', 'partner-card-desc', item.desc));
       if (typeof item.cta === 'string' && item.cta) a.appendChild(el('span', 'partner-card-cta', item.cta + ' →'));
       grid.appendChild(a);
-      var d = (typeof item.disclosure === 'string' && item.disclosure) ? item.disclosure : DEFAULT_DISCLOSURE;
-      if (disclosures.indexOf(d) === -1) disclosures.push(d);
-    }
+    });
     slotEl.appendChild(grid);
-    for (var k = 0; k < disclosures.length; k++) {
-      slotEl.appendChild(el('p', 'partner-disclosure', disclosures[k]));
-    }
     slotEl.hidden = false;
+    shown = true;
   });
+
+  // 카드가 본문 아래쪽에 있으므로, 제휴 카드가 있는 페이지는 제목 바로 아래에서도 알립니다.
+  var h1 = shown && main ? main.querySelector('h1') : null;
+  if (h1) h1.insertAdjacentElement('afterend', el('p', 'partner-disclosure', PAGE_NOTICE));
 })();
