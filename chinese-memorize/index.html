@@ -158,7 +158,25 @@ function today(){return new Date().toISOString().slice(0,10)}
 function dueList(){const t=today();return WORDS.filter(w=>{const p=S.p[w.hanzi];return p&&p.due<=t})}
 function newList(){return WORDS.filter(w=>!S.p[w.hanzi])}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
-function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* 발음 재생: 중국어 음성 선택 + cancel 직후 speak 버려지는 안드로이드 크롬 버그 회피 */
+let zhVoice=null,curUtt=null,voiceWarned=false;
+function pickZhVoice(){try{const vs=speechSynthesis.getVoices()||[];
+  zhVoice=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||vs.find(v=>/chinese|mandarin|中文|普通话/i.test(v.name))||null;
+  return zhVoice}catch(e){return null}}
+if('speechSynthesis' in window){pickZhVoice();speechSynthesis.onvoiceschanged=pickZhVoice;
+  /* 첫 터치 때 음성 목록 깨우기 (목록이 늦게 로딩되는 기기 대응) */
+  document.addEventListener('pointerdown',()=>{pickZhVoice();try{speechSynthesis.resume()}catch(e){}},{once:true});}
+function speak(txt){try{
+  if(!('speechSynthesis' in window)){if(!voiceWarned){voiceWarned=true;toast('이 브라우저는 발음 재생을 지원하지 않아요')}return}
+  if(!zhVoice)pickZhVoice();
+  const u=new SpeechSynthesisUtterance(String(txt));
+  u.lang=(zhVoice&&zhVoice.lang)||'zh-CN';if(zhVoice)u.voice=zhVoice;
+  u.rate=.85;u.pitch=1;u.volume=1;curUtt=u; /* 참조 유지: GC로 발화 사라지는 크롬 버그 방지 */
+  u.onerror=()=>{if(!zhVoice&&!voiceWarned){voiceWarned=true;toast('중국어 음성이 없어요. 휴대폰 설정에서 중국어 TTS 음성을 설치해주세요')}};
+  const go=()=>{try{speechSynthesis.resume()}catch(e){} speechSynthesis.speak(u)};
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)} /* cancel 직후 speak하면 버려짐 */
+  else go();
+}catch(e){}}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 let curScreen='home';
 function show(id){const changed=curScreen!==id;curScreen=id;['home','pinyin','pyquiz','sentence','study','quiz','list','done'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(changed)window.scrollTo(0,0)}
