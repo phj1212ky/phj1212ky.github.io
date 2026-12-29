@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>중국어 암기 — 단어부터 하루 5분</title>
-<meta name="description" content="단어부터 외우는 중국어 암기 웹앱. 단어 학습 뒤 문장·퀴즈로 이어지는 간격반복·능동 회상, 병음·성조·발음 듣기.">
+<title>중국어 암기 — 병음부터 하루 5분</title>
+<meta name="description" content="병음부터 외우는 중국어 암기 웹앱. 병음 → 단어 → 문장 순서, 단계 클리어 잠금 해제, 간격반복·능동 회상·발음 듣기.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0f1420;color:#eef1f8}
@@ -48,7 +48,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
 <div class="wrap">
   <div id="home">
     <h1>🇨🇳 중국어 암기</h1>
-    <div class="sub">단어부터 하루 5분 · 단어 → 문장 → 퀴즈 순서</div>
+    <div class="sub">병음부터 하루 5분 · 병음 → 단어 → 문장 → 퀴즈 순서</div>
     <div class="card grid">
       <div class="stat"><b id="dueCnt">0</b><span>오늘 복습</span></div>
       <div class="stat"><b id="learnedCnt">0</b><span>외운 단어</span></div>
@@ -57,12 +57,16 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
     </div>
     <div class="card"><div class="top"><span>전체 진도</span><span id="progTxt"></span></div>
       <div class="bar" style="margin-top:8px"><i id="progBar" style="width:0%"></i></div></div>
-    <div class="step"><b>1단계</b><span>단어부터 외워요</span></div>
-    <button class="btn" onclick="startSession()">▶ 단어부터 시작 (오늘의 5분)</button>
+    <div class="step"><b>1단계 병음</b><span id="pyHint">성모·운모·성조부터 익혀요</span></div>
+    <button class="btn" onclick="startPinyin()">▶ 병음부터 시작 (성모·운모·성조)</button>
+    <button class="btn gold" onclick="startPyQuiz()">🎵 병음 퀴즈 — 10문제 중 8개 맞히면 클리어!</button>
+    <div class="step"><b>2단계 단어</b><span id="wordHint">병음을 클리어하면 열려요</span></div>
+    <button class="btn" id="wordBtn" onclick="startSession()">▶ 단어 학습 (오늘의 5분)</button>
     <h3>카테고리별 단어 학습</h3>
     <div class="grid" id="cats"></div>
-    <div class="step"><b>2단계</b><span>단어 카드 안에서 문장(예문)을 봐요</span></div>
-    <div class="step"><b>3단계</b><span id="quizHint">단어를 외운 뒤 퀴즈로 확인해요</span></div>
+    <div class="step"><b>3단계 문장</b><span id="sentHint">단어 20개를 외우면 열려요</span></div>
+    <button class="btn" id="sentBtn" onclick="startSentences()">💬 문장(예문) 학습</button>
+    <div class="step"><b>퀴즈</b><span id="quizHint">단어를 외운 뒤 퀴즈로 확인해요</span></div>
     <div class="grid">
       <button class="btn alt quizBtn" onclick="startQuiz('ko')">뜻 맞히기 퀴즈</button>
       <button class="btn alt quizBtn" onclick="startQuiz('hz')">한자 맞히기 퀴즈</button>
@@ -73,11 +77,34 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
     <div class="ad">광고 영역</div>
     <div class="card" style="font-size:14px;color:#c6d0e8;line-height:1.7">
       <b>이렇게 외워요</b><br>
-      ① <b>단어부터</b> — 카드를 보고 뜻·소리를 먼저 떠올려요 (능동 회상)<br>
-      ② 🔊 발음을 듣고 성조까지 따라 말한 뒤, 문장(예문)을 봐요<br>
-      ③ 아는 정도를 솔직히 누르면, 잊기 직전에 다시 나와요 (간격반복)<br>
-      ④ 단어 학습이 끝나면 퀴즈로 확인해요. 틀린 단어는 세션 끝에서 한 번 더 나와요
+      ① <b>병음부터</b> — 성모·운모·성조 카드를 눌러 발음을 듣고 따라 말해요. 병음 퀴즈 10문제 중 8개 맞히면 클리어, 단어 단계 잠금이 풀려요<br>
+      ② <b>단어</b> — 카드를 보고 뜻·소리를 먼저 떠올려요 (능동 회상). 단어 20개를 외우면 문장 단계가 열려요<br>
+      ③ <b>문장</b> — 예문을 듣고 뜻을 떠올린 뒤 확인해요<br>
+      ④ 아는 정도를 솔직히 누르면 잊기 직전에 다시 나와요 (간격반복). 마지막은 퀴즈로 확인해요
     </div>
+  </div>
+
+  <div id="pinyin" class="hidden">
+    <div class="top"><button class="back" onclick="goHome()">← 목록</button><span id="pyPos"></span></div>
+    <div class="card" style="line-height:1.7"><b>1단계 병음</b><br>카드를 눌러 발음을 듣고 따라 말해보세요.<br>🎯 클리어 기준: <b>병음 퀴즈 10문제 중 8개 이상</b> 맞히면 2단계 단어 잠금이 풀려요.</div>
+    <div id="pyCards"></div>
+    <button class="btn gold" onclick="startPyQuiz()">🎵 병음 퀴즈 도전 (8/10 클리어)</button>
+  </div>
+
+  <div id="pyquiz" class="hidden">
+    <div class="top"><button class="back" onclick="goHome()">← 목록</button><span id="pyqPos"></span></div>
+    <div class="bar"><i id="pyqBar" style="width:0%"></i></div>
+    <div class="card flash" style="min-height:200px" id="pyqQ"></div>
+    <div id="pyqChoices"></div>
+    <button class="btn hidden" id="pyqNext" onclick="nextPyQuiz()">다음 →</button>
+  </div>
+
+  <div id="sentence" class="hidden">
+    <div class="top"><button class="back" onclick="goHome()">← 목록</button><span id="sentPos"></span></div>
+    <div class="bar"><i id="sentBar" style="width:0%"></i></div>
+    <div class="card flash" id="sentCard"></div>
+    <button class="btn alt" id="sentFlipBtn" onclick="flipSentence()">뜻 보기 (먼저 떠올려보세요)</button>
+    <button class="btn hidden" id="sentNextBtn" onclick="nextSentence()">다음 문장 →</button>
   </div>
 
   <div id="study" class="hidden">
@@ -115,7 +142,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
       <h2 id="doneTitle">오늘 학습 완료!</h2>
       <p class="ex" id="doneTxt"></p>
     </div>
-    <button class="btn gold" onclick="startQuiz('ko')">3단계 퀴즈로 확인하기</button>
+    <button class="btn gold" onclick="startQuiz('ko')">퀴즈로 확인하기</button>
     <button class="btn alt" onclick="goHome()">목록으로</button>
   </div>
 </div>
@@ -133,7 +160,7 @@ function newList(){return WORDS.filter(w=>!S.p[w.hanzi])}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
 function speak(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='zh-CN';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
-function show(id){['home','study','quiz','list','done'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function show(id){['home','pinyin','pyquiz','sentence','study','quiz','list','done'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function goHome(){renderHome();show('home')}
 function streak(){let n=0,d=new Date();const set=new Set(S.days);
   if(!set.has(today()))d.setDate(d.getDate()-1);
@@ -146,18 +173,27 @@ function renderHome(){
   document.querySelectorAll('.quizBtn').forEach(b=>b.classList.toggle('locked',seenN<5));
   quizHint.textContent=seenN<5?('단어 5개부터 외우면 퀴즈가 열려요 (지금 '+seenN+'개)'):'단어를 외웠으니 퀴즈로 확인해요';
   progTxt.textContent=learned+' / '+WORDS.length;progBar.style.width=(WORDS.length?learned/WORDS.length*100:0)+'%';
+  const pyC=!!S.pyCleared, sentC=learned>=20;
+  pyHint.textContent=pyC?'✅ 클리어! 단어 단계가 열렸어요':'성모·운모·성조부터 · 퀴즈 8/10 맞히면 클리어'+(S.pyBest?' (최고 '+S.pyBest+'/10)':'');
+  wordHint.textContent=pyC?'병음 클리어 완료 — 단어 학습 가능해요':'🔒 병음 퀴즈 8/10 클리어하면 열려요';
+  wordBtn.textContent=pyC?'▶ 단어 학습 (오늘의 5분)':'🔒 단어 학습 (병음 클리어 후 열림)';
+  wordBtn.classList.toggle('locked',!pyC);
+  sentHint.textContent=sentC?'✅ 단어 20개 달성 — 문장 학습 가능해요':'🔒 단어 20개를 외우면 열려요 (지금 '+learned+'/20)';
+  sentBtn.textContent=sentC?'💬 문장(예문) 학습':'🔒 문장 학습 (단어 20개 외우면 열림)';
+  sentBtn.classList.toggle('locked',!sentC);
   const cats=[...new Set(WORDS.map(w=>w.cat))];
   document.getElementById('cats').innerHTML=cats.map(c=>{
     const ws=WORDS.filter(w=>w.cat===c),dn=ws.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].box>=2).length;
-    return `<button class="cat" onclick="startSession('${c}')">${c}<small>${dn}/${ws.length} 외움</small></button>`}).join('');
+    return `<button class="cat" ${pyC?'':'style="opacity:.45"'} onclick="startSession('${c}')">${pyC?'':'🔒 '}${c}<small>${dn}/${ws.length} 외움</small></button>`}).join('');
 }
 /* 학습 세션: 복습 먼저 + 새 단어 10개 청크, 틀린 건 세션 끝 재등장 */
 let queue=[],qi=0,flipped=false,sessionOk=0,sessionTotal=0,retry=[];
 function startSession(cat){
+  if(!S.pyCleared){toast('🔒 병음 퀴즈 8/10 클리어하면 단어 단계가 열려요');startPinyin();return}
   let pool;
   if(cat){pool=shuffle(WORDS.filter(w=>w.cat===cat).slice())}
   else{const due=shuffle(dueList().slice());const newN=due.length>=20?0:5;pool=[...due,...shuffle(newList().slice()).slice(0,newN)]} // 복습 밀리면 신규 중단, 신규는 5개 청크
-  if(!pool.length){toast('오늘 단어 학습은 끝났어요. 3단계 퀴즈로 확인해보세요!');return}
+  if(!pool.length){toast('오늘 단어 학습은 끝났어요. 퀴즈로 확인해보세요!');return}
   queue=pool.slice(0,30);qi=0;retry=[];sessionOk=0;sessionTotal=0;show('study');renderCard();
 }
 function renderCard(){
@@ -180,12 +216,12 @@ function flip(){
   flashCard.innerHTML+=`<div class="pinyin">${w.pinyin} <span class="tone">성조 ${w.tone||''}</span></div><div class="ko">${w.ko}</div>
     <div class="mnem"><b>👀 모양 연상</b> ${w.shape||''}<br><b>👂 소리 연상</b> ${w.sound||''}<br><b>🧩 구성</b> ${w.parts||''}<br><b>✍️ 획순</b> ${w.strokes||''}</div>
     <button class="speak" onclick="event.stopPropagation();speak('${w.hanzi}')">🔊 단어 발음 듣기</button>
-    <button class="speak" onclick="event.stopPropagation();showSentence(this)">💬 2단계 문장 보기</button>
+    <button class="speak" onclick="event.stopPropagation();showSentence(this)">💬 3단계 문장 보기</button>
     <div class="ex hidden" id="exBox">${w.ex}<br><span style="color:#9aa6c2">${w.exKo}</span><br>
     <button class="speak" onclick="event.stopPropagation();speak('${w.ex.replace(/'/g,'')}')">🔊 문장 듣기</button></div>`;
   gradeBox.classList.remove('hidden');flipBtn.classList.add('hidden');speak(w.hanzi);
 }
-function showSentence(btn){const e=document.getElementById('exBox');if(e)e.classList.remove('hidden');if(btn)btn.classList.add('hidden')}
+function showSentence(btn){const learned=WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].box>=2).length;if(learned<20){toast('🔒 단어 20개를 외우면 문장이 열려요 (지금 '+learned+'/20)');return}const e=document.getElementById('exBox');if(e)e.classList.remove('hidden');if(btn)btn.classList.add('hidden')}
 function grade(g){
   const w=queue[qi];const p=S.p[w.hanzi]||{box:0,seen:0};
   p.seen++;sessionTotal++;
@@ -199,13 +235,14 @@ function grade(g){
   save();qi++;renderCard();
 }
 function finishSession(){
-  doneTitle.textContent='1단계 단어 학습 완료! 🎉';
-  doneTxt.textContent=`${sessionTotal}개 중 ${sessionOk}개 기억했어요. 내일 복습 ${WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].due<=new Date(Date.now()+864e5).toISOString().slice(0,10)).length}개가 기다리고 있어요. 이제 3단계 퀴즈로 확인해보세요.`;
+  doneTitle.textContent='2단계 단어 학습 완료! 🎉';
+  doneTxt.textContent=`${sessionTotal}개 중 ${sessionOk}개 기억했어요. 내일 복습 ${WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].due<=new Date(Date.now()+864e5).toISOString().slice(0,10)).length}개가 기다리고 있어요. 이제 퀴즈로 확인해보세요.`;
   show('done');
 }
 /* 퀴즈: 능동 회상 + 오답은 같은 카테고리에서 뽑아 헷갈리게 */
 let quizQ=[],qzi=0,quizMode='ko',quizScore=0;
 function startQuiz(mode){
+  if(!S.pyCleared){toast('🔒 병음부터 클리어해요!');startPinyin();return}
   if(WORDS.filter(w=>S.p[w.hanzi]).length<5){toast('단어부터 외워요! 단어 학습으로 갈게요');startSession();return}
   quizMode=mode;quizScore=0;qzi=0;
   const seen=WORDS.filter(w=>S.p[w.hanzi]);
@@ -254,6 +291,74 @@ function renderList(){
     return `<div class="row"><div><b style="font-size:20px">${w.hanzi}</b> <span style="color:#ffd166">${w.pinyin}</span><br><span style="color:#9aa6c2">${w.ko} · ${w.cat}</span></div>
     <div>${p?'📦'+p.box:''} <button class="speak" style="margin:0;padding:6px 12px" onclick="speak('${w.hanzi}')">🔊</button></div></div>`}).join('');
 }
+/* ===== 1단계 병음: 성모·운모·성조 ===== */
+const PY_GROUPS=[
+ {name:'성모 (첫소리 21개)',cards:[['b','爸','bà','ㅂ'],['p','怕','pà','ㅍ 거센소리'],['m','妈','mā','ㅁ'],['f','发','fā','ㅍ 입술-이'],['d','大','dà','ㄷ'],['t','他','tā','ㅌ 거센소리'],['n','拿','ná','ㄴ'],['l','拉','lā','ㄹ'],['g','哥','gē','ㄱ'],['k','客','kè','ㅋ 거센소리'],['h','喝','hē','ㅎ 목구멍'],['j','鸡','jī','ㅈ 혀끝 내림'],['q','七','qī','ㅊ 거센소리'],['x','西','xī','ㅅ 혀끝 내림'],['zh','知','zhī','ㅈ 혀 말기'],['ch','吃','chī','ㅊ 혀 말기'],['sh','是','shì','ㅅ 혀 말기'],['r','日','rì','ㄹ 혀 말기'],['z','字','zì','ㅉ'],['c','次','cì','ㅊ'],['s','四','sì','ㅆ']]},
+ {name:'운모 (모음 24개)',cards:[['a','啊','ā','아'],['o','哦','ó','오'],['e','鹅','é','어'],['i','一','yī','이'],['u','五','wǔ','우'],['ü','鱼','yú','위'],['ai','爱','ài','아이'],['ei','给','gěi','에이'],['ui','水','shuǐ','우에이'],['ao','高','gāo','아오'],['ou','口','kǒu','오우'],['iu','六','liù','이오우'],['ie','谢','xiè','이에'],['üe','月','yuè','위에'],['er','二','èr','얼'],['an','安','ān','안'],['en','恩','ēn','언'],['in','音','yīn','인'],['un','问','wèn','운'],['ün','云','yún','윈'],['ang','忙','máng','앙'],['eng','风','fēng','엉'],['ing','英','yīng','잉'],['ong','红','hóng','옹']]},
+ {name:'성조 (소리 높낮이 4개+경성)',cards:[['mā 1성','妈','mā','높고 평탄 — 엄마'],['má 2성','麻','má','올라가요 — 삼'],['mǎ 3성','马','mǎ','낮게 깔려요 — 말'],['mà 4성','骂','mà','뚝 떨어져요 — 욕하다'],['ma 경성','吗','ma','짧고 가볍게 — 의문']]}
+];
+function startPinyin(){
+  show('pinyin');
+  const seen=S.pySeen||{};const total=PY_GROUPS.reduce((a,g)=>a+g.cards.length,0);
+  pyPos.textContent='본 카드 '+Object.keys(seen).length+' / '+total+(S.pyCleared?' · ✅ 클리어':'');
+  pyCards.innerHTML=PY_GROUPS.map(g=>'<h3>'+g.name+'</h3><div class="grid">'+g.cards.map(c=>{
+    const key=c[0];return `<button class="cat" onclick="pyTap('${key}','${c[1]}')"><b style="font-size:22px;color:#ffd166">${c[0]}</b> ${seen[key]?'✓':''}<small>${c[1]} ${c[2]} · ${c[3]}</small></button>`}).join('')+'</div>').join('');
+}
+function pyTap(key,hz){S.pySeen=S.pySeen||{};S.pySeen[key]=1;save();speak(hz);startPinyin()}
+/* 병음 퀴즈: 성조 듣기 + 성모/운모 구분, 8/10 클리어 */
+let pyQ=[],pyqi=0,pyScore=0;
+function startPyQuiz(){
+  pyQ=[];pyqi=0;pyScore=0;
+  const tones=PY_GROUPS[2].cards.slice(0,4);
+  for(let i=0;i<4;i++){const c=tones[i];pyQ.push({type:'tone',hz:c[1],q:'🔊 몇 성일까요?',ans:c[0],opts:tones.map(t=>t[0])})}
+  const ini=shuffle(PY_GROUPS[0].cards.slice()).slice(0,3);
+  ini.forEach(c=>{const o=shuffle([c[0],...shuffle(PY_GROUPS[0].cards.filter(x=>x[0]!==c[0]).slice()).slice(0,3).map(x=>x[0])]);
+    pyQ.push({type:'ini',hz:c[1],q:c[2]+' 의 성모(첫소리)는?',ans:c[0],opts:o})});
+  const fin=shuffle(PY_GROUPS[1].cards.slice()).slice(0,3);
+  fin.forEach(c=>{const o=shuffle([c[0],...shuffle(PY_GROUPS[1].cards.filter(x=>x[0]!==c[0]).slice()).slice(0,3).map(x=>x[0])]);
+    pyQ.push({type:'fin',hz:c[1],q:c[2]+' 의 운모(모음)는?',ans:c[0],opts:o})});
+  pyQ=shuffle(pyQ);show('pyquiz');renderPyQuiz();
+}
+function renderPyQuiz(){
+  const q=pyQ[pyqi];
+  pyqPos.textContent=(pyqi+1)+' / 10 · 점수 '+pyScore+' · 8개 맞히면 클리어';
+  pyqBar.style.width=(pyqi/10*100)+'%';pyqNext.classList.add('hidden');
+  pyqQ.innerHTML='<div class="ko" style="font-size:28px">'+q.q+'</div><button class="speak" onclick="speak(\''+q.hz+'\')">🔊 발음 듣기</button>';
+  pyqChoices.innerHTML=q.opts.map(o=>`<button class="choice" onclick="answerPy(this,'${o}','${q.ans}')">${o}</button>`).join('');
+  speak(q.hz);
+}
+function answerPy(btn,pick,ans){
+  document.querySelectorAll('#pyqChoices .choice').forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add('ok')});
+  if(pick===ans){pyScore++}else{btn.classList.add('no')}
+  pyqNext.classList.remove('hidden');
+}
+function nextPyQuiz(){pyqi++;if(pyqi>=pyQ.length){
+  S.pyBest=Math.max(S.pyBest||0,pyScore);
+  if(pyScore>=8)S.pyCleared=true;
+  save();
+  doneTitle.textContent=S.pyCleared?'병음 클리어! 🎉':'병음 퀴즈 '+pyScore+' / 10';
+  doneTxt.textContent=S.pyCleared?'✅ 2단계 단어 잠금이 풀렸어요. 이제 단어를 외워보세요!':'8개 이상 맞혀야 클리어예요. 카드를 눌러 발음을 더 듣고 다시 도전해보세요.';
+  show('done')}else renderPyQuiz()}
+/* ===== 3단계 문장 ===== */
+let sentQ=[],senti=0,sentFlipped=false;
+function startSentences(){
+  const learned=WORDS.filter(w=>S.p[w.hanzi]&&S.p[w.hanzi].box>=2).length;
+  if(learned<20){toast('🔒 단어 20개를 외우면 문장 단계가 열려요 (지금 '+learned+'/20)');return}
+  const seen=WORDS.filter(w=>S.p[w.hanzi]);
+  sentQ=shuffle((seen.length>=10?seen:WORDS).slice()).slice(0,10);senti=0;show('sentence');renderSentence();
+}
+function renderSentence(){
+  const w=sentQ[senti];sentFlipped=false;
+  sentPos.textContent=(senti+1)+' / '+sentQ.length;sentBar.style.width=(senti/sentQ.length*100)+'%';
+  sentCard.innerHTML='<div style="font-size:30px;line-height:1.5">'+w.ex+'</div><div class="pinyin" style="font-size:18px">'+w.hanzi+' '+w.pinyin+'</div><button class="speak" onclick="speak(\''+w.ex.replace(/'/g,'')+'\')">🔊 문장 듣기</button>';
+  sentFlipBtn.classList.remove('hidden');sentNextBtn.classList.add('hidden');speak(w.ex);
+}
+function flipSentence(){if(sentFlipped)return;sentFlipped=true;const w=sentQ[senti];
+  sentCard.innerHTML+='<div class="ex">'+w.exKo+'<br><span style="color:#9aa6c2">'+w.hanzi+' — '+w.ko+'</span></div>';
+  sentFlipBtn.classList.add('hidden');sentNextBtn.classList.remove('hidden')}
+function nextSentence(){senti++;if(senti>=sentQ.length){
+  doneTitle.textContent='3단계 문장 학습 완료! 🎉';doneTxt.textContent='문장 10개를 봤어요. 퀴즈로 확인해보세요.';show('done')}else renderSentence()}
+
 renderHome();
 </script>
 </body>
