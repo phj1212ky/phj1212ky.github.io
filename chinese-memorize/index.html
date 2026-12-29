@@ -77,6 +77,11 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a3552;backgr
       <button class="btn alt quizBtn" onclick="startQuiz('tone')">🎵 성조 맞히기</button>
       <button class="btn alt" onclick="showList()">단어장 보기</button>
     </div>
+    <div class="card" style="font-size:14px;color:#c6d0e8;line-height:1.7">
+      <b>🔊 아이폰에서 소리가 작으면</b><br>
+      발음 볼륨은 이미 최대예요. 그래도 작으면 ① 옆면 <b>무음 스위치를 끄고</b>(주황색 안 보이게) ② 소리 나는 중에 <b>볼륨 버튼을 끝까지</b> 올리고 ③ 설정 → 손쉬운 사용 → 음성 콘텐츠 → 음성 → 중국어에서 <b>Tingting(향상됨)</b>을 내려받으면 더 크고 또렷해요.<br>
+      <button class="btn alt" style="margin-top:8px" onclick="speak('你好，谢谢')">🔊 소리 테스트 (최대 볼륨)</button>
+    </div>
     <div class="ad">광고 영역</div>
     <div class="card" style="font-size:14px;color:#c6d0e8;line-height:1.7">
       <b>이렇게 외워요</b><br>
@@ -165,24 +170,45 @@ function today(){return new Date().toISOString().slice(0,10)}
 function dueList(){const t=today();return WORDS.filter(w=>{const p=S.p[w.hanzi];return p&&p.due<=t})}
 function newList(){return WORDS.filter(w=>!S.p[w.hanzi])}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
-/* 발음 재생: 중국어 음성 선택 + cancel 직후 speak 버려지는 안드로이드 크롬 버그 회피 */
-let zhVoice=null,curUtt=null,voiceWarned=false;
+/* 발음 재생: 볼륨 최대(1) 고정. 아이폰은 기기 볼륨·무음 스위치를 넘을 수 없어
+   향상됨 음성 우선 선택 + 오디오 세션 playback + 터치 제스처 안에서 즉시 발화로 최대치 확보 */
+let zhVoice=null,curUtt=null,voiceWarned=false,audioCtx=null;
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pickZhVoice(){try{const vs=speechSynthesis.getVoices()||[];
-  zhVoice=vs.find(v=>/^zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||vs.find(v=>/chinese|mandarin|中文|普通话/i.test(v.name))||null;
+  const score=v=>{let n=0;const lang=(v.lang||'').replace('_','-'),name=v.name||'';
+    if(/^zh-CN/i.test(lang))n+=40;else if(/^zh/i.test(lang))n+=20;
+    if(/enhanced|premium|향상/i.test(name))n+=30; /* 향상됨 음성이 기본 음성보다 크고 또렷 */
+    if(/tingting|婷婷/i.test(name))n+=15; /* iOS 표준 중국어 음성 */
+    if(/chinese|mandarin|中文|普通话/i.test(name))n+=10;
+    if(v.localService)n+=5;return n};
+  const cands=vs.filter(v=>/^zh/i.test(v.lang)||/chinese|mandarin|中文|普通话|tingting/i.test(v.name));
+  zhVoice=cands.sort((a,b)=>score(b)-score(a))[0]||null;
   return zhVoice}catch(e){return null}}
-if('speechSynthesis' in window){pickZhVoice();speechSynthesis.onvoiceschanged=pickZhVoice;
-  /* 첫 터치 때 음성 목록 깨우기 (목록이 늦게 로딩되는 기기 대응) */
-  document.addEventListener('pointerdown',()=>{pickZhVoice();try{speechSynthesis.resume()}catch(e){}},{once:true});}
+function unlockAudio(){try{
+  if(navigator.audioSession)navigator.audioSession.type='playback'; /* 무음 스위치 영향 줄이기(iOS 17+) */
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(AC){if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume()}
+  pickZhVoice();if('speechSynthesis' in window)speechSynthesis.resume();
+}catch(e){}}
+if('speechSynthesis' in window){pickZhVoice();
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickZhVoice);
+  else speechSynthesis.onvoiceschanged=pickZhVoice;
+  /* 첫 터치 때 오디오·음성 목록 깨우기 (iOS는 제스처 없이 발화하면 작거나 막힘) */
+  document.addEventListener('pointerdown',unlockAudio,{once:true});
+  document.addEventListener('touchend',unlockAudio,{once:true});}
 function speak(txt){try{
   if(!('speechSynthesis' in window)){if(!voiceWarned){voiceWarned=true;toast('이 브라우저는 발음 재생을 지원하지 않아요')}return}
+  unlockAudio();
   if(!zhVoice)pickZhVoice();
   const u=new SpeechSynthesisUtterance(String(txt));
   u.lang=(zhVoice&&zhVoice.lang)||'zh-CN';if(zhVoice)u.voice=zhVoice;
-  u.rate=.85;u.pitch=1;u.volume=1;curUtt=u; /* 참조 유지: GC로 발화 사라지는 크롬 버그 방지 */
-  u.onerror=()=>{if(!zhVoice&&!voiceWarned){voiceWarned=true;toast('중국어 음성이 없어요. 휴대폰 설정에서 중국어 TTS 음성을 설치해주세요')}};
-  const go=()=>{try{speechSynthesis.resume()}catch(e){} speechSynthesis.speak(u)};
-  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)} /* cancel 직후 speak하면 버려짐 */
-  else go();
+  u.rate=.92;u.pitch=1;u.volume=1;curUtt=u; /* volume 1이 최대, rate는 너무 느리면 작게 들려 살짝 올림 */
+  u.onerror=()=>{if(!zhVoice&&!voiceWarned){voiceWarned=true;toast('중국어 음성이 없어요. 설정에서 중국어 음성을 내려받아주세요')}};
+  if(speechSynthesis.speaking||speechSynthesis.pending){
+    speechSynthesis.cancel();
+    if(IS_IOS)speechSynthesis.speak(u); /* iOS는 setTimeout 뒤 발화하면 제스처가 풀려 작아지거나 막힘 */
+    else setTimeout(()=>{try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)},80);
+  }else speechSynthesis.speak(u);
 }catch(e){}}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 let curScreen='home';
