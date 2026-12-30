@@ -22,6 +22,7 @@
  *    - 지방교육세: 표준세율이면 취득세 산출세액의 10%, 중과면 과세표준의 0.4%
  *    - 농어촌특별세: 전용 85㎡ 초과 주택만 과세 — 표준 0.2%, 8% 중과 0.6%, 12% 중과 1.0%
  *    - 생애최초 감면: 12억원 이하 무주택 세대 1주택, 취득세 200만원 한도(산출세액 이하면 전액 면제)
+ *      · 2026-12-29 국회 본회의 통과 지방세특례제한법 개정안: 40세 미만 청년은 300만원 한도, 주거용 오피스텔 포함(공포 전)
  *      · 부분 공제 시 지방교육세는 감면 전 산출세액 기준, 85㎡ 초과면 감면세액의 20%가 농특세로 추가
  *    - 오피스텔·상가·토지: 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = 4.6%
  *    - 세액은 10원 미만 절사
@@ -66,6 +67,7 @@
     HOUSE_STANDARD_HIGH: 900000000,
     FIRST_TIME_PRICE_LIMIT: 1200000000,
     FIRST_TIME_LIMIT: 2000000,
+    FIRST_TIME_LIMIT_YOUNG: 3000000,
     FLAT_RATE: { acquisition: 4, education: 0.4, rural: 0.2 }
   };
 
@@ -202,6 +204,8 @@
     if (count > 4) count = 4;
     var adjusted = !!input.adjusted;
     var firstTime = !!input.firstTime;
+    var firstYoung = firstTime && !!input.young;
+    var firstLimit = firstYoung ? ACQ.FIRST_TIME_LIMIT_YOUNG : ACQ.FIRST_TIME_LIMIT;
     var areaOver85 = !!input.areaOver85;
 
     var firstEligible = firstTime && price <= ACQ.FIRST_TIME_PRICE_LIMIT && count <= 1;
@@ -245,15 +249,16 @@
     var note = null;
     if (firstTime) {
       if (firstEligible) {
-        discount = Math.min(ACQ.FIRST_TIME_LIMIT, raw);
-        if (raw <= ACQ.FIRST_TIME_LIMIT) {
+        discount = Math.min(firstLimit, raw);
+        if (raw <= firstLimit) {
           acqTax = 0;
           edu = 0;
-          note = '취득세 산출세액이 한도(200만 원) 이하라 취득세와 지방교육세가 전액 면제됩니다.';
+          note = '취득세 산출세액이 한도(' + (firstYoung ? '300만 원' : '200만 원') + ') 이하라 취득세와 지방교육세가 전액 면제됩니다.';
         } else {
-          acqTax = raw - ACQ.FIRST_TIME_LIMIT;
-          note = '생애최초 감면 200만 원을 공제했습니다. 지방교육세는 감면 전 산출세액 기준입니다.';
+          acqTax = raw - firstLimit;
+          note = '생애최초 감면 ' + (firstYoung ? '300만 원(40세 미만 청년)' : '200만 원') + '을 공제했습니다. 지방교육세는 감면 전 산출세액 기준입니다.';
         }
+        if (firstYoung) note += ' 40세 미만 청년 300만 원 한도는 2026-12-29 국회 본회의를 통과한 지방세특례제한법 개정안(공포 전) 기준입니다.';
         if (areaOver85 && discount > 0) {
           rural += floor10(discount * 0.2);
           note += ' 85㎡ 초과 주택은 감면받은 취득세액의 20%가 농어촌특별세로 추가됩니다.';
@@ -274,6 +279,7 @@
       houseCount: count,
       adjusted: adjusted,
       firstTime: firstTime,
+      young: firstYoung,
       firstTimeApplied: firstEligible,
       firstTimeNote: note,
       acquisitionRaw: raw,
@@ -304,6 +310,7 @@
         houseCount: input.houseCount,
         adjusted: input.adjusted,
         firstTime: input.firstTime,
+        young: input.young,
         areaOver85: input.areaOver85
       });
       if (acquisition.error) return { error: acquisition.error };
@@ -484,6 +491,7 @@
       houseCount: '1',
       adjusted: false,
       firstTime: false,
+      young: false,
       areaOver85: false
     };
 
@@ -501,6 +509,7 @@
       document.getElementById('re-house-count').value = DEFAULTS.houseCount;
       setChecked('re-adjusted', DEFAULTS.adjusted);
       setChecked('re-first', DEFAULTS.firstTime);
+      setChecked('re-first-young', DEFAULTS.young);
       setChecked('re-area', DEFAULTS.areaOver85);
     }
 
@@ -537,6 +546,7 @@
         houseCount: document.getElementById('re-house-count').value,
         adjusted: document.getElementById('re-adjusted').checked,
         firstTime: document.getElementById('re-first').checked,
+        young: (document.getElementById('re-first-young') || {}).checked || false,
         areaOver85: document.getElementById('re-area').checked
       };
     }

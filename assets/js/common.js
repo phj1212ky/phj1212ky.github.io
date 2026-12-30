@@ -93,7 +93,9 @@
   });
 
   var yearEls = document.querySelectorAll('[data-year]');
+  var kstYear = new Date(Date.now() + 9 * 3600 * 1000).getUTCFullYear();
+  var yearText = kstYear <= 2027 ? '2026–2027' : String(kstYear);
   Array.prototype.forEach.call(yearEls, function (el) {
-    el.textContent = String(new Date().getFullYear());
+    el.textContent = yearText;
   });
 })();
