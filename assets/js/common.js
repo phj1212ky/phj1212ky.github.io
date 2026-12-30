@@ -304,3 +304,108 @@
 
   window.MoaComma = { format: format, refresh: function (root) { initAll(root || document); } };
 })();
+
+/*
+ * 모바일 표 정리: 넓은 표(열 4개 이상)는 각 행을 카드처럼 세로로 보여 줍니다.
+ *  - 표 머리글(thead)의 열 이름을 각 칸의 data-label로 붙여 어느 값인지 알 수 있게 합니다.
+ *  - 긴 문장이 들어 있는 칸은 카드에서 한 줄 전체를 차지하도록 is-long 클래스를 붙입니다.
+ *  - 계산 결과로 나중에 그려지는 표도 MutationObserver로 다시 살펴봅니다.
+ *  - 데스크톱 레이아웃은 그대로이고, 카드 스타일은 style.css의 모바일(≤640px) 규칙에서만 적용됩니다.
+ */
+(function () {
+  'use strict';
+
+  var WIDE_COLS = 3;
+  var LONG_CHARS = 14;
+
+  function cleanText(el) {
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function enhance(table) {
+    if (!table || table.nodeType !== 1) return;
+    var rows = table.rows;
+    if (!rows || !rows.length) return;
+
+    var headRow = null;
+    if (table.tHead && table.tHead.rows.length) {
+      headRow = table.tHead.rows[table.tHead.rows.length - 1];
+    }
+    var labels = [];
+    var headCols = 0;
+    if (headRow) {
+      for (var h = 0; h < headRow.cells.length; h++) {
+        labels.push(cleanText(headRow.cells[h]));
+        headCols += headRow.cells[h].colSpan || 1;
+      }
+    }
+
+    var maxCols = headCols;
+    for (var i = 0; i < rows.length; i++) {
+      var n = 0;
+      for (var j = 0; j < rows[i].cells.length; j++) n += rows[i].cells[j].colSpan || 1;
+      if (n > maxCols) maxCols = n;
+    }
+
+    var wide = maxCols >= WIDE_COLS && labels.length > 0;
+    table.classList.toggle('is-wide', wide);
+
+    if (!labels.length) return;
+    var bodies = table.tBodies;
+    for (var b = 0; b < bodies.length; b++) {
+      var trs = bodies[b].rows;
+      for (var r = 0; r < trs.length; r++) {
+        var cells = trs[r].cells;
+        var col = 0;
+        for (var c = 0; c < cells.length; c++) {
+          var cell = cells[c];
+          var span = cell.colSpan || 1;
+          if (span === 1 && labels[col]) cell.setAttribute('data-label', labels[col]);
+          if (cell.tagName === 'TD') {
+            var txt = cleanText(cell);
+            cell.classList.toggle('is-long', txt.length > LONG_CHARS);
+          }
+          col += span;
+        }
+      }
+    }
+  }
+
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    var tables = root.querySelectorAll('table.info, table.data');
+    for (var i = 0; i < tables.length; i++) enhance(tables[i]);
+  }
+
+  function start() {
+    scan(document);
+    if (!window.MutationObserver || !document.body) return;
+    var queued = false;
+    function queue() {
+      if (queued) return;
+      queued = true;
+      var run = function () { queued = false; scan(document); };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(run);
+      else window.setTimeout(run, 0);
+    }
+    var obs = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var node = added[j];
+          if (node.nodeType !== 1) continue;
+          if (node.tagName === 'TABLE' || (node.querySelector && node.querySelector('table.info, table.data'))) {
+            queue();
+            return;
+          }
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  window.MoaTables = { refresh: function (root) { scan(root || document); } };
+})();
