@@ -304,6 +304,18 @@
 
     function calculate() {
       updateCategoryField();
+      var goodsRaw = el.goods ? el.goods.value : '';
+      var exchangeRaw = el.exchange ? el.exchange.value : '';
+      if (String(goodsRaw).trim() === '' || String(exchangeRaw).trim() === '') {
+        window.MOA_RESULT_DATA = null;
+        MoaZero.show(el.result, {
+          label: '예상 관부가세 합계',
+          value: '0원',
+          hint: '물품가(USD)와 적용 환율을 입력하면 예상 관부가세를 바로 계산합니다.',
+          stats: [['관세', '0원'], ['부가세', '0원'], ['과세가격', '0원'], ['총 예상 지출', '0원']]
+        });
+        return;
+      }
       var cat = categoryById(el.category.value);
       var restricted = !!(el.restricted && el.restricted.checked) || cat.restricted;
       var dutyRate;
@@ -341,7 +353,6 @@
     if (el.reset) {
       el.reset.addEventListener('click', function () {
         form.reset();
-        el.exchange.value = '1400';
         calculate();
       });
     }

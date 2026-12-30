@@ -325,6 +325,7 @@
     var exampleBtn = document.getElementById('percent-example');
     var copyBtn = document.getElementById('percent-copy');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       discount: { price: '59000', rate: '30', extra: '0' },
       'percent-of': { total: '100000', rate: '15' },
@@ -332,6 +333,33 @@
       reverse: { part: '41300', rate: '70' },
       margin: { cost: '30000', margin: '30' }
     };
+
+    var ZERO = {
+      discount: { label: '할인 적용 최종가', value: '0원', hint: '정가와 할인율을 입력하면 할인가를 바로 계산합니다.',
+        stats: [['할인액', '0원'], ['최종가', '0원'], ['실질 할인율', '0%']] },
+      'percent-of': { label: '전체의 X%', value: '0원', hint: '전체 값과 퍼센트를 입력하면 해당 값을 계산합니다.',
+        stats: [['결과', '0원'], ['나머지', '0원']] },
+      change: { label: '증감률', value: '0%', hint: '이전 값과 이후 값을 입력하면 증감률을 계산합니다.',
+        stats: [['증감량', '0원'], ['증감률', '0%']] },
+      reverse: { label: '전체 값', value: '0원', hint: '부분 값과 비율을 입력하면 전체 값을 역산합니다.',
+        stats: [['전체 값', '0원'], ['나머지', '0원']] },
+      margin: { label: '목표 판매가', value: '0원', hint: '원가와 목표 마진율을 입력하면 판매가를 계산합니다.',
+        stats: [['목표 판매가', '0원'], ['마진액', '0원']] }
+    };
+
+    function isBlank(v) { return String(v === undefined || v === null ? '' : v).trim() === ''; }
+
+    function zeroIfBlank(v) { return isBlank(v) ? '0' : v; }
+
+    // 비어 있는 필드는 0으로 계산합니다. 0이면 계산할 수 없는 기준값만 입력 전(0 결과)으로 봅니다.
+    function isPristine(input) {
+      if (input.mode === 'discount') return isBlank(input.price);
+      if (input.mode === 'percent-of') return isBlank(input.total);
+      if (input.mode === 'change') return isBlank(input.before);
+      if (input.mode === 'reverse') return isBlank(input.part) || isBlank(input.rate);
+      if (input.mode === 'margin') return isBlank(input.cost);
+      return true;
+    }
 
     function setField(id, value) {
       var el = document.getElementById(id);
@@ -348,19 +376,19 @@
     function readInputs() {
       var mode = modeSel.value;
       if (mode === 'discount') {
-        return { mode: mode, price: document.getElementById('disc-price').value, rate: document.getElementById('disc-rate').value, extra: document.getElementById('disc-extra').value };
+        return { mode: mode, price: document.getElementById('disc-price').value, rate: zeroIfBlank(document.getElementById('disc-rate').value), extra: document.getElementById('disc-extra').value };
       }
       if (mode === 'percent-of') {
-        return { mode: mode, total: document.getElementById('pof-total').value, rate: document.getElementById('pof-rate').value };
+        return { mode: mode, total: document.getElementById('pof-total').value, rate: zeroIfBlank(document.getElementById('pof-rate').value) };
       }
       if (mode === 'change') {
-        return { mode: mode, before: document.getElementById('chg-before').value, after: document.getElementById('chg-after').value };
+        return { mode: mode, before: document.getElementById('chg-before').value, after: zeroIfBlank(document.getElementById('chg-after').value) };
       }
       if (mode === 'reverse') {
         return { mode: mode, part: document.getElementById('rev-part').value, rate: document.getElementById('rev-rate').value };
       }
       if (mode === 'margin') {
-        return { mode: mode, cost: document.getElementById('mar-cost').value, margin: document.getElementById('mar-margin').value };
+        return { mode: mode, cost: document.getElementById('mar-cost').value, margin: zeroIfBlank(document.getElementById('mar-margin').value) };
       }
       return { mode: mode };
     }
@@ -368,7 +396,13 @@
     var lastResult = null;
 
     function calculate() {
-      var r = compute(readInputs());
+      var input = readInputs();
+      if (isPristine(input)) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('percent-result'), ZERO[input.mode] || ZERO.discount);
+        return;
+      }
+      var r = compute(input);
       lastResult = r;
       render(r);
     }
@@ -400,8 +434,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        form.reset();
         modeSel.value = 'discount';
-        Object.keys(DEFAULTS).forEach(applyDefaults);
         showPanel('discount');
         calculate();
       });

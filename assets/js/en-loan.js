@@ -337,12 +337,20 @@
     var exampleBtn = document.getElementById('loan-example');
     var copyBtn = document.getElementById('loan-copy');
 
+    // Filled only by the "example" button. The initial state and Reset leave every field blank (results 0).
     var DEFAULTS = {
       method: 'equal-payment',
       principal: '300000',
       rate: '6.5',
       term: '30',
       unit: 'year'
+    };
+
+    var ZERO = {
+      label: 'Monthly payment',
+      value: '$0.00',
+      hint: 'Enter the loan amount, rate, and term to calculate your monthly payment.',
+      stats: [['Monthly payment', '$0.00'], ['Total interest', '$0.00'], ['Total repayment', '$0.00']]
     };
 
     function setField(id, value) {
@@ -353,11 +361,13 @@
     function readInputs() {
       var term = toNumber(document.getElementById('loan-term').value);
       var unit = unitSel ? unitSel.value : 'year';
-      var months = unit === 'year' ? term * 12 : term;
+      var months = term === 0 ? 0 : (unit === 'year' ? term * 12 : term);
+      var rateEl = document.getElementById('loan-rate');
+      var rateRaw = rateEl ? rateEl.value : '';
       return {
         method: methodSel.value,
         principal: document.getElementById('loan-principal').value,
-        ratePct: document.getElementById('loan-rate').value,
+        ratePct: String(rateRaw).trim() === '' ? '0' : rateRaw,
         months: months
       };
     }
@@ -365,6 +375,15 @@
     var lastResult = null;
 
     function calculate() {
+      var principalEl = document.getElementById('loan-principal');
+      var termEl = document.getElementById('loan-term');
+      var principalRaw = principalEl ? principalEl.value : '';
+      var termRaw = termEl ? termEl.value : '';
+      if (String(principalRaw).trim() === '' || String(termRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('loan-result'), ZERO);
+        return;
+      }
       var input = readInputs();
       var r = compute(input);
       lastResult = r;
@@ -411,7 +430,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        syncUnitLabel();
         calculate();
       });
     }

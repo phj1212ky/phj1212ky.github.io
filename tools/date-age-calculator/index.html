@@ -272,12 +272,12 @@
           <div class="grid-2">
             <div class="field">
               <label for="dday-start">기준일 (시작일·입대일·결혼일)</label>
-              <input class="input" type="date" id="dday-start" name="dday-start" value="2026-01-01">
+              <input class="input" type="date" id="dday-start" name="dday-start" value="">
               <span class="hint">기념일을 셀 출발 날짜입니다. 예: 만난 날, 입대일, 결혼일</span>
             </div>
             <div class="field">
               <label for="dday-target">목표일 (디데이 날짜)</label>
-              <input class="input" type="date" id="dday-target" name="dday-target" value="2027-01-01">
+              <input class="input" type="date" id="dday-target" name="dday-target" value="">
               <span class="hint">D-Day를 확인할 날짜입니다. 기준일보다 빠르면 D+N으로 표시됩니다.</span>
             </div>
           </div>
@@ -290,7 +290,7 @@
             <div class="field">
               <label for="dday-add-days">N일 후 (100일·1,000일)</label>
               <div class="input-group">
-                <input class="input" type="text" id="dday-add-days" name="dday-add-days" inputmode="numeric" step="1" min="0" value="100" autocomplete="off" data-comma>
+                <input class="input" type="text" id="dday-add-days" name="dday-add-days" inputmode="numeric" step="1" min="0" value="" autocomplete="off" data-comma placeholder="0">
                 <span class="unit">일</span>
               </div>
               <span class="hint">기준일에 일수를 더한 날짜</span>
@@ -298,7 +298,7 @@
             <div class="field">
               <label for="dday-add-months">N개월 후 (전역일)</label>
               <div class="input-group">
-                <input class="input" type="number" id="dday-add-months" name="dday-add-months" inputmode="numeric" step="1" min="0" value="18" autocomplete="off">
+                <input class="input" type="number" id="dday-add-months" name="dday-add-months" inputmode="numeric" step="1" min="0" value="" autocomplete="off" placeholder="0">
                 <span class="unit">개월</span>
               </div>
               <span class="hint">육군·해병 18개월, 해군 20개월, 공군 21개월 — 전역일은 N개월 후의 전날로 따로 표시합니다.</span>
@@ -306,7 +306,7 @@
             <div class="field">
               <label for="dday-add-years">N주년 후 (결혼기념일)</label>
               <div class="input-group">
-                <input class="input" type="number" id="dday-add-years" name="dday-add-years" inputmode="numeric" step="1" min="0" value="1" autocomplete="off">
+                <input class="input" type="number" id="dday-add-years" name="dday-add-years" inputmode="numeric" step="1" min="0" value="" autocomplete="off" placeholder="0">
                 <span class="unit">주년</span>
               </div>
               <span class="hint">1주년 · 10주년 · 20주년 같은 기념일</span>
@@ -318,19 +318,19 @@
           <div class="grid-2">
             <div class="field">
               <label for="diff-start">시작일</label>
-              <input class="input" type="date" id="diff-start" name="diff-start" value="2026-01-01">
+              <input class="input" type="date" id="diff-start" name="diff-start" value="">
               <span class="hint">기간의 첫날</span>
             </div>
             <div class="field">
               <label for="diff-end">종료일</label>
-              <input class="input" type="date" id="diff-end" name="diff-end" value="2026-12-31">
+              <input class="input" type="date" id="diff-end" name="diff-end" value="">
               <span class="hint">기간의 마지막 날 (빠르면 두 날짜를 바꿔 계산)</span>
             </div>
           </div>
           <div class="field">
             <label for="diff-holidays">기간 안의 공휴일 수 (선택)</label>
             <div class="input-group">
-              <input class="input" type="number" id="diff-holidays" name="diff-holidays" inputmode="numeric" min="0" step="1" value="0" autocomplete="off">
+              <input class="input" type="number" id="diff-holidays" name="diff-holidays" inputmode="numeric" min="0" step="1" value="" autocomplete="off" placeholder="0">
               <span class="unit">일</span>
             </div>
             <span class="hint">설·추석·신정처럼 기간 안의 공휴일 수를 직접 넣으면 영업일에서 뺍니다.</span>
@@ -341,12 +341,12 @@
           <div class="grid-2">
             <div class="field">
               <label for="age-birth">생년월일</label>
-              <input class="input" type="date" id="age-birth" name="age-birth" value="2000-01-01">
+              <input class="input" type="date" id="age-birth" name="age-birth" value="">
               <span class="hint">만 나이·띠·다음 생일을 계산할 출생일</span>
             </div>
             <div class="field">
               <label for="age-base">기준일 (나이를 셀 날짜)</label>
-              <input class="input" type="date" id="age-base" name="age-base" value="2026-12-28">
+              <input class="input" type="date" id="age-base" name="age-base" value="">
               <span class="hint">기준일 현재의 만 나이를 계산합니다.</span>
             </div>
           </div>

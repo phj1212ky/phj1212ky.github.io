@@ -248,7 +248,15 @@
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
   }
 
+  // Filled only by the "example" button. The initial state and Reset leave the birth date blank (results 0).
   var DEFAULTS = { birthDate: '1997-12-12', asOfDate: '' };
+
+  var ZERO = {
+    label: 'Age',
+    value: '0 years',
+    hint: 'Enter your birth date to calculate your age.',
+    stats: [['Age (years · months · days)', '0 years, 0 months, 0 days'], ['Countdown to next birthday', '0 days'], ['Total days lived', '0 days'], ['Weeks', '0 weeks 0 days']]
+  };
 
   function initDom() {
     var form = document.getElementById('age-form');
@@ -269,6 +277,11 @@
 
     var lastResult = null;
     function calculate() {
+      if (String(birthEl ? birthEl.value : '').trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('age-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -282,7 +295,7 @@
     var exampleBtn = document.getElementById('age-example');
     var copyBtn = document.getElementById('age-copy');
 
-    if (resetBtn) resetBtn.addEventListener('click', function () { applyDefaults(); calculate(); });
+    if (resetBtn) resetBtn.addEventListener('click', function () { form.reset(); calculate(); });
     if (exampleBtn) {
       exampleBtn.addEventListener('click', function () {
         if (birthEl) birthEl.value = '1990-06-15';
@@ -305,7 +318,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

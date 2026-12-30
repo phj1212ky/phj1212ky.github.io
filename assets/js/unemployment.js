@@ -258,10 +258,18 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     age: '34',
     insured: '3to5',
     monthlyPay: '3400000'
+  };
+
+  var ZERO = {
+    label: '1일 구직급여액',
+    value: '0원',
+    hint: '만 나이와 퇴직 전 월평균 급여를 입력하면 예상 실업급여(구직급여)를 계산합니다.',
+    stats: [['1일 구직급여액', '0원'], ['소정급여일수', '0일'], ['예상 총 수령액', '0원']]
   };
 
   /** 적용 연도 항목이 생기기 전에 공유된 링크는 당시와 같은 2026년 결과를 보여 줌 */
@@ -298,6 +306,13 @@
     var lastResult = null;
 
     function calculate() {
+      var ageRaw = ageInput ? ageInput.value : '';
+      var payRaw = payInput ? payInput.value : '';
+      if (String(ageRaw).trim() === '' || String(payRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('unemp-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -319,7 +334,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        setField('unemp-year', defaultYear());
         calculate();
       });
     }
@@ -346,8 +362,7 @@
       });
     }
 
-    applyDefaults();
-    if (isLegacyLink(window.location && window.location.search)) setField('unemp-year', '2026');
+    setField('unemp-year', isLegacyLink(window.location && window.location.search) ? '2026' : defaultYear());
     calculate();
   }
 

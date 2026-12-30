@@ -426,6 +426,17 @@
     var lastResult = null;
 
     function calculate() {
+      if (String(valueInput ? valueInput.value : '').trim() === '') {
+        lastResult = null;
+        var zc = currentCategory();
+        MoaZero.show(document.getElementById('unit-result'), {
+          badge: zc ? zc.badge : '단위 변환',
+          label: '변환 결과',
+          value: '0',
+          hint: '값을 입력하면 선택한 단위로 바로 변환합니다.'
+        });
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -467,7 +478,7 @@
     });
     form.addEventListener('change', function (e) {
       if (e.target && e.target.name === 'unit-cat') {
-        applyCategory(currentCategory(), true);
+        applyCategory(currentCategory(), false);
       }
       calculate();
     });
@@ -488,7 +499,8 @@
       resetBtn.addEventListener('click', function () {
         var areaRadio = form.querySelector('input[name="unit-cat"][value="area"]');
         if (areaRadio) areaRadio.checked = true;
-        applyCategory(CATEGORIES[0], true);
+        applyCategory(CATEGORIES[0], false);
+        valueInput.value = '';
         calculate();
       });
     }
@@ -510,7 +522,7 @@
       });
     }
 
-    applyCategory(CATEGORIES[0], true);
+    applyCategory(CATEGORIES[0], false);
     calculate();
   }
 

@@ -397,6 +397,16 @@
     }
 
     function calculate() {
+      if (String(el.price ? el.price.value : '').trim() === '') {
+        window.MOA_RESULT_DATA = null;
+        MoaZero.show(el.result, {
+          label: '예상 순이익',
+          value: '0원',
+          hint: '판매가를 입력하면 선택한 채널의 수수료와 예상 순이익을 바로 계산합니다.',
+          stats: [['총 수수료', '0원'], ['정산금', '0원'], ['마진율', '0%']]
+        });
+        return;
+      }
       var r = computeFee({
         price: el.price.value,
         shipping: el.shipping.value,

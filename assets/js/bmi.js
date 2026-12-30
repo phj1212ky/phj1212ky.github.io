@@ -234,7 +234,15 @@
     var form = document.getElementById('bmi-form');
     if (!form) return;
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = { gender: 'male', age: '30', heightCm: '170', weightKg: '65', activityId: 'moderate' };
+
+    var ZERO = {
+      label: 'BMI (아시아-태평양 기준)',
+      value: '0.0',
+      hint: '나이·키·몸무게를 입력하면 BMI와 기초대사량, 하루 권장 칼로리를 바로 계산합니다.',
+      stats: [['BMI', '0.0'], ['기초대사량 (BMR)', '0 kcal'], ['일일 유지 칼로리 (TDEE)', '0 kcal'], ['감량 목표 (−500 kcal)', '0 kcal']]
+    };
 
     function applyDefaults() {
       var g = form.querySelector('input[name="bmi-gender"][value="' + DEFAULTS.gender + '"]');
@@ -259,6 +267,15 @@
     var lastResult = null;
 
     function calculate() {
+      var blank = function (id) {
+        var el = document.getElementById(id);
+        return String(el ? el.value : '').trim() === '';
+      };
+      if (blank('bmi-age') || blank('bmi-height') || blank('bmi-weight')) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('bmi-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -281,7 +298,7 @@
     var resetBtn = document.getElementById('bmi-reset');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
         calculate();
       });
     }
@@ -303,7 +320,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

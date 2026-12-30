@@ -215,6 +215,7 @@
     var exampleBtn = document.getElementById('compound-example');
     var copyBtn = document.getElementById('compound-copy');
 
+    // Filled only by the "example" button. The initial state and Reset leave every field blank (results 0).
     var DEFAULTS = {
       initial: '10000',
       monthly: '200',
@@ -223,16 +224,25 @@
       frequency: '12'
     };
 
+    var ZERO = {
+      label: 'Balance after 0 years',
+      value: '$0.00',
+      hint: 'Enter a starting amount or monthly contribution, an annual rate, and a period to calculate the balance.',
+      stats: [['Starting amount', '$0.00'], ['Total contributions', '$0.00'], ['Total interest earned', '$0.00']]
+    };
+
     function setField(id, value) {
       var el = document.getElementById(id);
       if (el) el.value = value;
     }
 
+    function zeroIfBlank(v) { return String(v === undefined || v === null ? '' : v).trim() === '' ? '0' : v; }
+
     function readInputs() {
       return {
-        initial: document.getElementById('compound-initial').value,
-        monthly: document.getElementById('compound-monthly').value,
-        ratePct: document.getElementById('compound-rate').value,
+        initial: zeroIfBlank(document.getElementById('compound-initial').value),
+        monthly: zeroIfBlank(document.getElementById('compound-monthly').value),
+        ratePct: zeroIfBlank(document.getElementById('compound-rate').value),
         years: document.getElementById('compound-years').value,
         frequency: document.getElementById('compound-frequency').value
       };
@@ -241,6 +251,15 @@
     var lastResult = null;
 
     function calculate() {
+      var initialRaw = document.getElementById('compound-initial').value;
+      var monthlyRaw = document.getElementById('compound-monthly').value;
+      var yearsRaw = document.getElementById('compound-years').value;
+      var blank = function (v) { return String(v === undefined || v === null ? '' : v).trim() === ''; };
+      if ((blank(initialRaw) && blank(monthlyRaw)) || blank(yearsRaw)) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('compound-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -263,7 +282,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
         calculate();
       });
     }

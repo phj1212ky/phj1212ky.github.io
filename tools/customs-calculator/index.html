@@ -254,7 +254,7 @@
             <label for="goods-usd">물품가 (USD)</label>
             <div class="input-group">
               <span class="unit">$</span>
-              <input class="input" type="number" id="goods-usd" name="goods-usd" inputmode="decimal" min="0" step="0.01" value="250" autocomplete="off">
+              <input class="input" type="number" id="goods-usd" name="goods-usd" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
             </div>
             <span class="hint">상품가 + 발송국 내 배송비·세금. 한국행 국제운송비는 제외</span>
           </div>
@@ -262,7 +262,7 @@
             <label for="shipping-usd">국제 운송비 (USD)</label>
             <div class="input-group">
               <span class="unit">$</span>
-              <input class="input" type="number" id="shipping-usd" name="shipping-usd" inputmode="decimal" min="0" step="0.01" value="20" autocomplete="off">
+              <input class="input" type="number" id="shipping-usd" name="shipping-usd" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
             </div>
             <span class="hint">배송대행지 → 한국. 명백히 구분될 때만 면세 판정에서 제외</span>
           </div>
@@ -272,7 +272,7 @@
           <div class="field">
             <label for="exchange-rate">적용 환율 (원/달러)</label>
             <div class="input-group">
-              <input class="input" type="number" id="exchange-rate" name="exchange-rate" inputmode="decimal" min="0" step="0.01" value="1400" autocomplete="off">
+              <input class="input" type="number" id="exchange-rate" name="exchange-rate" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">관세청 고시 과세환율(매주 월요일 고시)을 입력하세요. 1400은 예시값입니다.</span>
@@ -281,7 +281,7 @@
             <label for="insurance-usd">보험료 (USD, 선택)</label>
             <div class="input-group">
               <span class="unit">$</span>
-              <input class="input" type="number" id="insurance-usd" name="insurance-usd" inputmode="decimal" min="0" step="0.01" value="0" autocomplete="off">
+              <input class="input" type="number" id="insurance-usd" name="insurance-usd" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
             </div>
             <span class="hint">운송비에 포함됐다면 0으로 두세요</span>
           </div>
@@ -324,7 +324,7 @@
         <div class="field is-hidden" id="custom-rate-field">
           <label for="custom-rate">직접 입력 관세율 (%)</label>
           <div class="input-group">
-            <input class="input" type="number" id="custom-rate" name="custom-rate" inputmode="decimal" min="0" max="100" step="0.1" value="8" autocomplete="off">
+            <input class="input" type="number" id="custom-rate" name="custom-rate" inputmode="decimal" min="0" max="100" step="0.1" value="" autocomplete="off" placeholder="0">
             <span class="unit">%</span>
           </div>
         </div>

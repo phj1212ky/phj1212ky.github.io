@@ -266,6 +266,7 @@
     var exampleBtn = document.getElementById('savings-example');
     var copyBtn = document.getElementById('savings-copy');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       mode: 'deposit',
       amount: '10000000',
@@ -273,6 +274,13 @@
       rate: '3.5',
       interestType: 'simple',
       taxType: 'general'
+    };
+
+    var ZERO = {
+      label: '세후 만기 실수령액',
+      value: '0원',
+      hint: '예치금(월 납입액)·기간·연 이자율을 입력하면 세후 만기 금액을 바로 계산합니다.',
+      stats: [['납입 원금', '0원'], ['세전 이자', '0원'], ['세후 이자', '0원']]
     };
 
     var AMOUNT_PRESETS = {
@@ -298,11 +306,12 @@
     }
 
     function readInputs() {
+      var rateRaw = rateInput ? rateInput.value : '';
       return {
         mode: modeSel.value,
         amount: amountInput ? amountInput.value : '',
         months: monthsInput ? monthsInput.value : '',
-        ratePct: rateInput ? rateInput.value : '',
+        ratePct: String(rateRaw).trim() === '' ? '0' : rateRaw,
         interestType: interestSel ? interestSel.value : 'simple',
         taxType: taxSel ? taxSel.value : 'general'
       };
@@ -311,6 +320,13 @@
     var lastResult = null;
 
     function calculate() {
+      var amountRaw = amountInput ? amountInput.value : '';
+      var monthsRaw = monthsInput ? monthsInput.value : '';
+      if (String(amountRaw).trim() === '' || String(monthsRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('savings-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -348,7 +364,9 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        lastMode = modeSel.value;
+        syncModeLabel();
         calculate();
       });
     }

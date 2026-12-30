@@ -253,6 +253,7 @@
     var exampleBtn = document.getElementById('ship-example');
     var copyBtn = document.getElementById('ship-copy');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       'ship-length': '40',
       'ship-width': '30',
@@ -265,6 +266,13 @@
       'ship-weight-unit': 'kg'
     };
 
+    var ZERO = {
+      label: '적용 무게 (÷5000 기준)',
+      value: '0 kg',
+      hint: '가로·세로·높이와 실무게를 입력하면 부피무게와 예상 배송비를 바로 계산합니다.',
+      stats: [['부피', '0 cm³'], ['실무게', '0 kg'], ['예상 배송비', '0원']]
+    };
+
     function setField(id, value) {
       var el = document.getElementById(id);
       if (el) el.value = value;
@@ -274,6 +282,8 @@
       Object.keys(DEFAULTS).forEach(function (id) { setField(id, DEFAULTS[id]); });
     }
 
+    function zeroIfBlank(v) { return String(v === undefined || v === null ? '' : v).trim() === '' ? '0' : v; }
+
     function readInputs() {
       return {
         length: document.getElementById('ship-length').value,
@@ -282,8 +292,8 @@
         dimUnit: dimSel ? dimSel.value : 'cm',
         weight: document.getElementById('ship-weight').value,
         weightUnit: weightSel ? weightSel.value : 'kg',
-        rate: document.getElementById('ship-rate').value,
-        baseFee: document.getElementById('ship-base-fee').value,
+        rate: zeroIfBlank(document.getElementById('ship-rate').value),
+        baseFee: zeroIfBlank(document.getElementById('ship-base-fee').value),
         step: document.getElementById('ship-step').value
       };
     }
@@ -291,6 +301,13 @@
     var lastResult = null;
 
     function calculate() {
+      var blank = function (v) { return String(v === undefined || v === null ? '' : v).trim() === ''; };
+      if (blank(document.getElementById('ship-length').value) || blank(document.getElementById('ship-width').value) ||
+          blank(document.getElementById('ship-height').value) || blank(document.getElementById('ship-weight').value)) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('ship-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -304,7 +321,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
         calculate();
       });
     }

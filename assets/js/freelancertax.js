@@ -363,6 +363,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     mode: 'gross',
     gross: '3000000',
@@ -371,6 +372,13 @@
     expenseRate: '60',
     dependents: '1',
     insurance: '0'
+  };
+
+  var ZERO = {
+    label: '실수령액 (원천징수 후)',
+    value: '0원',
+    hint: '계약 금액을 입력하면 원천징수 후 실수령액과 연간 정산 예상액을 계산합니다.',
+    stats: [['세전 계약 금액', '0원'], ['소득세', '0원'], ['지방소득세', '0원'], ['연간 정산', '0원']]
   };
 
   var DEFAULT_NET_2027 = '2934000';         // 3,000,000원 − 2.2%
@@ -409,6 +417,8 @@
       });
     }
 
+    function zeroIfBlank(v, fallback) { return String(v === undefined || v === null ? '' : v).trim() === '' ? fallback : v; }
+
     function readInputs() {
       return {
         mode: modeSel ? modeSel.value : 'gross',
@@ -416,17 +426,24 @@
         jobType: (jobSel && jobSel.value) || 'general',
         gross: grossInput ? grossInput.value : '',
         net: netInput ? netInput.value : '',
-        annual: annualInput ? annualInput.value : '',
-        expenseRate: expenseRateInput ? expenseRateInput.value : '',
-        dependents: dependentsInput ? dependentsInput.value : '',
-        insurance: insuranceInput ? insuranceInput.value : ''
+        annual: zeroIfBlank(annualInput ? annualInput.value : '', '0'),
+        expenseRate: zeroIfBlank(expenseRateInput ? expenseRateInput.value : '', '0'),
+        dependents: zeroIfBlank(dependentsInput ? dependentsInput.value : '', '1'),
+        insurance: zeroIfBlank(insuranceInput ? insuranceInput.value : '', '0')
       };
     }
 
     var lastResult = null;
 
     function calculate() {
-      var r = compute(readInputs());
+      var input = readInputs();
+      var amountRaw = input.mode === 'net' ? input.net : input.gross;
+      if (String(amountRaw === undefined || amountRaw === null ? '' : amountRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('fr-result'), ZERO);
+        return;
+      }
+      var r = compute(input);
       lastResult = r;
       render(r);
     }
@@ -461,7 +478,9 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        setField('fr-pay-period', defaultPayPeriod());
+        showPanel(modeSel ? modeSel.value : 'gross');
         calculate();
       });
     }
@@ -488,8 +507,8 @@
       });
     }
 
-    applyDefaults();
-    if (isLegacyLink(window.location && window.location.search)) setField('fr-pay-period', '2026');
+    setField('fr-pay-period', isLegacyLink(window.location && window.location.search) ? '2026' : defaultPayPeriod());
+    showPanel(modeSel ? modeSel.value : 'gross');
     calculate();
   }
 

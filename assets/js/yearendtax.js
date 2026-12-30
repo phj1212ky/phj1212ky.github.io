@@ -546,6 +546,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     salary: '50000000',
     dependents: '1',
@@ -565,6 +566,13 @@
     medicalFamily: '0',
     education: '0',
     donation: '0'
+  };
+
+  var ZERO = {
+    label: '예상 환급액 (소득세+지방소득세)',
+    value: '0원',
+    hint: '총급여를 입력하면 연말정산 예상 환급액(또는 추가 납부액)을 바로 계산합니다.',
+    stats: [['과세표준', '0원'], ['산출세액', '0원'], ['세액공제 합계', '0원'], ['결정세액 (소득세+지방세)', '0원'], ['기납부세액', '0원']]
   };
 
   var FIELD_IDS = {
@@ -612,6 +620,12 @@
 
     var lastResult = null;
     function calculate() {
+      var salaryEl = document.getElementById('yt-salary');
+      if (String(salaryEl ? salaryEl.value : '').trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('yt-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -625,7 +639,7 @@
     var exampleBtn = document.getElementById('yt-example');
     var copyBtn = document.getElementById('yt-copy');
 
-    if (resetBtn) resetBtn.addEventListener('click', function () { applyDefaults(); calculate(); });
+    if (resetBtn) resetBtn.addEventListener('click', function () { form.reset(); calculate(); });
     if (exampleBtn) exampleBtn.addEventListener('click', function () { applyDefaults(); calculate(); });
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
@@ -642,7 +656,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

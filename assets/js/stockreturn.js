@@ -303,6 +303,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     market: 'kospi',
     avgPrice: '70000',
@@ -311,6 +312,13 @@
     addQty: '100',
     targetPrice: '80000',
     feeRate: '0.015'
+  };
+
+  var ZERO = {
+    label: '최종 평균단가 (평단가)',
+    value: '0원',
+    hint: '보유 평단가·수량과 추가 매수·목표 매도가를 입력하면 평단가와 수익률을 계산합니다.',
+    stats: [['총 매수금액 (투자원금)', '0원'], ['총 보유 수량', '0'], ['예상 수익률 (세전)', '0%'], ['본전 매도가', '0원']]
   };
 
   function initDom() {
@@ -327,6 +335,7 @@
         var el = document.getElementById(id);
         return el ? el.value : '';
       };
+      var fee = get('stock-fee-rate');
       return {
         market: get('stock-market'),
         avgPrice: get('stock-avg'),
@@ -334,13 +343,22 @@
         addPrice: get('stock-add-price'),
         addQty: get('stock-add-qty'),
         targetPrice: get('stock-target'),
-        feeRate: get('stock-fee-rate')
+        feeRate: String(fee).trim() === '' ? '0' : fee
       };
     }
 
     var lastResult = null;
 
     function calculate() {
+      var blank = function (id) {
+        var el = document.getElementById(id);
+        return String(el ? el.value : '').trim() === '';
+      };
+      if (blank('stock-avg') || blank('stock-qty') || blank('stock-add-price') || blank('stock-add-qty') || blank('stock-target')) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('stock-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -369,7 +387,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
         calculate();
       });
     }
@@ -396,7 +414,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

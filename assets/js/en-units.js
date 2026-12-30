@@ -436,6 +436,17 @@
     var lastResult = null;
 
     function calculate() {
+      if (String(valueInput ? valueInput.value : '').trim() === '') {
+        lastResult = null;
+        var zc = currentCategory();
+        MoaZero.show(document.getElementById('unit-result'), {
+          badge: zc ? zc.badge : 'Unit converter',
+          label: 'Result',
+          value: '0',
+          hint: 'Enter a value to convert it to the selected unit.'
+        });
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -462,7 +473,7 @@
     });
     form.addEventListener('change', function (e) {
       if (e.target && e.target.name === 'unit-cat') {
-        applyCategory(currentCategory(), true);
+        applyCategory(currentCategory(), false);
       }
       calculate();
     });
@@ -483,7 +494,8 @@
       resetBtn.addEventListener('click', function () {
         var firstRadio = form.querySelector('input[name="unit-cat"][value="length"]');
         if (firstRadio) firstRadio.checked = true;
-        applyCategory(CATEGORIES[0], true);
+        applyCategory(CATEGORIES[0], false);
+        valueInput.value = '';
         calculate();
       });
     }
@@ -506,7 +518,7 @@
     }
 
     if (quickField) quickField.classList.remove('is-hidden');
-    applyCategory(CATEGORIES[0], true);
+    applyCategory(CATEGORIES[0], false);
     calculate();
   }
 

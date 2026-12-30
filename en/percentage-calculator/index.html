@@ -237,14 +237,14 @@
               <label for="disc-price">Original price ($)</label>
               <div class="input-group input-prefix">
                 <span class="unit">$</span>
-                <input class="input" type="number" id="disc-price" name="disc-price" inputmode="decimal" min="0" step="0.01" value="120" autocomplete="off">
+                <input class="input" type="number" id="disc-price" name="disc-price" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
               </div>
               <span class="hint">The price before the discount</span>
             </div>
             <div class="field">
               <label for="disc-rate">Discount rate (%)</label>
               <div class="input-group">
-                <input class="input" type="number" id="disc-rate" name="disc-rate" inputmode="decimal" min="0" max="100" step="0.1" value="25" autocomplete="off">
+                <input class="input" type="number" id="disc-rate" name="disc-rate" inputmode="decimal" min="0" max="100" step="0.1" value="" autocomplete="off" placeholder="0">
                 <span class="unit">%</span>
               </div>
               <span class="hint">From 0 to 100. Example: 25% off</span>
@@ -254,7 +254,7 @@
             <label for="disc-extra">Extra discount (optional, $)</label>
             <div class="input-group input-prefix">
               <span class="unit">$</span>
-              <input class="input" type="number" id="disc-extra" name="disc-extra" inputmode="decimal" min="0" step="0.01" value="0" autocomplete="off">
+              <input class="input" type="number" id="disc-extra" name="disc-extra" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
             </div>
             <span class="hint">A coupon or fixed amount taken off after the percentage. Enter 0 if none.</span>
           </div>
@@ -264,13 +264,13 @@
           <div class="grid-2">
             <div class="field">
               <label for="pof-total">Total value</label>
-              <input class="input" type="number" id="pof-total" name="pof-total" inputmode="decimal" step="any" value="250" autocomplete="off">
+              <input class="input" type="number" id="pof-total" name="pof-total" inputmode="decimal" step="any" value="" autocomplete="off" placeholder="0">
               <span class="hint">The number you are taking a percentage of</span>
             </div>
             <div class="field">
               <label for="pof-rate">Percentage (%)</label>
               <div class="input-group">
-                <input class="input" type="number" id="pof-rate" name="pof-rate" inputmode="decimal" min="0" step="0.1" value="15" autocomplete="off">
+                <input class="input" type="number" id="pof-rate" name="pof-rate" inputmode="decimal" min="0" step="0.1" value="" autocomplete="off" placeholder="0">
                 <span class="unit">%</span>
               </div>
               <span class="hint">How much of the total</span>
@@ -282,12 +282,12 @@
           <div class="grid-2">
             <div class="field">
               <label for="chg-before">Starting value</label>
-              <input class="input" type="number" id="chg-before" name="chg-before" inputmode="decimal" min="0" step="any" value="100" autocomplete="off">
+              <input class="input" type="number" id="chg-before" name="chg-before" inputmode="decimal" min="0" step="any" value="" autocomplete="off" placeholder="0">
               <span class="hint">The value before the change (not 0)</span>
             </div>
             <div class="field">
               <label for="chg-after">Ending value</label>
-              <input class="input" type="number" id="chg-after" name="chg-after" inputmode="decimal" min="0" step="any" value="125" autocomplete="off">
+              <input class="input" type="number" id="chg-after" name="chg-after" inputmode="decimal" min="0" step="any" value="" autocomplete="off" placeholder="0">
               <span class="hint">The value after the change</span>
             </div>
           </div>
@@ -297,13 +297,13 @@
           <div class="grid-2">
             <div class="field">
               <label for="rev-part">Part value</label>
-              <input class="input" type="number" id="rev-part" name="rev-part" inputmode="decimal" min="0" step="any" value="75" autocomplete="off">
+              <input class="input" type="number" id="rev-part" name="rev-part" inputmode="decimal" min="0" step="any" value="" autocomplete="off" placeholder="0">
               <span class="hint">A portion of the whole</span>
             </div>
             <div class="field">
               <label for="rev-rate">Share of the whole (%)</label>
               <div class="input-group">
-                <input class="input" type="number" id="rev-rate" name="rev-rate" inputmode="decimal" min="0.0001" step="0.1" value="30" autocomplete="off">
+                <input class="input" type="number" id="rev-rate" name="rev-rate" inputmode="decimal" min="0.0001" step="0.1" value="" autocomplete="off" placeholder="0">
                 <span class="unit">%</span>
               </div>
               <span class="hint">What percentage the part is of the whole</span>
@@ -317,14 +317,14 @@
               <label for="mar-cost">Cost ($)</label>
               <div class="input-group input-prefix">
                 <span class="unit">$</span>
-                <input class="input" type="number" id="mar-cost" name="mar-cost" inputmode="decimal" min="0" step="0.01" value="40" autocomplete="off">
+                <input class="input" type="number" id="mar-cost" name="mar-cost" inputmode="decimal" min="0" step="0.01" value="" autocomplete="off" placeholder="0">
               </div>
               <span class="hint">What the item costs you</span>
             </div>
             <div class="field">
               <label for="mar-margin">Target margin (%)</label>
               <div class="input-group">
-                <input class="input" type="number" id="mar-margin" name="mar-margin" inputmode="decimal" min="0" max="99.9" step="0.5" value="30" autocomplete="off">
+                <input class="input" type="number" id="mar-margin" name="mar-margin" inputmode="decimal" min="0" max="99.9" step="0.5" value="" autocomplete="off" placeholder="0">
                 <span class="unit">%</span>
               </div>
               <span class="hint">Share of the selling price you want to keep (below 100)</span>

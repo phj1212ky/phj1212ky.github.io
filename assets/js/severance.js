@@ -348,6 +348,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     start: '2021-01-01',
     end: '2026-09-30',
@@ -355,6 +356,20 @@
     annualBonus: '7360000',
     annualLeave: '3680000'
   };
+
+  var ZERO = {
+    label: '세전 퇴직금',
+    value: '0원',
+    hint: '입사일·퇴사일과 최근 3개월 급여를 입력하면 예상 퇴직금과 세금을 바로 계산합니다.',
+    stats: [['재직일수', '0일'], ['1일 평균임금', '0원'], ['퇴직소득세 + 지방소득세 (간이)', '0원'], ['실수령액', '0원']]
+  };
+
+  function formatTodayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var dd = String(d.getDate());
+    return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (dd.length < 2 ? '0' + dd : dd);
+  }
 
   function initDom() {
     var form = document.getElementById('sev-form');
@@ -387,6 +402,12 @@
     var lastResult = null;
 
     function calculate() {
+      var blank = function (el) { return String(el ? el.value : '').trim() === ''; };
+      if (blank(startInput) || blank(endInput) || blank(payInput)) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('sev-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -400,6 +421,16 @@
       setField('sev-leave', DEFAULTS.annualLeave);
     }
 
+    // 초기 상태·초기화: 입력칸은 비우고 퇴사일만 오늘로 둡니다(계산 결과 0).
+    function applyZero() {
+      form.reset();
+      setField('sev-start', '');
+      setField('sev-end', formatTodayISO());
+      setField('sev-pay', '');
+      setField('sev-bonus', '');
+      setField('sev-leave', '');
+    }
+
     form.addEventListener('input', calculate);
     form.addEventListener('change', calculate);
     form.addEventListener('submit', function (e) {
@@ -409,7 +440,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        applyZero();
         calculate();
       });
     }
@@ -436,7 +467,7 @@
       });
     }
 
-    applyDefaults();
+    applyZero();
     calculate();
   }
 

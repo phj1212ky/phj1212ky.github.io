@@ -366,9 +366,17 @@
     var copyBtn = document.getElementById('salary-copy');
     if (!modeSel || !amountInput) return;
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       annual: { amount: '40000000', nonTaxable: '200000', dependents: '1', children: '0' },
       monthly: { amount: '3300000', nonTaxable: '200000', dependents: '1', children: '0' }
+    };
+
+    var ZERO = {
+      label: '월 실수령액',
+      value: '0원',
+      hint: '연봉 또는 월급을 입력하면 4대보험·소득세를 뺀 월 실수령액을 바로 계산합니다.',
+      stats: [['월 급여 (세전)', '0원'], ['월 공제 합계', '0원'], ['연 실수령액', '0원']]
     };
 
     function setField(id, value) {
@@ -409,14 +417,19 @@
 
     function calculate() {
       if (yearSel && !YEARS[yearSel.value]) setYear(defaultYear()); // 주소에 잘못된 연도가 온 경우
-      var r = compute(readInputs());
+      var input = readInputs();
+      if (String(input.amount).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('salary-result'), ZERO);
+        return;
+      }
+      var r = compute(input);
       lastResult = r;
       render(r);
     }
 
     modeSel.addEventListener('change', function () {
       updateLabel();
-      applyDefaults(modeSel.value);
       calculate();
     });
 
@@ -429,10 +442,10 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        form.reset();
         setYear(defaultYear());
         modeSel.value = 'annual';
         updateLabel();
-        applyDefaults('annual');
         calculate();
       });
     }

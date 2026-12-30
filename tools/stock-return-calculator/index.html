@@ -274,7 +274,7 @@
         <div class="field">
           <label for="stock-avg">보유 평단가 (원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="stock-avg" name="stock-avg" inputmode="numeric" min="0" step="1" value="70000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="stock-avg" name="stock-avg" inputmode="numeric" min="0" step="1" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">지금 가지고 있는 주식·코인의 평균 매입단가. 예: 70,000원이면 70000. 쉼표가 들어간 금액도 붙여넣을 수 있습니다.</span>
@@ -283,7 +283,7 @@
         <div class="field">
           <label for="stock-qty">보유 수량 (주·개)</label>
           <div class="input-group">
-            <input class="input" type="number" id="stock-qty" name="stock-qty" inputmode="decimal" min="0" step="0.00000001" value="100" autocomplete="off">
+            <input class="input" type="number" id="stock-qty" name="stock-qty" inputmode="decimal" min="0" step="0.00000001" value="" autocomplete="off" placeholder="0">
             <span class="unit">주</span>
           </div>
           <span class="hint">현재 보유 수량. 코인은 0.5처럼 소수도 입력할 수 있습니다.</span>
@@ -292,7 +292,7 @@
         <div class="field">
           <label for="stock-add-price">추가 매수 단가 (원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="stock-add-price" name="stock-add-price" inputmode="numeric" min="0" step="1" value="50000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="stock-add-price" name="stock-add-price" inputmode="numeric" min="0" step="1" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">추가로 살 때의 단가. 평단가보다 낮으면 <strong>물타기</strong>(평단 하락), 높으면 <strong>불타기</strong>(평단 상승)입니다.</span>
@@ -301,7 +301,7 @@
         <div class="field">
           <label for="stock-add-qty">추가 매수 수량 (주·개)</label>
           <div class="input-group">
-            <input class="input" type="number" id="stock-add-qty" name="stock-add-qty" inputmode="decimal" min="0" step="0.00000001" value="100" autocomplete="off">
+            <input class="input" type="number" id="stock-add-qty" name="stock-add-qty" inputmode="decimal" min="0" step="0.00000001" value="" autocomplete="off" placeholder="0">
             <span class="unit">주</span>
           </div>
           <span class="hint">추가로 살 수량. 예: 100주면 100</span>
@@ -310,7 +310,7 @@
         <div class="field">
           <label for="stock-target">목표 매도가 (원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="stock-target" name="stock-target" inputmode="numeric" min="0" step="1" value="80000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="stock-target" name="stock-target" inputmode="numeric" min="0" step="1" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">이 가격에 전량 매도한다고 가정해 예상 수익률·실수령 순수익·본전 매도가와 비교합니다.</span>
@@ -319,7 +319,7 @@
         <div class="field">
           <label for="stock-fee-rate">매매 수수료율 (편도, %)</label>
           <div class="input-group">
-            <input class="input" type="number" id="stock-fee-rate" name="stock-fee-rate" inputmode="decimal" min="0" max="5" step="0.0001" value="0.015" autocomplete="off">
+            <input class="input" type="number" id="stock-fee-rate" name="stock-fee-rate" inputmode="decimal" min="0" max="5" step="0.0001" value="" autocomplete="off" placeholder="0">
             <span class="unit">%</span>
           </div>
           <span class="hint">국내 온라인 대표 수수료는 편도 0.014~0.015%입니다. 유관기관 제비용 약 0.0036396%까지 포함하려면 0.0186 정도를 입력하세요. 매수·매도 금액에 각각 적용됩니다.</span>

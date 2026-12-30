@@ -314,12 +314,20 @@
     var exampleBtn = document.getElementById('loan-example');
     var copyBtn = document.getElementById('loan-copy');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       method: 'equal-payment',
       principal: '100000000',
       rate: '4.5',
       term: '30',
       unit: 'year'
+    };
+
+    var ZERO = {
+      label: '월 상환액',
+      value: '0원',
+      hint: '대출 원금·연 이자율·기간을 입력하면 월 상환액과 총 이자를 바로 계산합니다.',
+      stats: [['월 상환액', '0원'], ['총 이자', '0원'], ['총 상환액', '0원']]
     };
 
     function setField(id, value) {
@@ -330,11 +338,13 @@
     function readInputs() {
       var term = toNumber(document.getElementById('loan-term').value);
       var unit = unitSel ? unitSel.value : 'year';
-      var months = unit === 'year' ? term * 12 : term;
+      var months = term === 0 ? 0 : (unit === 'year' ? term * 12 : term);
+      var rateEl = document.getElementById('loan-rate');
+      var rateRaw = rateEl ? rateEl.value : '';
       return {
         method: methodSel.value,
         principal: document.getElementById('loan-principal').value,
-        ratePct: document.getElementById('loan-rate').value,
+        ratePct: String(rateRaw).trim() === '' ? '0' : rateRaw,
         months: months
       };
     }
@@ -342,6 +352,15 @@
     var lastResult = null;
 
     function calculate() {
+      var principalEl = document.getElementById('loan-principal');
+      var termEl = document.getElementById('loan-term');
+      var principalRaw = principalEl ? principalEl.value : '';
+      var termRaw = termEl ? termEl.value : '';
+      if (String(principalRaw).trim() === '' || String(termRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('loan-result'), ZERO);
+        return;
+      }
       var input = readInputs();
       var r = compute(input);
       lastResult = r;
@@ -388,7 +407,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        syncUnitLabel();
         calculate();
       });
     }

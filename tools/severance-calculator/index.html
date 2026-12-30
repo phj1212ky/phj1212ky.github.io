@@ -261,12 +261,12 @@
         <div class="grid-2">
           <div class="field">
             <label for="sev-start">입사일</label>
-            <input class="input" type="date" id="sev-start" name="sev-start" value="2021-01-01">
+            <input class="input" type="date" id="sev-start" name="sev-start" value="">
             <span class="hint">근로계약을 시작한 날 (예: 2021-01-01)</span>
           </div>
           <div class="field">
             <label for="sev-end">퇴사일 (마지막 근무일)</label>
-            <input class="input" type="date" id="sev-end" name="sev-end" value="2026-09-30">
+            <input class="input" type="date" id="sev-end" name="sev-end" value="">
             <span class="hint">입사일·퇴사일 모두 포함해 재직일수를 셉니다.</span>
           </div>
         </div>
@@ -274,7 +274,7 @@
         <div class="field">
           <label for="sev-pay">최근 3개월 급여 총액 (원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="sev-pay" name="sev-pay" inputmode="numeric" min="0" step="10000" value="13800000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="sev-pay" name="sev-pay" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">퇴직일 이전 3개월 동안 지급된 세전 임금 총액. 예: 월 460만 원 × 3개월 = 13,800,000</span>
@@ -284,7 +284,7 @@
           <div class="field">
             <label for="sev-bonus">연간 상여금 총액 (원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="sev-bonus" name="sev-bonus" inputmode="numeric" min="0" step="10000" value="7360000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="sev-bonus" name="sev-bonus" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">최근 1년간 받은 상여금 총액. 3/12(3개월분)만 반영합니다. 없으면 0</span>
@@ -292,7 +292,7 @@
           <div class="field">
             <label for="sev-leave">연차수당 총액 (원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="sev-leave" name="sev-leave" inputmode="numeric" min="0" step="10000" value="3680000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="sev-leave" name="sev-leave" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">최근 1년간 받은 연차수당 총액. 3/12(3개월분)만 반영합니다. 없으면 0</span>

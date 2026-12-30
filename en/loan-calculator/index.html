@@ -233,7 +233,7 @@
           <label for="loan-principal">Loan amount ($)</label>
           <div class="input-group input-prefix">
             <span class="unit">$</span>
-            <input class="input" type="text" id="loan-principal" name="loan-principal" inputmode="numeric" min="0" step="1000" value="300000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="loan-principal" name="loan-principal" inputmode="numeric" min="0" step="1000" value="" autocomplete="off" data-comma placeholder="0">
           </div>
           <span class="hint">The total amount you borrow. Example: 300,000</span>
         </div>
@@ -241,7 +241,7 @@
         <div class="field">
           <label for="loan-rate">Annual interest rate (%)</label>
           <div class="input-group">
-            <input class="input" type="number" id="loan-rate" name="loan-rate" inputmode="decimal" min="0" max="100" step="0.01" value="6.5" autocomplete="off">
+            <input class="input" type="number" id="loan-rate" name="loan-rate" inputmode="decimal" min="0" max="100" step="0.01" value="" autocomplete="off" placeholder="0">
             <span class="unit">%</span>
           </div>
           <span class="hint">Nominal annual rate. Example: 6.5%</span>
@@ -251,7 +251,7 @@
           <label for="loan-term">Loan term</label>
           <div class="grid-2">
             <div class="input-group">
-              <input class="input" type="number" id="loan-term" name="loan-term" inputmode="numeric" min="1" step="1" value="30" autocomplete="off">
+              <input class="input" type="number" id="loan-term" name="loan-term" inputmode="numeric" min="1" step="1" value="" autocomplete="off" placeholder="0">
               <span class="unit" id="loan-term-unit-label">yrs</span>
             </div>
             <select class="input" id="loan-term-unit" name="loan-term-unit" aria-label="Term unit">

@@ -318,7 +318,7 @@
           <div class="field">
             <label for="fr-gross">계약 금액 (세전, 원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="fr-gross" name="fr-gross" inputmode="numeric" min="0" step="10000" value="3000000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="fr-gross" name="fr-gross" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">거래처와 계약한 세전 금액. 예: 3,000,000원 → 3.3%면 실수령 2,901,000원, 2.2%면 2,934,000원</span>
@@ -329,7 +329,7 @@
           <div class="field">
             <label for="fr-net">실수령액 (통장에 입금된 금액, 원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="fr-net" name="fr-net" inputmode="numeric" min="0" step="10000" value="2901000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="fr-net" name="fr-net" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">세전 계약 금액 = 실수령액 ÷ 0.967(3.3%) 또는 ÷ 0.978(2.2%), 원 단위 반올림. 1원 단위에서 입력값과 1~2원 차이가 날 수 있습니다.</span>
@@ -342,7 +342,7 @@
           <div class="field">
             <label for="fr-annual">연간 총수입 (원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="fr-annual" name="fr-annual" inputmode="numeric" min="0" step="100000" value="30000000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="fr-annual" name="fr-annual" inputmode="numeric" min="0" step="100000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">1년간 계약 금액(세전) 합계. 전액을 위에서 고른 원천징수율로 뗐다고 가정</span>
@@ -350,7 +350,7 @@
           <div class="field">
             <label for="fr-expense-rate">단순경비율 (%)</label>
             <div class="input-group">
-              <input class="input" type="number" id="fr-expense-rate" name="fr-expense-rate" inputmode="decimal" min="0" max="100" step="1" value="60" autocomplete="off">
+              <input class="input" type="number" id="fr-expense-rate" name="fr-expense-rate" inputmode="decimal" min="0" max="100" step="1" value="" autocomplete="off" placeholder="0">
               <span class="unit">%</span>
             </div>
             <span class="hint">국세청 고시 업종별 단순경비율(인적용역 60~70% 내외). 본인 업종 경비율 확인</span>
@@ -361,7 +361,7 @@
           <div class="field">
             <label for="fr-dependents">부양가족 수 (본인 포함)</label>
             <div class="input-group">
-              <input class="input" type="number" id="fr-dependents" name="fr-dependents" inputmode="numeric" min="1" max="20" step="1" value="1" autocomplete="off">
+              <input class="input" type="number" id="fr-dependents" name="fr-dependents" inputmode="numeric" min="1" max="20" step="1" value="" autocomplete="off" placeholder="0">
               <span class="unit">명</span>
             </div>
             <span class="hint">기본공제 1명당 150만 원. 본인 포함 1명부터</span>
@@ -369,7 +369,7 @@
           <div class="field">
             <label for="fr-insurance">국민연금·건강보험료 연간 납부액 (원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="fr-insurance" name="fr-insurance" inputmode="numeric" min="0" step="10000" value="0" autocomplete="off" data-comma>
+              <input class="input" type="text" id="fr-insurance" name="fr-insurance" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">실제 납부한 국민연금·건강보험료는 소득공제. 모르면 0</span>

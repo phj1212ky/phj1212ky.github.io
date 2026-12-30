@@ -279,13 +279,13 @@
               온도 (℃ ↔ ℉)
             </label>
           </div>
-          <span class="hint">종류를 바꾸면 값과 단위가 그 종류의 기본값으로 바뀝니다.</span>
+          <span class="hint">종류를 바꾸면 변환 단위가 그 종류의 기본 단위로 바뀝니다.</span>
         </div>
 
         <div class="grid-3">
           <div class="field">
             <label for="unit-value" id="unit-value-label">평수·면적 값</label>
-            <input class="input" type="number" id="unit-value" name="unit-value" inputmode="decimal" step="any" min="0" value="84" autocomplete="off">
+            <input class="input" type="number" id="unit-value" name="unit-value" inputmode="decimal" step="any" min="0" value="" autocomplete="off" placeholder="0">
             <span class="hint" id="unit-value-hint">면적을 숫자로 입력하세요. 예: 84 (㎡) · 25 (평)</span>
           </div>
           <div class="field">
@@ -361,7 +361,7 @@
           <li><strong>값</strong>을 숫자로 입력하고 <strong>변환 전 단위</strong>와 <strong>변환 후 단위</strong>를 선택합니다. 입력하는 즉시 결과가 바뀝니다.</li>
           <li><strong>평수·면적</strong>에서는 59㎡·84㎡·114㎡·1평·10평·25평·34평 <strong>빠른 선택</strong> 버튼을 누르면 ㎡ ↔ 평이 바로 변환됩니다.</li>
           <li>결과 카드에는 선택한 단위의 변환 결과와 함께 그 종류의 <strong>모든 단위(㎡·평 / kg·lb·g·oz / cm·m·inch·ft / ℃·℉)</strong>가 한 번에 표시됩니다.</li>
-          <li><strong>예시 넣기</strong>는 현재 종류의 기본값을 채우고, <strong>초기화</strong>는 평수·면적의 기본값(84㎡ → 25.41평)으로 되돌립니다.</li>
+          <li><strong>예시 넣기</strong>는 현재 종류의 예시 값을 채우고, <strong>초기화</strong>는 입력값을 비우고 평수·면적으로 되돌립니다(계산 결과 0).</li>
           <li><strong>결과 복사</strong>를 누르면 변환 결과 요약을 클립보드에 복사합니다.</li>
         </ol>
 

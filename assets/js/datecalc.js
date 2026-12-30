@@ -553,6 +553,7 @@
     var ddayTodayBtn = document.getElementById('dday-today');
     var ageTodayBtn = document.getElementById('age-today');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       'date-mode': 'dday',
       'dday-start': '2026-01-01',
@@ -567,6 +568,24 @@
       'age-base': '2026-12-28'
     };
 
+    var ZERO = {
+      dday: {
+        label: '남은 일수', value: '0일',
+        hint: '기준일과 목표일을 입력하면 D-Day와 두 날짜 사이 일수를 계산합니다.',
+        stats: [['두 날짜 차이', '0일'], ['주·일', '0주 0일']]
+      },
+      diff: {
+        label: '총 일수 (시작일 포함)', value: '0일',
+        hint: '시작일과 종료일을 입력하면 두 날짜 사이 일수와 영업일을 계산합니다.',
+        stats: [['주·일', '0주 0일'], ['영업일 (월~금)', '0일'], ['주말 (토·일)', '0일'], ['공휴일 제외 영업일', '0일']]
+      },
+      age: {
+        label: '만 나이', value: '만 0세',
+        hint: '생년월일과 기준일을 입력하면 만 나이와 다음 생일을 계산합니다.',
+        stats: [['연 나이', '0세'], ['다음 생일까지', '0일'], ['태어난 날부터 (첫날 포함)', '0일째']]
+      }
+    };
+
     function setField(id, value) {
       var el = document.getElementById(id);
       if (el) el.value = value;
@@ -574,6 +593,16 @@
 
     function applyDefaults() {
       Object.keys(DEFAULTS).forEach(function (id) { setField(id, DEFAULTS[id]); });
+    }
+
+    // 초기 상태·초기화: 입력칸은 비우고 기준일만 오늘로 둡니다(계산 결과 0).
+    function applyZero() {
+      form.reset();
+      if (modeSel) modeSel.value = 'dday';
+      setField('dday-start', todayISO());
+      setField('diff-start', todayISO());
+      setField('age-base', todayISO());
+      togglePanels();
     }
 
     function todayISO() {
@@ -685,6 +714,19 @@
 
     function calculate() {
       togglePanels();
+      var mode = modeSel ? modeSel.value : 'dday';
+      var blank = function (id) {
+        var el = document.getElementById(id);
+        return String(el ? el.value : '').trim() === '';
+      };
+      var pristine = mode === 'dday' ? (blank('dday-start') || blank('dday-target'))
+        : mode === 'diff' ? (blank('diff-start') || blank('diff-end'))
+        : (blank('age-birth') || blank('age-base'));
+      if (pristine) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('date-result'), ZERO[mode] || ZERO.dday);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -705,7 +747,7 @@
     }
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        applyZero();
         calculate();
       });
     }
@@ -738,7 +780,7 @@
       });
     }
 
-    applyDefaults();
+    applyZero();
     calculate();
   }
 

@@ -270,13 +270,13 @@
         <div class="mode-panel" data-mode-panel="hire">
           <div class="field">
             <label for="leave-hire">입사일</label>
-            <input class="input" type="date" id="leave-hire" name="leave-hire" value="2023-01-01">
+            <input class="input" type="date" id="leave-hire" name="leave-hire" value="">
             <span class="hint">입사일부터 1개월 개근 시 1일(최대 11일), 1년 이상이면 연차 연도(입사일 기념일) 기준으로 계산합니다.</span>
           </div>
 
           <div class="field">
             <label for="leave-base">기준일 (오늘 또는 정산일)</label>
-            <input class="input" type="date" id="leave-base" name="leave-base" value="2026-12-28">
+            <input class="input" type="date" id="leave-base" name="leave-base" value="">
             <span class="hint">이 날짜 현재의 근속 기간과 잔여 연차를 계산합니다. 기본값은 오늘 날짜입니다.</span>
           </div>
         </div>
@@ -285,7 +285,7 @@
           <div class="field">
             <label for="leave-years">근속연수 (만, 년)</label>
             <div class="input-group">
-              <input class="input" type="number" id="leave-years" name="leave-years" inputmode="numeric" min="0" max="60" step="1" value="3" autocomplete="off">
+              <input class="input" type="number" id="leave-years" name="leave-years" inputmode="numeric" min="0" max="60" step="1" value="" autocomplete="off" placeholder="0">
               <span class="unit">년</span>
             </div>
             <span class="hint">만 근속연수(끝수 버림). 예: 3년 11개월이면 3. 1년 미만이면 0을 입력하고 아래 개근 월 수를 넣으세요.</span>
@@ -294,7 +294,7 @@
           <div class="field" id="leave-months-field" hidden>
             <label for="leave-months">1년 미만 개근 월 수 (0~11)</label>
             <div class="input-group">
-              <input class="input" type="number" id="leave-months" name="leave-months" inputmode="numeric" min="0" max="11" step="1" value="5" autocomplete="off">
+              <input class="input" type="number" id="leave-months" name="leave-months" inputmode="numeric" min="0" max="11" step="1" value="" autocomplete="off" placeholder="0">
               <span class="unit">개월</span>
             </div>
             <span class="hint">1개월 개근 시 1일 발생(최대 11일). 개근하지 못한 달이 있으면 그 달을 빼고 입력하세요.</span>
@@ -304,7 +304,7 @@
         <div class="field">
           <label for="leave-wage">월 통상임금 (또는 월급, 원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="leave-wage" name="leave-wage" inputmode="numeric" min="0" step="10000" value="3000000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="leave-wage" name="leave-wage" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">연차수당은 통상임금 기준입니다. 월 급여에서 통상임금에 해당하는 금액(기본급·정기수당 등)을 넣으세요. 예: 300만 원이면 3000000</span>
@@ -313,7 +313,7 @@
         <div class="field">
           <label for="leave-used">이미 사용한 연차 일수</label>
           <div class="input-group">
-            <input class="input" type="number" id="leave-used" name="leave-used" inputmode="decimal" min="0" max="365" step="0.5" value="5" autocomplete="off">
+            <input class="input" type="number" id="leave-used" name="leave-used" inputmode="decimal" min="0" max="365" step="0.5" value="" autocomplete="off" placeholder="0">
             <span class="unit">일</span>
           </div>
           <span class="hint">발생 연차 중 그 해에 사용한 일수. 반차는 0.5로 입력하세요.</span>

@@ -265,6 +265,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     mode: 'to-monthly',
     jeonse: '300000000',
@@ -272,6 +273,19 @@
     monthly: '500000',
     rate: '5.25',
     loanRate: '5.0'
+  };
+
+  var ZERO = {
+    'to-monthly': {
+      label: '적정 월세 (전환 시)', value: '0원',
+      hint: '전세금과 전환율을 입력하면 적정 월세를 계산합니다.',
+      stats: [['전환 대상 금액', '0원'], ['적용 전환율', '0%'], ['연 월세 합계', '0원'], ['전세대출 월 이자', '0원']]
+    },
+    'to-jeonse': {
+      label: '적정 전세금 (환산 보증금)', value: '0원',
+      hint: '보증금·월세와 전환율을 입력하면 적정 전세금을 계산합니다.',
+      stats: [['전환 대상 금액', '0원'], ['적용 전환율', '0%'], ['연 월세 합계', '0원'], ['전세대출 월 이자', '0원']]
+    }
   };
 
   function initDom() {
@@ -293,6 +307,8 @@
       });
     }
 
+    function zeroIfBlank(v) { return String(v === undefined || v === null ? '' : v).trim() === '' ? '0' : v; }
+
     function readInputs() {
       var get = function (id) {
         var el = document.getElementById(id);
@@ -301,10 +317,10 @@
       return {
         mode: modeSel ? modeSel.value : 'to-monthly',
         jeonse: get('rent-jeonse'),
-        deposit: get('rent-deposit'),
+        deposit: zeroIfBlank(get('rent-deposit')),
         monthly: get('rent-monthly'),
         rate: get('rent-rate'),
-        loanRate: get('rent-loan-rate')
+        loanRate: zeroIfBlank(get('rent-loan-rate'))
       };
     }
 
@@ -312,6 +328,15 @@
 
     function calculate() {
       showPanel(modeSel ? modeSel.value : 'to-monthly');
+      var mode = modeSel ? modeSel.value : 'to-monthly';
+      var blank = function (v) { return String(v === undefined || v === null ? '' : v).trim() === ''; };
+      var rateEl = document.getElementById('rent-rate');
+      var mainEl = document.getElementById(mode === 'to-jeonse' ? 'rent-monthly' : 'rent-jeonse');
+      if (blank(rateEl ? rateEl.value : '') || blank(mainEl ? mainEl.value : '')) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('rent-result'), ZERO[mode] || ZERO['to-monthly']);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -357,7 +382,9 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        modeSel.value = 'to-monthly';
+        showPanel('to-monthly');
         calculate();
       });
     }
@@ -384,7 +411,7 @@
       });
     }
 
-    applyDefaults();
+    showPanel(modeSel ? modeSel.value : 'to-monthly');
     calculate();
   }
 

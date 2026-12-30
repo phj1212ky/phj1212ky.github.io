@@ -427,6 +427,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     year: String(defaultYear()),
     wage: String(YEARS[defaultYear()].minWage),
@@ -435,6 +436,13 @@
     includeHoliday: true,
     probation: false,
     insurance: 'none'
+  };
+
+  var ZERO = {
+    label: '월 실수령액 (예상)',
+    value: '0원',
+    hint: '시급·일 근무시간·주 근무일수를 입력하면 주휴수당을 포함한 월 급여를 바로 계산합니다.',
+    stats: [['세전 월급', '0원'], ['주휴수당 (월 환산)', '0원'], ['주급 (세전)', '0원'], ['연간 실수령 (예상)', '0원']]
   };
 
   function initDom() {
@@ -502,6 +510,14 @@
     var lastResult = null;
     function calculate() {
       syncYear();
+      var wageRaw = wageEl ? wageEl.value : '';
+      var hoursRaw = hoursEl ? hoursEl.value : '';
+      var daysRaw = daysEl ? daysEl.value : '';
+      if (String(wageRaw).trim() === '' || String(hoursRaw).trim() === '' || String(daysRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('pt-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -516,7 +532,13 @@
     var copyBtn = document.getElementById('pt-copy');
     var minBtn = document.getElementById('pt-minwage-btn');
 
-    if (resetBtn) resetBtn.addEventListener('click', function () { applyDefaults(); calculate(); });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      form.reset();
+      currentYear = defaultYear();
+      if (yearEl) yearEl.value = String(currentYear);
+      updateYearLabels();
+      calculate();
+    });
     if (exampleBtn) exampleBtn.addEventListener('click', function () { applyDefaults(currentYear); calculate(); });
     if (minBtn) {
       minBtn.addEventListener('click', function () {
@@ -541,7 +563,9 @@
 
     // 연도 선택이 생기기 전에 공유된 링크(pt-wage는 있고 pt-year는 없음)는 2026년 기준으로 엽니다.
     var legacyLink = /[?&#]pt-wage=/.test(location.search + location.hash) && !/[?&#]pt-year=/.test(location.search + location.hash);
-    applyDefaults(legacyLink ? 2026 : undefined);
+    currentYear = legacyLink ? 2026 : defaultYear();
+    if (yearEl) yearEl.value = String(currentYear);
+    updateYearLabels();
     calculate();
   }
 

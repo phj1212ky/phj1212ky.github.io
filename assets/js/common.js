@@ -409,3 +409,40 @@
 
   window.MoaTables = { refresh: function (root) { scan(root || document); } };
 })();
+
+/*
+ * 계산기 초기(미입력) 상태: 아직 값을 입력하지 않은 방문자에게는 모든 계산값을 0으로 보여 줍니다.
+ * 각 계산기는 입력이 비어 있을 때 MoaZero.show(box, { label, value, hint, stats })를 호출합니다.
+ * stats는 [[라벨, 값], ...] 형태이며 모든 값은 0으로 넘깁니다.
+ */
+(function () {
+  'use strict';
+
+  function badgeText() {
+    return document.documentElement.lang === 'en' ? 'Enter a value to calculate' : '값을 입력하면 계산됩니다';
+  }
+
+  function show(box, cfg) {
+    if (!box) return;
+    window.MOA_RESULT_DATA = null;
+    cfg = cfg || {};
+    var stats = cfg.stats || [];
+    var html = '';
+    html += '<div class="result-badge free" id="result-badge">' + (cfg.badge || badgeText()) + '</div>';
+    html += '<div class="result-main">';
+    html += '  <span class="result-label" id="out-main-label">' + (cfg.label || '') + '</span>';
+    html += '  <span class="result-value" id="out-main">' + (cfg.value || '0') + '</span>';
+    html += '</div>';
+    if (cfg.hint) html += '<p class="result-sub" id="out-summary">' + cfg.hint + '</p>';
+    if (stats.length) {
+      html += '<div class="stat-grid' + (stats.length >= 3 ? ' cols-3' : '') + '">';
+      for (var i = 0; i < stats.length; i++) {
+        html += '  <div class="stat"><div class="stat-label">' + stats[i][0] + '</div><div class="stat-value">' + stats[i][1] + '</div></div>';
+      }
+      html += '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  window.MoaZero = { show: show, badgeText: badgeText };
+})();

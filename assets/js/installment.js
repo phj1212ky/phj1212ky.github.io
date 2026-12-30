@@ -213,11 +213,19 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     amount: '1200000',
     months: '12',
     rate: '12',
     free: false
+  };
+
+  var ZERO = {
+    label: '월 납부액 (첫 회차)',
+    value: '0원',
+    hint: '결제 금액·할부 개월·연 수수료율을 입력하면 월 납부액과 총 수수료를 계산합니다.',
+    stats: [['월 평균 납부액', '0원'], ['총 할부 수수료', '0원'], ['총 상환액', '0원']]
   };
 
   function initDom() {
@@ -239,10 +247,11 @@
     }
 
     function readInputs() {
+      var rateRaw = rateInput ? rateInput.value : '';
       return {
         amount: amountInput ? amountInput.value : '',
         months: monthsInput ? monthsInput.value : '',
-        rate: rateInput ? rateInput.value : '',
+        rate: String(rateRaw).trim() === '' ? '0' : rateRaw,
         free: freeInput ? freeInput.checked : false
       };
     }
@@ -256,6 +265,13 @@
 
     function calculate() {
       syncRateState();
+      var amountRaw = amountInput ? amountInput.value : '';
+      var monthsRaw = monthsInput ? monthsInput.value : '';
+      if (String(amountRaw).trim() === '' || String(monthsRaw).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('inst-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -289,7 +305,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        syncRateState();
         calculate();
       });
     }
@@ -316,7 +333,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

@@ -348,12 +348,26 @@
     var exampleBtn = document.getElementById('vat-example');
     var copyBtn = document.getElementById('vat-copy');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       supply: { 'vat-supply': '1000000' },
       total: { 'vat-total': '1100000' },
       vat: { 'vat-only': '100000' },
       general: { 'vat-sales': '30000000', 'vat-purchase': '12000000' },
       simplified: { 'vat-simp-sales': '60000000', 'vat-simp-industry': 'retail', 'vat-simp-purchase': '10000000' }
+    };
+
+    var ZERO = {
+      supply: { label: '부가세', value: '0원', hint: '공급가액을 입력하면 부가세와 합계를 바로 계산합니다.',
+        stats: [['공급가액', '0원'], ['부가세', '0원'], ['합계 (부가세 포함)', '0원']] },
+      total: { label: '공급가액', value: '0원', hint: '부가세 포함 금액을 입력하면 공급가액과 부가세를 역산합니다.',
+        stats: [['공급가액', '0원'], ['부가세', '0원'], ['합계', '0원']] },
+      vat: { label: '공급가액', value: '0원', hint: '부가세액을 입력하면 공급가액과 합계를 역산합니다.',
+        stats: [['공급가액', '0원'], ['부가세', '0원'], ['합계', '0원']] },
+      general: { label: '납부 예상세액', value: '0원', hint: '매출·매입 공급가액을 입력하면 납부(환급) 세액을 계산합니다.',
+        stats: [['매출세액', '0원'], ['매입세액', '0원'], ['납부세액', '0원']] },
+      simplified: { label: '납부 예상세액', value: '0원', hint: '연간 공급대가를 입력하면 간이과세 납부세액을 계산합니다.',
+        stats: [['매출세액', '0원'], ['매입 공제', '0원'], ['납부세액', '0원']] }
     };
 
     function setField(id, value) {
@@ -379,7 +393,9 @@
       if (mode === 'total') return { mode: mode, total: document.getElementById('vat-total').value };
       if (mode === 'vat') return { mode: mode, vat: document.getElementById('vat-only').value };
       if (mode === 'general') {
-        return { mode: mode, sales: document.getElementById('vat-sales').value, purchase: document.getElementById('vat-purchase').value };
+        var purchaseEl = document.getElementById('vat-purchase');
+        var purchaseVal = purchaseEl ? purchaseEl.value : '';
+        return { mode: mode, sales: document.getElementById('vat-sales').value, purchase: purchaseVal.trim() === '' ? '0' : purchaseVal };
       }
       if (mode === 'simplified') {
         var industrySel = document.getElementById('vat-simp-industry');
@@ -389,11 +405,13 @@
             if (VALUE_RATES[i].id === industrySel.value) rate = VALUE_RATES[i].rate;
           }
         }
+        var simpPurchaseEl = document.getElementById('vat-simp-purchase');
+        var simpPurchaseVal = simpPurchaseEl ? simpPurchaseEl.value : '';
         return {
           mode: mode,
           supplyTotal: document.getElementById('vat-simp-sales').value,
           valueRate: rate,
-          purchase: document.getElementById('vat-simp-purchase').value
+          purchase: simpPurchaseVal.trim() === '' ? '0' : simpPurchaseVal
         };
       }
       return { mode: mode };
@@ -402,7 +420,18 @@
     var lastResult = null;
 
     function calculate() {
-      var r = compute(readInputs());
+      var input = readInputs();
+      var need = input.mode === 'supply' ? input.supply
+        : input.mode === 'total' ? input.total
+        : input.mode === 'vat' ? input.vat
+        : input.mode === 'general' ? input.sales
+        : input.supplyTotal;
+      if (String(need === undefined || need === null ? '' : need).trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('vat-result'), ZERO[input.mode] || ZERO.supply);
+        return;
+      }
+      var r = compute(input);
       lastResult = r;
       render(r);
     }
@@ -425,8 +454,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        form.reset();
         modeSel.value = 'supply';
-        Object.keys(DEFAULTS).forEach(applyDefaults);
         showPanel('supply');
         calculate();
       });

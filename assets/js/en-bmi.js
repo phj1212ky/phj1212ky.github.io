@@ -288,7 +288,15 @@
     var form = document.getElementById('bmi-form');
     if (!form) return;
 
+    // Filled only by the "example" button. The initial state and Reset leave every field blank (results 0).
     var DEFAULTS = { unit: 'metric', gender: 'male', age: '30', heightCm: '175', weightKg: '75', heightFt: '5', heightIn: '9', weightLb: '165', activityId: 'moderate' };
+
+    var ZERO = {
+      label: 'BMI (WHO scale)',
+      value: '0.0',
+      hint: 'Enter your age, height, and weight to calculate BMI and daily calories.',
+      stats: [['BMI', '0.0'], ['Basal metabolic rate (BMR)', '0 kcal'], ['Daily energy (TDEE)', '0 kcal'], ['Maintain', '0 kcal']]
+    };
 
     function checkedValue(name) {
       var el = form.querySelector('input[name="' + name + '"]:checked');
@@ -334,7 +342,18 @@
 
     var lastResult = null;
 
+    function blank(v) { return String(v === undefined || v === null ? '' : v).trim() === ''; }
+
     function calculate() {
+      var unit = checkedValue('bmi-unit') || 'metric';
+      var ageRaw = document.getElementById('bmi-age').value;
+      var heightRaw = unit === 'imperial' ? document.getElementById('bmi-height-ft').value : document.getElementById('bmi-height').value;
+      var weightRaw = unit === 'imperial' ? document.getElementById('bmi-weight-lb').value : document.getElementById('bmi-weight').value;
+      if (blank(ageRaw) || blank(heightRaw) || blank(weightRaw)) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('bmi-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -363,7 +382,8 @@
     var resetBtn = document.getElementById('bmi-reset');
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        showUnitPanels(checkedValue('bmi-unit') || 'metric');
         calculate();
       });
     }
@@ -385,7 +405,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

@@ -61,10 +61,18 @@
   };
   var TERM_ORDER = ['jan', 'mar', 'jun', 'sep'];
 
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     cc: '1998',
     age: '6',
     term: 'jan'
+  };
+
+  var ZERO = {
+    label: '연납 납부 합계 (자동차세 + 지방교육세)',
+    value: '0원',
+    hint: '배기량과 차령을 입력하면 연납 공제액과 절세액을 바로 계산합니다.',
+    stats: [['자동차세 연세액', '0원'], ['공제액', '0원'], ['절세액', '0원']]
   };
 
   function toNumber(value) {
@@ -345,6 +353,12 @@
     var lastResult = null;
 
     function calculate() {
+      var ccEl = document.getElementById('prepay-cc');
+      if (String(ccEl ? ccEl.value : '').trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('prepay-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -369,7 +383,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
         calculate();
       });
     }
@@ -396,7 +410,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

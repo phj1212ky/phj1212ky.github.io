@@ -339,6 +339,7 @@
     var exampleBtn = document.getElementById('percent-example');
     var copyBtn = document.getElementById('percent-copy');
 
+    // Filled only by the "example" button. The initial state and Reset leave every field blank (results 0).
     var DEFAULTS = {
       discount: { price: '120', rate: '25', extra: '0' },
       'percent-of': { total: '250', rate: '15' },
@@ -346,6 +347,33 @@
       reverse: { part: '75', rate: '30' },
       margin: { cost: '40', margin: '30' }
     };
+
+    var ZERO = {
+      discount: { label: 'Final price after discount', value: '$0.00', hint: 'Enter a price and discount rate to calculate the final price.',
+        stats: [['Discount amount', '$0.00'], ['Final price', '$0.00'], ['Effective discount', '0%']] },
+      'percent-of': { label: 'Result', value: '0', hint: 'Enter a total and a percentage to calculate the portion.',
+        stats: [['Result', '0'], ['Remainder', '0']] },
+      change: { label: 'Percentage change', value: '0%', hint: 'Enter the before and after values to calculate the percentage change.',
+        stats: [['Change', '0'], ['Percentage change', '0%']] },
+      reverse: { label: 'Whole value', value: '0', hint: 'Enter a part and its percentage to find the whole.',
+        stats: [['Whole value', '0'], ['Remainder', '0']] },
+      margin: { label: 'Selling price', value: '$0.00', hint: 'Enter a cost and target margin to calculate the selling price.',
+        stats: [['Selling price', '$0.00'], ['Margin amount', '$0.00']] }
+    };
+
+    function isBlank(v) { return String(v === undefined || v === null ? '' : v).trim() === ''; }
+
+    function zeroIfBlank(v) { return isBlank(v) ? '0' : v; }
+
+    // 비어 있는 필드는 0으로 계산합니다. 0이면 계산할 수 없는 기준값만 입력 전(0 결과)으로 봅니다.
+    function isPristine(input) {
+      if (input.mode === 'discount') return isBlank(input.price);
+      if (input.mode === 'percent-of') return isBlank(input.total);
+      if (input.mode === 'change') return isBlank(input.before);
+      if (input.mode === 'reverse') return isBlank(input.part) || isBlank(input.rate);
+      if (input.mode === 'margin') return isBlank(input.cost);
+      return true;
+    }
 
     var FIELD_IDS = {
       discount: { price: 'disc-price', rate: 'disc-rate', extra: 'disc-extra' },
@@ -370,19 +398,19 @@
     function readInputs() {
       var mode = modeSel.value;
       if (mode === 'discount') {
-        return { mode: mode, price: document.getElementById('disc-price').value, rate: document.getElementById('disc-rate').value, extra: document.getElementById('disc-extra').value };
+        return { mode: mode, price: document.getElementById('disc-price').value, rate: zeroIfBlank(document.getElementById('disc-rate').value), extra: document.getElementById('disc-extra').value };
       }
       if (mode === 'percent-of') {
-        return { mode: mode, total: document.getElementById('pof-total').value, rate: document.getElementById('pof-rate').value };
+        return { mode: mode, total: document.getElementById('pof-total').value, rate: zeroIfBlank(document.getElementById('pof-rate').value) };
       }
       if (mode === 'change') {
-        return { mode: mode, before: document.getElementById('chg-before').value, after: document.getElementById('chg-after').value };
+        return { mode: mode, before: document.getElementById('chg-before').value, after: zeroIfBlank(document.getElementById('chg-after').value) };
       }
       if (mode === 'reverse') {
         return { mode: mode, part: document.getElementById('rev-part').value, rate: document.getElementById('rev-rate').value };
       }
       if (mode === 'margin') {
-        return { mode: mode, cost: document.getElementById('mar-cost').value, margin: document.getElementById('mar-margin').value };
+        return { mode: mode, cost: document.getElementById('mar-cost').value, margin: zeroIfBlank(document.getElementById('mar-margin').value) };
       }
       return { mode: mode };
     }
@@ -390,7 +418,13 @@
     var lastResult = null;
 
     function calculate() {
-      var r = compute(readInputs());
+      var input = readInputs();
+      if (isPristine(input)) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('percent-result'), ZERO[input.mode] || ZERO.discount);
+        return;
+      }
+      var r = compute(input);
       lastResult = r;
       render(r);
     }
@@ -415,8 +449,8 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
+        form.reset();
         modeSel.value = 'discount';
-        Object.keys(DEFAULTS).forEach(applyDefaults);
         showPanel('discount');
         calculate();
       });

@@ -482,6 +482,7 @@
     var resetAll = document.getElementById('re-reset');
     var copyBtn = document.getElementById('re-copy');
 
+    // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
     var DEFAULTS = {
       deal: 'sale',
       property: 'house',
@@ -493,6 +494,13 @@
       firstTime: false,
       young: false,
       areaOver85: false
+    };
+
+    var ZERO = {
+      label: '법정 상한 중개보수 (부가세 별도)',
+      value: '0원',
+      hint: '거래금액을 입력하면 법정 상한 중개보수와 취득세 예상액을 바로 계산합니다.',
+      stats: [['거래금액', '0원'], ['중개보수 (부가세 별도)', '0원'], ['부가세 포함', '0원']]
     };
 
     function setChecked(id, value) {
@@ -536,13 +544,15 @@
       }
     }
 
+    function zeroIfBlank(v) { return String(v === undefined || v === null ? '' : v).trim() === '' ? '0' : v; }
+
     function readInputs() {
       return {
         dealType: dealSel.value,
         propertyType: propSel ? propSel.value : 'house',
-        price: document.getElementById('re-price').value,
-        deposit: document.getElementById('re-deposit').value,
-        rent: document.getElementById('re-rent').value,
+        price: zeroIfBlank(document.getElementById('re-price').value),
+        deposit: zeroIfBlank(document.getElementById('re-deposit').value),
+        rent: zeroIfBlank(document.getElementById('re-rent').value),
         houseCount: document.getElementById('re-house-count').value,
         adjusted: document.getElementById('re-adjusted').checked,
         firstTime: document.getElementById('re-first').checked,
@@ -555,6 +565,16 @@
 
     function calculate() {
       syncPanels();
+      var deal = dealSel.value;
+      var blank = function (v) { return String(v === undefined || v === null ? '' : v).trim() === ''; };
+      var pristine = deal === 'monthly'
+        ? (blank(document.getElementById('re-deposit').value) && blank(document.getElementById('re-rent').value))
+        : blank(document.getElementById('re-price').value);
+      if (pristine) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('realestate-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -575,7 +595,8 @@
     }
     if (resetAll) {
       resetAll.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
+        syncPanels();
         calculate();
       });
     }
@@ -596,7 +617,7 @@
       });
     }
 
-    applyDefaults();
+    syncPanels();
     calculate();
   }
 

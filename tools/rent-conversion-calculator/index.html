@@ -264,7 +264,7 @@
           <div class="field">
             <label for="rent-jeonse">전세금 (기존 전세 보증금, 원)</label>
             <div class="input-group">
-              <input class="input" type="text" id="rent-jeonse" name="rent-jeonse" inputmode="numeric" min="0" step="1000000" value="300000000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="rent-jeonse" name="rent-jeonse" inputmode="numeric" min="0" step="1000000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원</span>
             </div>
             <span class="hint">예: 3억 원이면 300000000. 쉼표가 들어간 금액도 그대로 붙여넣을 수 있습니다.</span>
@@ -274,7 +274,7 @@
         <div class="field">
           <label for="rent-deposit" id="rent-deposit-label">월세 보증금 (원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="rent-deposit" name="rent-deposit" inputmode="numeric" min="0" step="1000000" value="100000000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="rent-deposit" name="rent-deposit" inputmode="numeric" min="0" step="1000000" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">전세 → 월세: 전환 후 남길 보증금 · 월세 → 전세: 현재 월세 계약의 보증금</span>
@@ -284,7 +284,7 @@
           <div class="field">
             <label for="rent-monthly">현재 월세 (원/월)</label>
             <div class="input-group">
-              <input class="input" type="text" id="rent-monthly" name="rent-monthly" inputmode="numeric" min="0" step="10000" value="500000" autocomplete="off" data-comma>
+              <input class="input" type="text" id="rent-monthly" name="rent-monthly" inputmode="numeric" min="0" step="10000" value="" autocomplete="off" data-comma placeholder="0">
               <span class="unit">원/월</span>
             </div>
             <span class="hint">한 달에 내는 월세. 예: 50만 원이면 500000</span>
@@ -294,7 +294,7 @@
         <div class="field">
           <label for="rent-rate">전환율 (연 %, 법정 상한 또는 시장 전환율)</label>
           <div class="input-group">
-            <input class="input" type="number" id="rent-rate" name="rent-rate" inputmode="decimal" min="0" max="100" step="0.01" value="5.25" autocomplete="off">
+            <input class="input" type="number" id="rent-rate" name="rent-rate" inputmode="decimal" min="0" max="100" step="0.01" value="" autocomplete="off" placeholder="0">
             <span class="unit">%</span>
           </div>
           <span class="hint">법정 상한 = min(연 10%, 한국은행 기준금리 3.25% + 2%) = 5.25% (2026-11-26 기준). 시장 전환율은 한국부동산원(R-ONE) 지역 통계를 참고하세요.</span>
@@ -308,7 +308,7 @@
         <div class="field">
           <label for="rent-loan-rate">전세자금대출 금리 (연 %)</label>
           <div class="input-group">
-            <input class="input" type="number" id="rent-loan-rate" name="rent-loan-rate" inputmode="decimal" min="0" max="100" step="0.01" value="5.0" autocomplete="off">
+            <input class="input" type="number" id="rent-loan-rate" name="rent-loan-rate" inputmode="decimal" min="0" max="100" step="0.01" value="" autocomplete="off" placeholder="0">
             <span class="unit">%</span>
           </div>
           <span class="hint">2026년 12월 은행권 전세자금대출 공시 금리 평균은 약 4.9~5.0%입니다. 내 상품의 실제 금리를 넣어 보세요.</span>

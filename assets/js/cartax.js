@@ -291,6 +291,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     price: '30000000',
     type: 'sedan',
@@ -298,6 +299,13 @@
     size: 'mid',
     bondDiscount: '6.5',
     fee: '30000'
+  };
+
+  var ZERO = {
+    label: '납부할 취득세 (감면 반영)',
+    value: '0원',
+    hint: '차량 가액을 입력하면 취득세·공채·등록비를 바로 계산합니다.',
+    stats: [['취득세 과세표준', '0원'], ['감면 전 취득세', '0원'], ['총 예상 구매 비용', '0원']]
   };
 
   function initDom() {
@@ -314,19 +322,27 @@
         var el = document.getElementById(id);
         return el ? el.value : '';
       };
+      var bond = get('car-bond-discount');
+      var fee = get('car-fee');
       return {
         price: get('car-price'),
         type: get('car-type'),
         region: get('car-region'),
         size: get('car-size'),
-        bondDiscount: get('car-bond-discount'),
-        fee: get('car-fee')
+        bondDiscount: String(bond).trim() === '' ? '0' : bond,
+        fee: String(fee).trim() === '' ? '0' : fee
       };
     }
 
     var lastResult = null;
 
     function calculate() {
+      var priceEl = document.getElementById('car-price');
+      if (String(priceEl ? priceEl.value : '').trim() === '') {
+        lastResult = null;
+        MoaZero.show(document.getElementById('car-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -354,7 +370,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        form.reset();
         calculate();
       });
     }
@@ -381,7 +397,6 @@
       });
     }
 
-    applyDefaults();
     calculate();
   }
 

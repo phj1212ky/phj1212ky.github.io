@@ -271,7 +271,7 @@
         <div class="field">
           <label for="savings-amount" id="savings-amount-label">예치금 (원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="savings-amount" name="savings-amount" inputmode="numeric" min="0" step="100000" value="10000000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="savings-amount" name="savings-amount" inputmode="numeric" min="0" step="100000" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint" id="savings-amount-hint">만기까지 한 번에 맡기는 목돈. 예: 1,000만 원 = 10,000,000</span>
@@ -280,7 +280,7 @@
         <div class="field">
           <label for="savings-months">기간 (개월)</label>
           <div class="input-group">
-            <input class="input" type="number" id="savings-months" name="savings-months" inputmode="numeric" min="1" max="120" step="1" value="12" autocomplete="off">
+            <input class="input" type="number" id="savings-months" name="savings-months" inputmode="numeric" min="1" max="120" step="1" value="" autocomplete="off" placeholder="0">
             <span class="unit">개월</span>
           </div>
           <span class="hint">1~120개월(10년). 예: 6개월·12개월·24개월·36개월</span>
@@ -289,7 +289,7 @@
         <div class="field">
           <label for="savings-rate">연 이자율 (%)</label>
           <div class="input-group">
-            <input class="input" type="number" id="savings-rate" name="savings-rate" inputmode="decimal" min="0" max="100" step="0.1" value="3.5" autocomplete="off">
+            <input class="input" type="number" id="savings-rate" name="savings-rate" inputmode="decimal" min="0" max="100" step="0.1" value="" autocomplete="off" placeholder="0">
             <span class="unit">%</span>
           </div>
           <span class="hint">1년 기준 명목 이자율. 예: 연 3.5%</span>

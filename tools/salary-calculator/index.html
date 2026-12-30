@@ -289,13 +289,13 @@
             <option value="annual" selected>연봉으로 계산 — 세전 연봉 입력</option>
             <option value="monthly">월급으로 계산 — 세전 월급 입력</option>
           </select>
-          <span class="hint">입력 방식을 바꾸면 아래에 해당 방식의 예시 금액이 채워집니다.</span>
+          <span class="hint">연봉·월급 중 입력하는 방식을 고릅니다. 예시 값은 <strong>예시 넣기</strong> 버튼으로 채울 수 있습니다.</span>
         </div>
 
         <div class="field">
           <label for="salary-amount" id="salary-amount-label">연봉 (세전, 원)</label>
           <div class="input-group">
-            <input class="input" type="text" id="salary-amount" name="salary-amount" inputmode="numeric" min="0" step="100000" value="40000000" autocomplete="off" data-comma>
+            <input class="input" type="text" id="salary-amount" name="salary-amount" inputmode="numeric" min="0" step="100000" value="" autocomplete="off" data-comma placeholder="0">
             <span class="unit">원</span>
           </div>
           <span class="hint">세전 연봉 또는 월급 총액. 예: 연봉 40,000,000원 · 월급 3,300,000원</span>

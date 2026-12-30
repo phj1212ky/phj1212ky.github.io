@@ -341,6 +341,7 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     mode: 'hire',
     hireDate: '2023-01-01',
@@ -348,6 +349,13 @@
     months: '5',
     monthlyWage: '3000000',
     usedDays: '5'
+  };
+
+  var ZERO = {
+    label: '예상 미사용 연차수당 (세전)',
+    value: '0원',
+    hint: '입사일과 월 통상임금을 입력하면 발생 연차와 미사용 연차수당을 바로 계산합니다.',
+    stats: [['총 발생 연차', '0일'], ['사용 연차', '0일'], ['잔여 연차', '0일'], ['1일 통상임금', '0원']]
   };
 
   function todayISO() {
@@ -403,8 +411,21 @@
     var lastResult = null;
 
     function calculate() {
-      showPanel(modeSel ? modeSel.value : 'hire');
+      var mode = modeSel ? modeSel.value : 'hire';
+      showPanel(mode);
       toggleMonthsField();
+      var blank = function (id) {
+        var el = document.getElementById(id);
+        return String(el ? el.value : '').trim() === '';
+      };
+      var pristine = mode === 'hire'
+        ? (blank('leave-hire') || blank('leave-base') || blank('leave-wage'))
+        : (blank('leave-years') || blank('leave-wage'));
+      if (pristine) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('leave-result'), ZERO);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -419,6 +440,20 @@
       setField('leave-wage', DEFAULTS.monthlyWage);
       setField('leave-used', DEFAULTS.usedDays);
       showPanel(DEFAULTS.mode);
+    }
+
+    // 초기 상태·초기화: 입력칸은 비우고 기준일만 오늘로 둡니다(계산 결과 0).
+    function applyZero() {
+      form.reset();
+      if (modeSel) modeSel.value = DEFAULTS.mode;
+      setField('leave-hire', '');
+      setField('leave-base', todayISO());
+      setField('leave-years', '');
+      setField('leave-months', '');
+      setField('leave-wage', '');
+      setField('leave-used', '');
+      showPanel(DEFAULTS.mode);
+      toggleMonthsField();
     }
 
     if (modeSel) {
@@ -447,7 +482,7 @@
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        applyDefaults();
+        applyZero();
         calculate();
       });
     }
@@ -474,7 +509,7 @@
       });
     }
 
-    applyDefaults();
+    applyZero();
     calculate();
   }
 

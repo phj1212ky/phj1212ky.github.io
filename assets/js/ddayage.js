@@ -480,11 +480,30 @@
   }
 
   // ---------- 화면 연결 ----------
+  // '예시 넣기' 버튼에서만 채우는 예시 값. 초기 상태와 초기화는 빈칸(계산값 0)입니다.
   var DEFAULTS = {
     mode: 'age',
     birthDate: '1997-12-12',
     targetDate: '2027-01-01',
     startDate: '2026-01-01'
+  };
+
+  var ZERO = {
+    age: {
+      label: '만 나이', value: '만 0세',
+      hint: '생년월일을 입력하면 만 나이와 다음 생일, 띠를 바로 계산합니다.',
+      stats: [['만 나이', '만 0세 0개월 0일'], ['생일까지', '0일'], ['살아온 날', '0일'], ['연 나이', '0세']]
+    },
+    dday: {
+      label: '디데이', value: 'D-0',
+      hint: '목표 날짜를 입력하면 오늘부터 남은(또는 지난) 일수를 계산합니다.',
+      stats: [['D-Day', 'D-0'], ['남은 일수', '0일'], ['주 · 일', '0주 0일']]
+    },
+    anniversary: {
+      label: '함께한 지', value: '0일째',
+      hint: '시작일을 입력하면 함께한 날짜와 100일·주년 기념일을 계산합니다.',
+      stats: [['함께한 날', '0일'], ['다음 기념일', '0일 후'], ['다음 주년', '0년 후']]
+    }
   };
 
   function todayISO() {
@@ -533,9 +552,32 @@
       showPanel(DEFAULTS.mode);
     }
 
+    // 초기 상태·초기화: 날짜 입력칸은 비우고 기준일만 오늘로 둡니다(계산 결과 0).
+    function applyZero() {
+      form.reset();
+      if (modeSel) modeSel.value = DEFAULTS.mode;
+      if (birthEl) birthEl.value = '';
+      if (targetEl) targetEl.value = '';
+      if (startEl) startEl.value = '';
+      if (baseAgeEl) baseAgeEl.value = todayISO();
+      if (baseDdayEl) baseDdayEl.value = todayISO();
+      if (baseAnnivEl) baseAnnivEl.value = todayISO();
+      showPanel(DEFAULTS.mode);
+    }
+
     var lastResult = null;
     function calculate() {
-      showPanel(modeSel ? modeSel.value : 'age');
+      var mode = modeSel ? modeSel.value : 'age';
+      showPanel(mode);
+      var val = function (el) { return String(el ? el.value : '').trim(); };
+      var pristine = mode === 'age' ? (val(birthEl) === '' || val(baseAgeEl) === '')
+        : mode === 'dday' ? (val(targetEl) === '' || val(baseDdayEl) === '')
+        : (val(startEl) === '' || val(baseAnnivEl) === '');
+      if (pristine) {
+        lastResult = null;
+        MoaZero.show(document.getElementById('dday-result'), ZERO[mode] || ZERO.age);
+        return;
+      }
       var r = compute(readInputs());
       lastResult = r;
       render(r);
@@ -550,7 +592,7 @@
     var exampleBtn = document.getElementById('dday-example');
     var copyBtn = document.getElementById('dday-copy');
 
-    if (resetBtn) resetBtn.addEventListener('click', function () { applyDefaults(); calculate(); });
+    if (resetBtn) resetBtn.addEventListener('click', function () { applyZero(); calculate(); });
     if (exampleBtn) exampleBtn.addEventListener('click', function () { applyDefaults(); calculate(); });
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
@@ -567,7 +609,7 @@
       });
     }
 
-    applyDefaults();
+    applyZero();
     calculate();
   }
 
