@@ -3574,3 +3574,8 @@ html[data-theme="dark"] .pw-output {
   .result-bar-go { flex: none; font-size: 0.86rem; font-weight: 700; }
 }
 @media print { .result-bar { display: none !important; } }
+
+/* 연말정산: 접어 둔 추가 공제 입력 */
+.calc-more { margin: 4px 0 18px; padding: 0 16px; border: 1px solid var(--border, #e1e8f2); border-radius: 14px; }
+.calc-more summary { padding: 14px 0; cursor: pointer; line-height: 1.5; }
+.calc-more[open] { padding-bottom: 6px; }

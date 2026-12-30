@@ -15,8 +15,13 @@
  *      · 자녀세액공제: 2026년 귀속 9세 이상 자녀 1명 25만·2명 55만·3명 이상 55만 + 2명 초과 1명당 40만 원
  *      · 근로소득세액공제: 산출세액 130만 원 이하 55%·초과 71.5만 원 + 30%, 총급여별 한도 74만~20만 원
  *      · 지방소득세: 결정세액(소득세)의 10%
- *  - 그 밖의 특별세액공제(보험료·의료비·교육비·기부금 등), 전통시장·대중교통·도서공연 추가공제,
- *    표준세액공제 13만 원, 소득공제 종합한도 초과, 세액감면은 계산하지 않습니다(안내 문구로 명시).
+ *      · 중소기업 취업자 감면(조특법 제30조, 시행령 제27조): 산출세액 × 감면 대상 급여 비율 × 90%·70%, 연 200만 원 한도.
+ *        감면을 받으면 근로소득세액공제에 (1 − 감면세액 ÷ 산출세액)을 곱함 (국세청 감면제도 안내 책자의 계산 사례와 대조)
+ *      · 특별세액공제: 보장성보험료 12%(100만 원 한도), 의료비 15%(총급여 3% 초과분), 교육비 15%, 일반기부금 15%·30%
+ *      · 표준세액공제 13만 원: 특별소득공제·특별세액공제·월세 세액공제를 모두 쓰지 않는 경우와 비교해 세금이 적은 쪽 적용
+ *      · 혼인세액공제 50만 원 (2026년 혼인신고, 생애 1회)
+ *  - 전통시장·대중교통·도서공연 추가공제, 주택자금공제, 난임·미숙아 의료비 우대율, 장애인전용보험,
+ *    고향사랑·정치자금 기부금, 종교단체 기부금 한도, 소득공제 종합한도는 계산하지 않습니다(안내 문구로 명시).
  *  - 참고용 추정치이며 실제 환급·추징액은 회사 원천징수 내역과 공제 증빙에 따라 달라집니다.
  */
 (function (global) {
@@ -49,7 +54,18 @@
     pensionRateHigh: 0.12,
     pensionRateGrossSplit: 55000000,
     earnedCreditThreshold: 1300000,
-    localTaxRate: 0.10
+    localTaxRate: 0.10,
+    standardCredit: 130000,
+    marriageCredit: 500000,
+    smeCap: 2000000,
+    insuranceCap: 1000000,
+    insuranceRate: 0.12,
+    medicalThreshold: 0.03,
+    medicalFamilyCap: 7000000,
+    specialCreditRate: 0.15,
+    donationIncomeCap: 0.30,
+    donationSplit: 10000000,
+    donationRateHigh: 0.30
   };
 
   var BRACKETS = [
@@ -156,15 +172,25 @@
     var pension = optNumber(input.pension);
     var irp = optNumber(input.irp);
     var prepaid = optNumber(input.prepaid);
-    var names = ['creditCard', 'debitCard', 'monthlyRent', 'pension', 'irp', 'prepaid'];
-    var labels = ['신용카드 사용액', '체크카드·현금영수증 사용액', '월세액', '연금저축 납입액', 'IRP 납입액', '기납부세액'];
-    var values = [card, debit, rent, pension, irp, prepaid];
+    var insurance = optNumber(input.insurance);
+    var medicalSelf = optNumber(input.medicalSelf);
+    var medicalFamily = optNumber(input.medicalFamily);
+    var education = optNumber(input.education);
+    var donation = optNumber(input.donation);
+    var smeRate = input.sme === 'youth' ? 0.9 : (input.sme === 'other' ? 0.7 : 0);
+    var smePayRaw = String(input.smePay === null || input.smePay === undefined ? '' : input.smePay).trim();
+    var smePay = smeRate > 0 ? (smePayRaw === '' ? gross : toNumber(smePayRaw)) : 0;
+    var names = ['creditCard', 'debitCard', 'monthlyRent', 'pension', 'irp', 'prepaid', 'insurance', 'medicalSelf', 'medicalFamily', 'education', 'donation', 'smePay'];
+    var labels = ['신용카드 사용액', '체크카드·현금영수증 사용액', '월세액', '연금저축 납입액', 'IRP 납입액', '기납부세액', '보장성 보험료', '본인 등 의료비', '그 밖의 가족 의료비', '교육비', '기부금', '감면 대상 급여'];
+    var values = [card, debit, rent, pension, irp, prepaid, insurance, medicalSelf, medicalFamily, education, donation, smePay];
     for (var i = 0; i < names.length; i++) {
       if (!isFinite(values[i]) || values[i] < 0) return { error: labels[i] + '을(를) 0 이상의 숫자로 입력하세요.' };
       if (values[i] > 10000000000) return { error: labels[i] + '이(가) 너무 큽니다.' };
     }
     card = Math.round(card); debit = Math.round(debit); rent = Math.round(rent);
     pension = Math.round(pension); irp = Math.round(irp); prepaid = Math.round(prepaid);
+
+    if (smePay > gross) return { error: '감면 대상 급여는 총급여보다 클 수 없습니다.' };
 
     // 1) 근로소득공제 → 근로소득금액
     var earnedDeduction = earnedIncomeDeduction(gross);
@@ -198,35 +224,69 @@
     }
     var cardDeduction = Math.min(cardRaw, cardLimit);
 
-    // 5) 과세표준
-    var totalIncomeDeduction = personalDeduction + nationalPension + specialDeduction + cardDeduction;
-    var taxBase = Math.max(0, earnedIncome - totalIncomeDeduction);
-
-    // 6) 산출세액
-    var calculatedTax = bracketTax(taxBase);
-
-    // 7) 세액공제
-    var earnedRaw;
-    if (calculatedTax <= RATES.earnedCreditThreshold) earnedRaw = calculatedTax * 0.55;
-    else earnedRaw = 715000 + (calculatedTax - RATES.earnedCreditThreshold) * 0.30;
-    var earnedLimit = Math.round(earnedCreditLimit(gross));
-    var earnedCredit = Math.round(Math.min(earnedRaw, earnedLimit));
-
-    var pensionSavingsUsed = Math.min(pension, RATES.pensionSavingsCap);
-    var pensionBaseUsed = Math.min(pensionSavingsUsed + irp, RATES.pensionTotalCap);
-    var pensionRate = gross <= RATES.pensionRateGrossSplit ? RATES.pensionRateLow : RATES.pensionRateHigh;
-    var pensionCredit = Math.round(pensionBaseUsed * pensionRate);
+    // 5) 특별세액공제·월세 세액공제
+    var insuranceCredit = Math.round(Math.min(insurance, RATES.insuranceCap) * RATES.insuranceRate);
+    // 의료비: 총급여 3%를 그 밖의 가족 의료비에서 먼저 빼고, 모자란 만큼 본인 등 의료비에서 뺀다 (소득세법 제59조의4 제2항)
+    var medicalFloor = gross * RATES.medicalThreshold;
+    var medicalBase = Math.min(Math.max(0, medicalFamily - medicalFloor), RATES.medicalFamilyCap) +
+      Math.max(0, medicalSelf - Math.max(0, medicalFloor - medicalFamily));
+    var medicalCredit = Math.round(medicalBase * RATES.specialCreditRate);
+    var educationCredit = Math.round(education * RATES.specialCreditRate);
+    var donationBase = Math.min(donation, earnedIncome * RATES.donationIncomeCap);
+    var donationCredit = Math.round(Math.min(donationBase, RATES.donationSplit) * RATES.specialCreditRate +
+      Math.max(0, donationBase - RATES.donationSplit) * RATES.donationRateHigh);
 
     var rentEligible = gross <= RATES.rentGrossCap;
     var rentUsed = rentEligible ? Math.min(rent, RATES.rentLimit) : 0;
     var rentRate = gross <= RATES.rentRateGrossSplit ? RATES.rentRateLow : RATES.rentRateHigh;
     var rentCredit = Math.round(rentUsed * rentRate);
 
-    var childrenCredit = childTaxCredit(children9);
+    var pensionSavingsUsed = Math.min(pension, RATES.pensionSavingsCap);
+    var pensionBaseUsed = Math.min(pensionSavingsUsed + irp, RATES.pensionTotalCap);
+    var pensionRate = gross <= RATES.pensionRateGrossSplit ? RATES.pensionRateLow : RATES.pensionRateHigh;
+    var pensionCredit = Math.round(pensionBaseUsed * pensionRate);
 
-    var creditsSum = earnedCredit + pensionCredit + rentCredit + childrenCredit;
-    var appliedCredits = Math.min(creditsSum, calculatedTax);
-    var determinedIncomeTax = Math.max(0, calculatedTax - appliedCredits);
+    var childrenCredit = childTaxCredit(children9);
+    var marriageCredit = input.marriage === 'yes' ? RATES.marriageCredit : 0;
+    var earnedLimit = Math.round(earnedCreditLimit(gross));
+    var smeShare = smeRate > 0 ? smePay / gross : 0;
+
+    // 6) 과세표준·산출세액·감면·세액공제. special: 특별소득공제, itemized: 특별·월세 세액공제(또는 표준세액공제)
+    function settle(special, itemized) {
+      var s = {};
+      s.totalIncomeDeduction = personalDeduction + nationalPension + special + cardDeduction;
+      s.taxBase = Math.max(0, earnedIncome - s.totalIncomeDeduction);
+      s.calculatedTax = bracketTax(s.taxBase);
+      s.smeReduction = Math.min(Math.round(s.calculatedTax * smeShare * smeRate), RATES.smeCap);
+      var raw = s.calculatedTax <= RATES.earnedCreditThreshold
+        ? s.calculatedTax * 0.55
+        : 715000 + (s.calculatedTax - RATES.earnedCreditThreshold) * 0.30;
+      s.earnedBefore = Math.round(Math.min(raw, earnedLimit));
+      s.earnedCredit = s.calculatedTax > 0 ? Math.round(s.earnedBefore * (1 - s.smeReduction / s.calculatedTax)) : 0;
+      s.creditsSum = s.earnedCredit + pensionCredit + childrenCredit + marriageCredit + itemized;
+      s.appliedCredits = Math.min(s.creditsSum, s.calculatedTax - s.smeReduction);
+      s.determinedIncomeTax = Math.max(0, s.calculatedTax - s.smeReduction - s.appliedCredits);
+      return s;
+    }
+
+    // 7) 항목별 공제와 표준세액공제 13만 원 중 세금이 적은 쪽
+    var itemizedPlan = settle(specialDeduction, rentCredit + insuranceCredit + medicalCredit + educationCredit + donationCredit);
+    var standardPlan = settle(0, RATES.standardCredit);
+    var useStandard = standardPlan.determinedIncomeTax < itemizedPlan.determinedIncomeTax;
+    var plan = useStandard ? standardPlan : itemizedPlan;
+    var standardCredit = useStandard ? RATES.standardCredit : 0;
+    if (useStandard) {
+      specialDeduction = 0;
+      rentUsed = rentCredit = insuranceCredit = medicalCredit = educationCredit = donationCredit = 0;
+    }
+    var totalIncomeDeduction = plan.totalIncomeDeduction;
+    var taxBase = plan.taxBase;
+    var calculatedTax = plan.calculatedTax;
+    var smeReduction = plan.smeReduction;
+    var earnedCredit = plan.earnedCredit;
+    var creditsSum = plan.creditsSum;
+    var appliedCredits = plan.appliedCredits;
+    var determinedIncomeTax = plan.determinedIncomeTax;
     var localIncomeTax = Math.round(determinedIncomeTax * RATES.localTaxRate);
     var determinedTotal = determinedIncomeTax + localIncomeTax;
 
@@ -276,6 +336,17 @@
       rentRate: rentRate,
       rentCredit: rentCredit,
       childrenCredit: childrenCredit,
+      marriageCredit: marriageCredit,
+      insuranceCredit: insuranceCredit,
+      medicalCredit: medicalCredit,
+      educationCredit: educationCredit,
+      donationCredit: donationCredit,
+      useStandard: useStandard,
+      standardCredit: standardCredit,
+      smeRate: smeRate,
+      smePay: smePay,
+      smeReduction: smeReduction,
+      earnedBefore: plan.earnedBefore,
       creditsSum: creditsSum,
       appliedCredits: appliedCredits,
       determinedIncomeTax: determinedIncomeTax,
@@ -378,11 +449,18 @@
     html += '<div class="stat-grid cols-3">';
     html += '  <div class="stat"><div class="stat-label">과세표준</div><div class="stat-value" id="out-tax-base">' + fmtWon(r.taxBase) + '</div></div>';
     html += '  <div class="stat"><div class="stat-label">산출세액</div><div class="stat-value" id="out-calculated">' + fmtWon(r.calculatedTax) + '</div></div>';
-    html += '  <div class="stat"><div class="stat-label">세액공제 합계</div><div class="stat-value" id="out-credits">' + fmtWon(r.appliedCredits) + '</div></div>';
+    html += '  <div class="stat"><div class="stat-label">' + (r.smeReduction ? '세액감면·공제' : '세액공제 합계') + '</div><div class="stat-value" id="out-credits">' + fmtWon(r.smeReduction + r.appliedCredits) + '</div></div>';
     html += '  <div class="stat"><div class="stat-label">결정세액 (소득세+지방세)</div><div class="stat-value" id="out-determined">' + fmtWon(r.determinedTotal) + '</div></div>';
     html += '  <div class="stat"><div class="stat-label">기납부세액</div><div class="stat-value" id="out-prepaid">' + fmtWon(r.prepaid) + '</div></div>';
     html += '  <div class="stat"><div class="stat-label">' + (r.isDue ? '추가 납부' : '환급') + '</div><div class="stat-value' + (r.isDue ? ' neg' : '') + '" id="out-balance">' + fmtWon(Math.abs(r.balance)) + '</div></div>';
     html += '</div>';
+
+    if (r.useStandard) {
+      html += '<div class="note-box" id="out-standard"><strong>표준세액공제 13만 원을 적용했습니다.</strong> 건강·고용보험료 소득공제, 보험료·의료비·교육비·기부금·월세 공제를 쓰는 것보다 세금이 적거나, 넣은 항목이 적은 경우입니다.</div>';
+    }
+    if (r.smeRate) {
+      html += '<div class="note-box" id="out-sme"><strong>중소기업 취업자 감면 ' + fmtWon(r.smeReduction) + '</strong> — 이 감면 때문에 근로소득세액공제가 ' + fmtWon(r.earnedBefore) + '에서 ' + fmtWon(r.earnedCredit) + '으로 줄어, 실제로 덜 내는 세금은 감면액보다 작습니다. 매달 급여에서 이미 감면받았다면 기납부세액도 그만큼 적어야 합니다.</div>';
+    }
 
     // ---- 공제 한도 달성률 ----
     html += '<h3 class="sub-title" id="out-limits-title">공제 한도 달성률</h3>';
@@ -408,7 +486,7 @@
     html += '<tr><td>근로소득공제</td><td>' + fmtWon(r.earnedDeduction) + '</td><td>총급여 구간별 70~2% (한도 2,000만 원)</td></tr>';
     html += '<tr><td>인적공제 (기본공제)</td><td>' + fmtWon(r.personalDeduction) + '</td><td>본인 포함 ' + r.people + '명 × 150만 원</td></tr>';
     html += '<tr><td>연금보험료공제 (국민연금)</td><td>' + fmtWon(r.nationalPension) + '</td><td>근로자 4.75% 추정 (기준소득월액 상한 659만 원)</td></tr>';
-    html += '<tr><td>특별소득공제 (건강·장기요양·고용보험)</td><td>' + fmtWon(r.specialDeduction) + '</td><td>건강보험 ' + fmtWon(r.healthInsurance) + ' · 장기요양 ' + fmtWon(r.longTermCare) + ' · 고용보험 ' + fmtWon(r.employmentInsurance) + '</td></tr>';
+    html += '<tr><td>특별소득공제 (건강·장기요양·고용보험)</td><td>' + fmtWon(r.specialDeduction) + '</td><td>' + (r.useStandard ? '표준세액공제를 골라 쓰지 않음 · ' : '') + '건강보험 ' + fmtWon(r.healthInsurance) + ' · 장기요양 ' + fmtWon(r.longTermCare) + ' · 고용보험 ' + fmtWon(r.employmentInsurance) + '</td></tr>';
     html += '<tr><td>신용카드 등 소득공제</td><td>' + fmtWon(r.cardDeduction) + '</td><td>총급여 25%(' + fmtWon(r.cardThreshold) + ') 초과분 · 한도 ' + fmtWon(r.cardLimit) + '</td></tr>';
     html += '<tr><td><strong>소득공제 합계</strong></td><td><strong>' + fmtWon(r.totalIncomeDeduction) + '</strong></td><td>근로소득금액 ' + fmtWon(r.earnedIncome) + ' − ' + fmtWon(r.totalIncomeDeduction) + ' = 과세표준 ' + fmtWon(r.taxBase) + '</td></tr>';
     html += '</tbody></table></div>';
@@ -416,10 +494,20 @@
     // ---- 세액공제 내역 ----
     html += '<h3 class="sub-title" id="out-credit-table-title">세액공제 내역</h3>';
     html += '<div class="table-scroll"><table class="info" id="out-credit-table"><thead><tr><th scope="col">구분</th><th scope="col">세액공제</th><th scope="col">비고</th></tr></thead><tbody>';
+    function row(name, amount, note) {
+      return amount ? '<tr><td>' + name + '</td><td>' + fmtWon(amount) + '</td><td>' + note + '</td></tr>' : '';
+    }
+    html += row('중소기업 취업자 감면', r.smeReduction, '감면 대상 급여 ' + fmtWon(r.smePay) + ' · 감면율 ' + Math.round(r.smeRate * 100) + '% · 연 200만 원 한도');
     html += '<tr><td>근로소득세액공제</td><td>' + fmtWon(r.earnedCredit) + '</td><td>산출세액 ' + fmtWon(r.calculatedTax) + ' → 한도 ' + fmtWon(r.earnedLimit) + ' 적용</td></tr>';
     html += '<tr><td>연금계좌 세액공제</td><td>' + fmtWon(r.pensionCredit) + '</td><td>납입 ' + fmtWon(r.pensionBaseUsed) + ' × ' + Math.round(r.pensionRate * 100) + '%</td></tr>';
-    html += '<tr><td>월세 세액공제</td><td>' + fmtWon(r.rentCredit) + '</td><td>' + (r.rentEligible ? '월세 ' + fmtWon(r.rentUsed) + ' × ' + Math.round(r.rentRate * 100) + '%' : '총급여 8,000만 원 초과로 대상 아님') + '</td></tr>';
+    html += '<tr><td>월세 세액공제</td><td>' + fmtWon(r.rentCredit) + '</td><td>' + (r.useStandard ? '표준세액공제를 골라 쓰지 않음' : r.rentEligible ? '월세 ' + fmtWon(r.rentUsed) + ' × ' + Math.round(r.rentRate * 100) + '%' : '총급여 8,000만 원 초과로 대상 아님') + '</td></tr>';
     html += '<tr><td>자녀세액공제</td><td>' + fmtWon(r.childrenCredit) + '</td><td>9세 이상 자녀 ' + r.children9 + '명</td></tr>';
+    html += row('혼인세액공제', r.marriageCredit, '2026년 혼인신고 · 생애 1회');
+    html += row('보장성 보험료 세액공제', r.insuranceCredit, '100만 원 한도 × 12%');
+    html += row('의료비 세액공제', r.medicalCredit, '총급여 3% 초과분 × 15%');
+    html += row('교육비 세액공제', r.educationCredit, '교육비 × 15%');
+    html += row('기부금 세액공제', r.donationCredit, '1,000만 원까지 15% · 초과분 30%');
+    html += row('표준세액공제', r.standardCredit, '항목별 공제 대신 적용');
     html += '<tr><td><strong>세액공제 합계</strong></td><td><strong>' + fmtWon(r.appliedCredits) + '</strong></td><td>산출세액 한도 내 적용' + (r.creditsSum > r.appliedCredits ? ' (계산 공제 ' + fmtWon(r.creditsSum) + '은 산출세액 초과)' : '') + '</td></tr>';
     html += '</tbody></table></div>';
 
@@ -428,11 +516,11 @@
     html += '<strong>근로소득금액</strong> = 총급여 ' + fmtWon(r.gross) + ' − 근로소득공제 ' + fmtWon(r.earnedDeduction) + ' = <strong>' + fmtWon(r.earnedIncome) + '</strong><br>';
     html += '<strong>과세표준</strong> = 근로소득금액 ' + fmtWon(r.earnedIncome) + ' − 소득공제 ' + fmtWon(r.totalIncomeDeduction) + ' = <strong>' + fmtWon(r.taxBase) + '</strong><br>';
     html += '<strong>산출세액</strong> = 기본세율 적용 → <strong>' + fmtWon(r.calculatedTax) + '</strong><br>';
-    html += '<strong>결정세액</strong> = 산출세액 ' + fmtWon(r.calculatedTax) + ' − 세액공제 ' + fmtWon(r.appliedCredits) + ' = ' + fmtWon(r.determinedIncomeTax) + ' + 지방소득세 10% ' + fmtWon(r.localIncomeTax) + ' = <strong>' + fmtWon(r.determinedTotal) + '</strong><br>';
+    html += '<strong>결정세액</strong> = 산출세액 ' + fmtWon(r.calculatedTax) + (r.smeReduction ? ' − 감면 ' + fmtWon(r.smeReduction) : '') + ' − 세액공제 ' + fmtWon(r.appliedCredits) + ' = ' + fmtWon(r.determinedIncomeTax) + ' + 지방소득세 10% ' + fmtWon(r.localIncomeTax) + ' = <strong>' + fmtWon(r.determinedTotal) + '</strong><br>';
     html += '<strong>' + (r.isDue ? '추가 납부' : '환급') + '</strong> = 기납부세액 ' + fmtWon(r.prepaid) + ' − 결정세액 ' + fmtWon(r.determinedTotal) + ' = <strong>' + (r.isDue ? '−' : '') + fmtWon(Math.abs(r.balance)) + '</strong>';
     html += '</div>';
 
-    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 <strong>2026년 귀속 연말정산</strong> 기준의 참고용 추정치입니다. 보험료·의료비·교육비·기부금 세액공제, 전통시장·대중교통·도서공연 추가공제, 표준세액공제(13만 원), 소득공제 종합한도, 세액감면·중소기업 취업자 감면은 반영하지 않았습니다. 4대보험료 공제는 총급여로 추정한 값이므로 실제 급여명세서·간소화자료와 다를 수 있습니다. 실제 환급·추징액은 국세청 홈택스 연말정산 간소화자료와 회사 정산 결과로 확인하세요.</div>';
+    html += '<div class="note-box" id="out-privacy">입력한 값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 이 결과는 <strong>2026년 귀속 연말정산</strong> 기준의 참고용 추정치입니다. 전통시장·대중교통·도서공연 추가공제, 주택자금공제, 난임 의료비 우대율, 고향사랑·정치자금 기부금, 소득공제 종합한도는 반영하지 않았습니다. 4대보험료 공제는 총급여로 추정한 값이므로 실제 급여명세서·간소화자료와 다를 수 있습니다. 실제 환급·추징액은 국세청 홈택스 연말정산 간소화자료와 회사 정산 결과로 확인하세요.</div>';
 
     global.MOA_RESULT_DATA = function () {
       var mainLabelCard = r.isDue ? '추가 납부액' : '예상 환급액';
@@ -448,7 +536,7 @@
         items: [
           { label: '과세표준', value: fmtWon(r.taxBase) },
           { label: '산출세액', value: fmtWon(r.calculatedTax) },
-          { label: '세액공제', value: fmtWon(r.appliedCredits) },
+          { label: r.smeReduction ? '감면·세액공제' : '세액공제', value: fmtWon(r.smeReduction + r.appliedCredits) },
           { label: '결정세액', value: fmtWon(r.determinedTotal), emphasis: true }
         ],
         footnote: '2026년 귀속 기준 참고용 추정치'
@@ -468,7 +556,15 @@
     monthlyRent: '6000000',
     pension: '4000000',
     irp: '0',
-    prepaid: '1500000'
+    prepaid: '1500000',
+    sme: 'none',
+    smePay: '',
+    marriage: 'no',
+    insurance: '0',
+    medicalSelf: '0',
+    medicalFamily: '0',
+    education: '0',
+    donation: '0'
   };
 
   var FIELD_IDS = {
@@ -481,7 +577,15 @@
     monthlyRent: 'yt-rent',
     pension: 'yt-pension',
     irp: 'yt-irp',
-    prepaid: 'yt-prepaid'
+    prepaid: 'yt-prepaid',
+    sme: 'yt-sme',
+    smePay: 'yt-sme-pay',
+    marriage: 'yt-marriage',
+    insurance: 'yt-insurance',
+    medicalSelf: 'yt-medical-self',
+    medicalFamily: 'yt-medical-family',
+    education: 'yt-education',
+    donation: 'yt-donation'
   };
 
   function initDom() {
