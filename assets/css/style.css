@@ -3550,3 +3550,27 @@ html[data-theme="dark"] .pw-output {
 #out-table td:nth-child(2) {
   white-space: nowrap;
 }
+
+/* ===== 휴대폰 첫 화면·결과 막대 (2026-12-30) ===== */
+.quick-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: -10px 0 32px; }
+.quick-tools a { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--border, #dbe3f0); border-radius: 14px; background: var(--surface, #fff); color: inherit; font-weight: 700; text-decoration: none; }
+.quick-tools a:hover, .quick-tools a:focus-visible { border-color: #2b57e8; }
+.result-bar { display: none; }
+@media (max-width: 880px) {
+  .hero-stats { display: none; }
+  .hero-badges, .hero-eyebrow { display: none; }
+  .hero { margin-bottom: 16px; }
+  .hero-lead { margin-bottom: 0; }
+}
+@media (max-width: 720px) {
+  .quick-tools { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: -14px; }
+  .quick-tools a { font-size: 0.94rem; }
+}
+@media (max-width: 900px) {
+  .result-bar.is-visible { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px)); border: 0; background: #14306f; color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 -6px 20px rgba(15, 30, 70, 0.22); }
+  .result-bar-text { min-width: 0; }
+  .result-bar-label { display: block; overflow: hidden; font-size: 0.8rem; opacity: 0.85; text-overflow: ellipsis; white-space: nowrap; }
+  .result-bar-value { display: block; overflow: hidden; font-size: 1.2rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+  .result-bar-go { flex: none; font-size: 0.86rem; font-weight: 700; }
+}
+@media print { .result-bar { display: none !important; } }

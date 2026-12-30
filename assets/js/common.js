@@ -99,3 +99,63 @@
     el.textContent = yearText;
   });
 })();
+
+/*
+ * 휴대폰 결과 막대: 계산 결과가 화면 아래에 있을 때만 대표 값을 하단에 보여 줍니다.
+ * 결과가 보이거나 지나가면 숨기고, 누르면 결과로 이동합니다. 입력값은 저장·전송하지 않습니다.
+ */
+(function () {
+  'use strict';
+  var box = document.querySelector('.calculator .calc-result');
+  if (!box || !window.matchMedia || !window.requestAnimationFrame) return;
+  var narrow = window.matchMedia('(max-width: 900px)');
+  var bar = document.createElement('button');
+  var text = document.createElement('span');
+  var label = document.createElement('span');
+  var value = document.createElement('span');
+  var go = document.createElement('span');
+  bar.type = 'button';
+  bar.className = 'result-bar';
+  text.className = 'result-bar-text';
+  label.className = 'result-bar-label';
+  value.className = 'result-bar-value';
+  go.className = 'result-bar-go';
+  go.textContent = document.documentElement.lang === 'en' ? 'Details ↓' : '자세히 ↓';
+  text.appendChild(label);
+  text.appendChild(value);
+  bar.appendChild(text);
+  bar.appendChild(go);
+  document.body.appendChild(bar);
+
+  var waiting = false;
+  function clean(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function update() {
+    waiting = false;
+    var main = box.querySelector('.result-main');
+    var error = box.querySelector('.result-badge.error');
+    var target = main || error;
+    var show = narrow.matches && !!target && target.getBoundingClientRect().top > window.innerHeight - 40;
+    if (show) {
+      label.textContent = main ? clean(main.querySelector('.result-label')) : clean(error);
+      value.textContent = main ? clean(main.querySelector('.result-value')) : clean(error.nextElementSibling);
+      show = value.textContent !== '';
+    }
+    bar.classList.toggle('is-visible', show);
+  }
+  function queue() {
+    if (waiting) return;
+    waiting = true;
+    window.requestAnimationFrame(update);
+  }
+  bar.addEventListener('click', function () {
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = box.getBoundingClientRect().top + window.pageYOffset - 80;
+    window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  if (window.MutationObserver) {
+    new MutationObserver(queue).observe(box, { childList: true, subtree: true, characterData: true });
+  }
+  queue();
+})();
