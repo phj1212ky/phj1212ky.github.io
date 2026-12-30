@@ -275,7 +275,7 @@
           <div class="field">
             <label for="vat-supply">공급가액 (부가세 별도 금액, 원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="vat-supply" name="vat-supply" inputmode="numeric" min="0" step="100" value="1000000" autocomplete="off">
+              <input class="input" type="text" id="vat-supply" name="vat-supply" inputmode="numeric" min="0" step="100" value="1000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">세금계산서의 공급가액. 예: 1,000,000원</span>
@@ -286,7 +286,7 @@
           <div class="field">
             <label for="vat-total">부가세 포함 금액 (합계, 원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="vat-total" name="vat-total" inputmode="numeric" min="0" step="100" value="1100000" autocomplete="off">
+              <input class="input" type="text" id="vat-total" name="vat-total" inputmode="numeric" min="0" step="100" value="1100000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">부가세가 이미 포함된 결제 금액. 예: 1,100,000원 → 공급가액 1,000,000원</span>
@@ -297,7 +297,7 @@
           <div class="field">
             <label for="vat-only">부가세액 (원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="vat-only" name="vat-only" inputmode="numeric" min="0" step="100" value="100000" autocomplete="off">
+              <input class="input" type="text" id="vat-only" name="vat-only" inputmode="numeric" min="0" step="100" value="100000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">부가세만 따로 적힌 금액. 예: 100,000원 → 공급가액 1,000,000원</span>
@@ -309,7 +309,7 @@
             <div class="field">
               <label for="vat-sales">매출 공급가액 (부가세 별도, 원)</label>
               <div class="input-group">
-                <input class="input" type="number" id="vat-sales" name="vat-sales" inputmode="numeric" min="0" step="100" value="30000000" autocomplete="off">
+                <input class="input" type="text" id="vat-sales" name="vat-sales" inputmode="numeric" min="0" step="100" value="30000000" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">과세기간 매출의 공급가액 합계</span>
@@ -317,7 +317,7 @@
             <div class="field">
               <label for="vat-purchase">매입 공급가액 (부가세 별도, 원)</label>
               <div class="input-group">
-                <input class="input" type="number" id="vat-purchase" name="vat-purchase" inputmode="numeric" min="0" step="100" value="12000000" autocomplete="off">
+                <input class="input" type="text" id="vat-purchase" name="vat-purchase" inputmode="numeric" min="0" step="100" value="12000000" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">세금계산서 등으로 공제받는 매입 공급가액 합계</span>
@@ -330,7 +330,7 @@
           <div class="field">
             <label for="vat-simp-sales">연간 공급대가 (부가세 포함 매출, 원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="vat-simp-sales" name="vat-simp-sales" inputmode="numeric" min="0" step="100" value="60000000" autocomplete="off">
+              <input class="input" type="text" id="vat-simp-sales" name="vat-simp-sales" inputmode="numeric" min="0" step="100" value="60000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">부가세가 포함된 매출 합계. 4,800만 원 미만이면 납부의무가 면제됩니다.</span>
@@ -349,7 +349,7 @@
           <div class="field">
             <label for="vat-simp-purchase">매입 공급대가 (세금계산서 등 수취분, 원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="vat-simp-purchase" name="vat-simp-purchase" inputmode="numeric" min="0" step="100" value="10000000" autocomplete="off">
+              <input class="input" type="text" id="vat-simp-purchase" name="vat-simp-purchase" inputmode="numeric" min="0" step="100" value="10000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">매입 공급대가의 0.5%를 세액공제로 뺍니다. 없으면 0</span>

@@ -263,7 +263,7 @@
         <div class="field">
           <label for="yt-salary">총급여 (연간, 원)</label>
           <div class="input-group">
-            <input class="input" type="number" id="yt-salary" name="yt-salary" inputmode="numeric" min="0" step="100000" value="50000000" autocomplete="off">
+            <input class="input" type="text" id="yt-salary" name="yt-salary" inputmode="numeric" min="0" step="100000" value="50000000" autocomplete="off" data-comma>
             <span class="unit">원</span>
           </div>
           <span class="hint">비과세(식대 등)를 뺀 1년 급여 총액. 예: 월 400만 원이면 48,000,000</span>
@@ -301,7 +301,7 @@
           <div class="field">
             <label for="yt-card">신용카드 사용액 (연간)</label>
             <div class="input-group">
-              <input class="input" type="number" id="yt-card" name="yt-card" inputmode="numeric" min="0" step="100000" value="15000000" autocomplete="off">
+              <input class="input" type="text" id="yt-card" name="yt-card" inputmode="numeric" min="0" step="100000" value="15000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">총급여의 25%를 넘는 사용분부터 공제(공제율 15%)</span>
@@ -309,7 +309,7 @@
           <div class="field">
             <label for="yt-debit">체크카드·현금영수증 사용액 (연간)</label>
             <div class="input-group">
-              <input class="input" type="number" id="yt-debit" name="yt-debit" inputmode="numeric" min="0" step="100000" value="3000000" autocomplete="off">
+              <input class="input" type="text" id="yt-debit" name="yt-debit" inputmode="numeric" min="0" step="100000" value="3000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">공제율 30%. 신용카드 사용분을 먼저 차감한 뒤 적용됩니다.</span>
@@ -320,7 +320,7 @@
           <div class="field">
             <label for="yt-rent">월세액 (연간, 원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="yt-rent" name="yt-rent" inputmode="numeric" min="0" step="100000" value="6000000" autocomplete="off">
+              <input class="input" type="text" id="yt-rent" name="yt-rent" inputmode="numeric" min="0" step="100000" value="6000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">월 50만 원이면 6,000,000. 연 1,000만 원까지 공제 대상</span>
@@ -328,7 +328,7 @@
           <div class="field">
             <label for="yt-prepaid">기납부세액 (소득세+지방소득세, 연간)</label>
             <div class="input-group">
-              <input class="input" type="number" id="yt-prepaid" name="yt-prepaid" inputmode="numeric" min="0" step="100000" value="1500000" autocomplete="off">
+              <input class="input" type="text" id="yt-prepaid" name="yt-prepaid" inputmode="numeric" min="0" step="100000" value="1500000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">급여명세서의 소득세+지방소득세 연간 합계. 예: 월 12.5만 원이면 1,500,000</span>
@@ -339,7 +339,7 @@
           <div class="field">
             <label for="yt-pension">연금저축 납입액 (연간)</label>
             <div class="input-group">
-              <input class="input" type="number" id="yt-pension" name="yt-pension" inputmode="numeric" min="0" step="100000" value="4000000" autocomplete="off">
+              <input class="input" type="text" id="yt-pension" name="yt-pension" inputmode="numeric" min="0" step="100000" value="4000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">연금저축 600만 원까지 세액공제 한도</span>
@@ -347,7 +347,7 @@
           <div class="field">
             <label for="yt-irp">IRP·퇴직연금 추가 납입액 (연간)</label>
             <div class="input-group">
-              <input class="input" type="number" id="yt-irp" name="yt-irp" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+              <input class="input" type="text" id="yt-irp" name="yt-irp" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">연금저축과 합산 900만 원까지 세액공제 한도</span>
@@ -369,7 +369,7 @@
             <div class="field">
               <label for="yt-sme-pay">감면 대상 급여 (연간)</label>
               <div class="input-group">
-                <input class="input" type="number" id="yt-sme-pay" name="yt-sme-pay" inputmode="numeric" min="0" step="100000" value="" autocomplete="off">
+                <input class="input" type="text" id="yt-sme-pay" name="yt-sme-pay" inputmode="numeric" min="0" step="100000" value="" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">비워 두면 총급여 전체. 감면 기간이 연중에 끝났다면 그때까지의 급여만</span>
@@ -386,7 +386,7 @@
             <div class="field">
               <label for="yt-medical-self">본인·6세 이하·65세 이상·장애인 의료비</label>
               <div class="input-group">
-                <input class="input" type="number" id="yt-medical-self" name="yt-medical-self" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+                <input class="input" type="text" id="yt-medical-self" name="yt-medical-self" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">실손보험금으로 받은 금액은 빼고 입력</span>
@@ -394,7 +394,7 @@
             <div class="field">
               <label for="yt-medical-family">그 밖의 가족 의료비</label>
               <div class="input-group">
-                <input class="input" type="number" id="yt-medical-family" name="yt-medical-family" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+                <input class="input" type="text" id="yt-medical-family" name="yt-medical-family" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">총급여 3%를 넘는 금액부터 공제, 연 700만 원 한도</span>
@@ -404,7 +404,7 @@
             <div class="field">
               <label for="yt-education">교육비 (공제 대상만)</label>
               <div class="input-group">
-                <input class="input" type="number" id="yt-education" name="yt-education" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+                <input class="input" type="text" id="yt-education" name="yt-education" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">1명당 한도까지만 합산: 취학 전·초중고 300만 원, 대학생 900만 원, 본인은 한도 없음</span>
@@ -412,7 +412,7 @@
             <div class="field">
               <label for="yt-insurance">보장성 보험료</label>
               <div class="input-group">
-                <input class="input" type="number" id="yt-insurance" name="yt-insurance" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+                <input class="input" type="text" id="yt-insurance" name="yt-insurance" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">연 100만 원까지 12%. 자동차·실손·생명보험 등</span>
@@ -421,7 +421,7 @@
             <div class="field">
               <label for="yt-donation">일반 기부금</label>
               <div class="input-group">
-                <input class="input" type="number" id="yt-donation" name="yt-donation" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off">
+                <input class="input" type="text" id="yt-donation" name="yt-donation" inputmode="numeric" min="0" step="100000" value="0" autocomplete="off" data-comma>
                 <span class="unit">원</span>
               </div>
               <span class="hint">고향사랑·정치자금 기부금은 제외. 종교단체 기부금은 한도가 더 낮습니다</span>

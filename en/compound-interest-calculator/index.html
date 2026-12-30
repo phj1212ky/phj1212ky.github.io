@@ -223,7 +223,7 @@
           <label for="compound-initial">Starting amount ($)</label>
           <div class="input-group input-prefix">
             <span class="unit">$</span>
-            <input class="input" type="number" id="compound-initial" name="compound-initial" inputmode="decimal" min="0" step="100" value="10000" autocomplete="off">
+            <input class="input" type="text" id="compound-initial" name="compound-initial" inputmode="numeric" min="0" step="100" value="10000" autocomplete="off" data-comma>
           </div>
           <span class="hint">A lump sum you start with. Enter 0 if you start from nothing.</span>
         </div>
@@ -232,7 +232,7 @@
           <label for="compound-monthly">Monthly contribution ($)</label>
           <div class="input-group input-prefix">
             <span class="unit">$</span>
-            <input class="input" type="number" id="compound-monthly" name="compound-monthly" inputmode="decimal" min="0" step="10" value="200" autocomplete="off">
+            <input class="input" type="text" id="compound-monthly" name="compound-monthly" inputmode="numeric" min="0" step="10" value="200" autocomplete="off" data-comma>
           </div>
           <span class="hint">Added at the end of each month. Enter 0 for a lump sum only.</span>
         </div>

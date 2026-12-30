@@ -264,7 +264,7 @@
           <div class="field">
             <label for="rent-jeonse">전세금 (기존 전세 보증금, 원)</label>
             <div class="input-group">
-              <input class="input" type="number" id="rent-jeonse" name="rent-jeonse" inputmode="numeric" min="0" step="1000000" value="300000000" autocomplete="off">
+              <input class="input" type="text" id="rent-jeonse" name="rent-jeonse" inputmode="numeric" min="0" step="1000000" value="300000000" autocomplete="off" data-comma>
               <span class="unit">원</span>
             </div>
             <span class="hint">예: 3억 원이면 300000000. 쉼표가 들어간 금액도 그대로 붙여넣을 수 있습니다.</span>
@@ -274,7 +274,7 @@
         <div class="field">
           <label for="rent-deposit" id="rent-deposit-label">월세 보증금 (원)</label>
           <div class="input-group">
-            <input class="input" type="number" id="rent-deposit" name="rent-deposit" inputmode="numeric" min="0" step="1000000" value="100000000" autocomplete="off">
+            <input class="input" type="text" id="rent-deposit" name="rent-deposit" inputmode="numeric" min="0" step="1000000" value="100000000" autocomplete="off" data-comma>
             <span class="unit">원</span>
           </div>
           <span class="hint">전세 → 월세: 전환 후 남길 보증금 · 월세 → 전세: 현재 월세 계약의 보증금</span>
@@ -284,7 +284,7 @@
           <div class="field">
             <label for="rent-monthly">현재 월세 (원/월)</label>
             <div class="input-group">
-              <input class="input" type="number" id="rent-monthly" name="rent-monthly" inputmode="numeric" min="0" step="10000" value="500000" autocomplete="off">
+              <input class="input" type="text" id="rent-monthly" name="rent-monthly" inputmode="numeric" min="0" step="10000" value="500000" autocomplete="off" data-comma>
               <span class="unit">원/월</span>
             </div>
             <span class="hint">한 달에 내는 월세. 예: 50만 원이면 500000</span>

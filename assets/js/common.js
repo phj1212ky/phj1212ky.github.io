@@ -159,3 +159,148 @@
   }
   queue();
 })();
+
+/*
+ * 숫자 입력칸 천 단위 쉼표: data-comma가 붙은 input(type="text", inputmode="numeric").
+ *  - 입력·붙여넣기 때마다 숫자만 남기고 3자리마다 쉼표를 넣으며, 커서 앞 숫자 개수를 유지합니다.
+ *  - 쉼표 옆에서 Backspace/Delete를 누르면 쉼표가 아니라 이웃 숫자를 지웁니다.
+ *  - 프로그램이 el.value = '50000000'처럼 값을 넣어도(초기화·예시·프리셋) 자동으로 '50,000,000'이 됩니다.
+ *  - 값은 쉼표가 포함된 문자열로 들어가지만 각 계산기의 toNumber()가 쉼표를 제거해 읽으므로 계산에는 영향이 없습니다.
+ *  - 초기값은 value 속성도 포맷해 두어 form.reset() 뒤에도 쉼표가 유지됩니다.
+ */
+(function () {
+  'use strict';
+
+  var nativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  var isNumeric = /[0-9]/;
+
+  function format(raw) {
+    var s = raw === null || raw === undefined ? '' : String(raw);
+    var negative = /^\s*-/.test(s);
+    var digits = s.replace(/[^0-9]/g, '');
+    if (!digits) return negative ? '-' : '';
+    digits = digits.replace(/^0+(?=\d)/, '');
+    var out = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return negative ? '-' + out : out;
+  }
+
+  function countDigits(s, upto) {
+    var part = upto === undefined || upto === null ? s : s.slice(0, upto);
+    var seen = 0;
+    for (var i = 0; i < part.length; i++) {
+      if (isNumeric.test(part.charAt(i))) seen++;
+    }
+    return seen;
+  }
+
+  function caretAfterDigits(formatted, count) {
+    if (count <= 0) return formatted.charAt(0) === '-' ? 1 : 0;
+    var seen = 0;
+    for (var i = 0; i < formatted.length; i++) {
+      if (isNumeric.test(formatted.charAt(i))) {
+        seen++;
+        if (seen >= count) return i + 1;
+      }
+    }
+    return formatted.length;
+  }
+
+  function isCommaInput(el) {
+    return !!(el && el.matches && el.matches('input[data-comma]'));
+  }
+
+  function formatElement(el, keepCaret) {
+    var raw = nativeValue.get.call(el);
+    var formatted = format(raw);
+    if (formatted === raw) return;
+    var digitsBefore = keepCaret && el.selectionStart !== null ? countDigits(raw, el.selectionStart) : null;
+    nativeValue.set.call(el, formatted);
+    if (digitsBefore !== null) {
+      var pos = caretAfterDigits(formatted, digitsBefore);
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* selection unsupported */ }
+    }
+  }
+
+  function install(el) {
+    if (el.__moaComma) return;
+    el.__moaComma = true;
+
+    // 프로그램이 값을 대입할 때도 쉼표 포맷을 적용한다.
+    Object.defineProperty(el, 'value', {
+      configurable: true,
+      enumerable: true,
+      get: function () { return nativeValue.get.call(el); },
+      set: function (v) { nativeValue.set.call(el, format(v)); }
+    });
+
+    var initial = nativeValue.get.call(el);
+    var formatted = format(initial);
+    if (formatted !== initial) nativeValue.set.call(el, formatted);
+    if (initial !== '') el.setAttribute('value', formatted);
+  }
+
+  function initAll(root) {
+    var list = (root || document).querySelectorAll('input[data-comma]');
+    Array.prototype.forEach.call(list, install);
+  }
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!isCommaInput(el) || e.isComposing) return;
+    formatElement(el, true);
+  }, true);
+
+  document.addEventListener('compositionend', function (e) {
+    var el = e.target;
+    if (!isCommaInput(el)) return;
+    formatElement(el, true);
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Backspace' && e.key !== 'Delete') return;
+    var el = e.target;
+    if (!isCommaInput(el)) return;
+    if (el.selectionStart === null || el.selectionStart !== el.selectionEnd) return;
+    var start = el.selectionStart;
+    var v = nativeValue.get.call(el);
+    var remove = -1;
+    if (e.key === 'Backspace' && start > 0 && v.charAt(start - 1) === ',') {
+      remove = countDigits(v, start) - 1;
+    } else if (e.key === 'Delete' && start < v.length && v.charAt(start) === ',') {
+      remove = countDigits(v, start);
+    }
+    if (remove < 0) return;
+    var digits = v.replace(/[^0-9]/g, '');
+    if (remove >= digits.length) return;
+    e.preventDefault();
+    var negative = v.charAt(0) === '-';
+    digits = digits.slice(0, remove) + digits.slice(remove + 1);
+    var next = format((negative ? '-' : '') + digits);
+    nativeValue.set.call(el, next);
+    var pos = caretAfterDigits(next, remove);
+    try { el.setSelectionRange(pos, pos); } catch (err) { /* ignore */ }
+    // 계산기 스크립트가 바뀐 값을 다시 계산하도록 input 이벤트를 알린다.
+    try {
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    } catch (err2) { /* old browsers */ }
+  }, true);
+
+  // form.reset()은 value 속성의 기본값으로 되돌린 뒤이므로 다음 틱에 한 번 더 포맷한다.
+  document.addEventListener('reset', function (e) {
+    var form = e.target;
+    if (!form || !form.querySelectorAll) return;
+    window.setTimeout(function () {
+      Array.prototype.forEach.call(form.querySelectorAll('input[data-comma]'), function (el) {
+        formatElement(el, false);
+      });
+    }, 0);
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { initAll(document); });
+  } else {
+    initAll(document);
+  }
+
+  window.MoaComma = { format: format, refresh: function (root) { initAll(root || document); } };
+})();

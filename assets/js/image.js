@@ -227,8 +227,8 @@
       var mime = el.format.value;
       var qualityPct = Number(el.quality.value);
       if (!isFinite(qualityPct)) qualityPct = 80;
-      var maxWidth = parseInt(el.maxWidth.value, 10);
-      var maxHeight = parseInt(el.maxHeight.value, 10);
+      var maxWidth = parseInt(String(el.maxWidth.value).replace(/,/g, ''), 10);
+      var maxHeight = parseInt(String(el.maxHeight.value).replace(/,/g, ''), 10);
       return {
         mime: mime,
         quality: Math.min(1, Math.max(0.01, qualityPct / 100)),

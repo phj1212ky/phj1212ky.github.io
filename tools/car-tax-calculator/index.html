@@ -262,7 +262,7 @@
         <div class="field">
           <label for="car-price">차량 가액 (부가세 포함 출고가, 원)</label>
           <div class="input-group">
-            <input class="input" type="number" id="car-price" name="car-price" inputmode="numeric" min="0" step="100000" value="30000000" autocomplete="off">
+            <input class="input" type="text" id="car-price" name="car-price" inputmode="numeric" min="0" step="100000" value="30000000" autocomplete="off" data-comma>
             <span class="unit">원</span>
           </div>
           <span class="hint">취득세 과세표준 = 차량 가액 ÷ 1.1 (부가세 제외). 예: 출고가 3,000만 원이면 과세표준 27,272,727원</span>
@@ -321,7 +321,7 @@
         <div class="field">
           <label for="car-fee">등록 실비 (번호판·등록 수수료·인지대 등, 원)</label>
           <div class="input-group">
-            <input class="input" type="number" id="car-fee" name="car-fee" inputmode="numeric" min="0" step="1000" value="30000" autocomplete="off">
+            <input class="input" type="text" id="car-fee" name="car-fee" inputmode="numeric" min="0" step="1000" value="30000" autocomplete="off" data-comma>
             <span class="unit">원</span>
           </div>
           <span class="hint">번호판 대금·신규등록 수수료(2,000원)·인지대 등을 합친 참고치. 지자체·번호판 종류에 따라 달라 직접 수정하세요.</span>
