@@ -6,10 +6,11 @@
  *      최저임금 10,320원(시간급) × 8시간 × 80% = 1일 하한액 66,048원
  *      기초일액 상한 113,500원 × 60% = 1일 상한액 68,100원
  *  - 2027년 1월 1일 이후 이직자
- *      하한액 = 최저임금 10,700원 × 8시간 × 80% = 68,480원 (현행 상한 68,100원보다 큼)
- *      상한액 = 시행령 제68조 개정안(최저임금 × 8시간 × 137.4% × 60% = 70,568.64원 → 70,568원)이
- *               2026-12-29 국무회의에서 의결됐고 12-30 현재 공포 전. 원 미만 버림도 가정.
- *               공포 확인 후 RULES['2027'].capConfirmed 를 true 로 바꿀 것.
+ *      하한액 = 최저임금 10,700원 × 8시간 × 80% = 68,480원
+ *      상한액 = 고용보험법 시행령 일부개정령(대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행)
+ *               제68조제1항: 최저임금 × 8시간 × 1.374배 = 117,614.4원, × 60% = 70,568.64원 → 70,568원.
+ *               조문에 원 미만 처리 규정은 없어 원 미만 버림을 가정.
+ *               2026-12-31까지 이직자는 부칙 제2조에 따라 종전 상한 68,100원(2026년 기준).
  *  - 1일 평균임금(기초일액) = 이직 전 3개월 임금총액 ÷ 그 기간 총일수.
  *    이 계산기는 월평균 세전 급여를 받아 3개월(91.25일 = 365÷4) 기준으로 환산합니다.
  *      = 월평균 급여 × 3 ÷ 91.25 (= 월평균 급여 × 12 ÷ 365)
@@ -34,10 +35,10 @@
     '2027': {
       year: 2027,
       minWage: 10700,
-      baseCap: 117614.4,                   // 10,700 × 8 × 137.4% (개정안)
+      baseCap: 117614.4,                   // 10,700 × 8 × 1.374배 (시행령 제68조제1항, 대통령령 제37052호)
       floor: Math.round(10700 * STANDARD_HOURS * FLOOR_RATE), // 68,480원
-      cap: Math.floor(117614.4 * RATE + 1e-7),                // 70,568원 (시행령 개정안, 2026-12-29 국무회의 의결·공포 전)
-      capConfirmed: false
+      cap: Math.floor(117614.4 * RATE + 1e-7),                // 70,568원 (2026-12-31 공포·2027-01-01 시행)
+      capConfirmed: true
     }
   };
   var AVG_DAYS_3M = 91.25;                 // 365 ÷ 4 (3개월 평균 일수)
@@ -121,7 +122,7 @@
     var floorApplied = !capApplied && sixtyFloored < rule.floor;
     var daily = capApplied ? rule.cap : (floorApplied ? rule.floor : sixtyFloored);
 
-    // 상한이 미확정인 해에 하한액을 넘는 금액은 개정안을 전제로 한 값
+    // 상한이 아직 확정되지 않은 해(capConfirmed=false)에 하한액을 넘는 금액은 시행령 개정을 전제로 한 값
     var provisional = !rule.capConfirmed && daily > rule.floor;
 
     var duration = durationFor(insured.id, over50);
@@ -130,9 +131,9 @@
     var months = duration / 30;
 
     var ruleLabel;
-    if (capApplied) ruleLabel = provisional ? '상한액 적용(시행령 공포 전)' : '상한액 적용';
+    if (capApplied) ruleLabel = provisional ? '상한액 적용(상한 미확정)' : '상한액 적용';
     else if (floorApplied) ruleLabel = '하한액 적용';
-    else ruleLabel = provisional ? '평균임금의 60%(상한 시행령 공포 전)' : '평균임금의 60% 적용';
+    else ruleLabel = provisional ? '평균임금의 60%(상한 미확정)' : '평균임금의 60% 적용';
 
     return {
       year: rule.year,
@@ -182,7 +183,7 @@
     if (!r || r.error) return '';
     return r.year + '년 기준 실업급여(구직급여) · 1일 ' + fmtWon(r.daily) + ' (' + r.ruleLabel + ') × ' + r.duration +
       '일 = 예상 총 수령액 ' + fmtWon(r.total) + ' · 만 ' + r.age + '세(' + (r.over50 ? '50세 이상' : '50세 미만') +
-      ') · 고용보험 ' + r.insuredName + (r.provisional ? ' · 2027년 상한액은 시행령 개정안 기준(공포 전)' : '');
+      ') · 고용보험 ' + r.insuredName + (r.provisional ? ' · 상한액은 확정 전 기준' : '');
   }
 
   function render(r) {
@@ -200,7 +201,7 @@
     var html = '';
     html += '<div class="result-badge ' + badgeClass + '" id="result-badge">' + escapeHtml(r.ruleLabel) + '</div>';
     html += '<div class="result-main">';
-    html += '  <span class="result-label" id="out-main-label">1일 구직급여액 (' + r.year + '년 기준' + (r.provisional ? ' · 상한 시행령 공포 전' : '') + ')</span>';
+    html += '  <span class="result-label" id="out-main-label">1일 구직급여액 (' + r.year + '년 기준' + (r.provisional ? ' · 상한 미확정' : '') + ')</span>';
     html += '  <span class="result-value" id="out-main">' + fmtWon(r.daily) + '</span>';
     html += '</div>';
     html += '<p class="result-sub" id="out-summary">만 ' + r.age + '세(' + (r.over50 ? '50세 이상' : '50세 미만') + ') · 고용보험 ' + escapeHtml(r.insuredName) +
@@ -208,7 +209,7 @@
       escapeHtml(r.ruleLabel) + ')</p>';
 
     if (r.provisional) {
-      html += '<div class="note-box warn" id="out-provisional"><strong>2027년 상한액은 1일 ' + fmtWon(r.dailyCap) + '으로 개정될 예정입니다.</strong> 상한액을 하한액의 103%에 연동하는 고용보험법 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐고, 12월 30일 현재 공포 전입니다. 시행령이 공포되지 않은 상태의 현행 상한액은 1일 68,100원으로 하한액 68,480원보다 낮아, 하한액이 적용되면 1일 ' + fmtWon(r.dailyFloor) + '(총 ' + fmtWon(r.dailyFloor * r.duration) + ')입니다. 개정 시행령이 2027년 1월 1일 시행되면 이 결과(1일 상한 ' + fmtWon(r.dailyCap) + ' 적용)가 됩니다. 고용24 모의계산으로 공포 여부를 확인하세요.</div>';
+      html += '<div class="note-box warn" id="out-provisional"><strong>' + r.year + '년 상한액은 1일 ' + fmtWon(r.dailyCap) + '으로 개정될 예정입니다.</strong> 상한액을 정하는 시행령이 아직 공포되지 않아, 개정 전 상한액이 유지되면 하한액 ' + fmtWon(r.dailyFloor) + '(총 ' + fmtWon(r.dailyFloor * r.duration) + ')이 적용됩니다. 시행령이 시행되면 이 결과(1일 상한 ' + fmtWon(r.dailyCap) + ' 적용)가 됩니다. 고용24 모의계산으로 확정 여부를 확인하세요.</div>';
     }
 
     html += '<div class="stat-grid">';
@@ -232,7 +233,7 @@
     html += '<tr><th scope="row">1일 평균임금 (기초일액)</th><td>' + fmtWon(r.dailyAvgRaw) + (r.baseCapped ? ' → ' + (r.capConfirmed ? '' : '예정 ') + '상한 ' + fmtWon(r.baseCap) : '') + '</td></tr>';
     html += '<tr><th scope="row">평균임금의 60%</th><td>' + fmtWon(r.sixtyFloored) + '</td></tr>';
     html += '<tr><th scope="row">' + r.year + '년 1일 하한액 (8시간)</th><td>' + fmtWon(r.dailyFloor) + '</td></tr>';
-    html += '<tr><th scope="row">' + r.year + '년 1일 상한액</th><td>' + fmtWon(r.dailyCap) + (r.capConfirmed ? '' : ' (시행령 개정안·공포 전)') + '</td></tr>';
+    html += '<tr><th scope="row">' + r.year + '년 1일 상한액</th><td>' + fmtWon(r.dailyCap) + (r.capConfirmed ? '' : ' (확정 전)') + '</td></tr>';
     html += '<tr class="total"><th scope="row">1일 구직급여액</th><td>' + fmtWon(r.daily) + ' (' + escapeHtml(r.ruleLabel) + ')</td></tr>';
     html += '<tr><th scope="row">소정급여일수</th><td>' + r.duration + '일 (약 ' + (Math.round(r.months * 10) / 10) + '개월)</td></tr>';
     html += '<tr class="total"><th scope="row">예상 총 수령액</th><td>' + fmtWon(r.total) + '</td></tr>';
@@ -251,7 +252,7 @@
           { label: '30일 환산', value: fmtWon(r.monthly30) },
           { label: '예상 총 수령액', value: fmtWon(r.total), emphasis: true }
         ],
-        footnote: r.year + '년 기준 참고용 추정치' + (r.provisional ? '(상한 시행령 공포 전)' : '') + ' · 실제 수급자격은 고용센터 심사로 결정됩니다'
+        footnote: r.year + '년 기준 참고용 추정치' + (r.provisional ? '(상한 미확정)' : '') + ' · 실제 수급자격은 고용센터 심사로 결정됩니다'
       };
     };
     box.innerHTML = html;
